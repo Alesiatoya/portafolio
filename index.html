@@ -291,9 +291,9 @@ body.app .top{display:none}
 .scr.full .ebar .lng button::before,.scr.full .mbar .lng button::before{content:"";position:absolute;inset:-8px -4px}
 .scr.full .ebar .lng button[aria-pressed=true],.scr.full .mbar .lng button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 92%,var(--sur));color:var(--sur)}
 .scr.full .ebar .lights{display:none}
-/* portátil (ESPEC §29.4): editor con árbol de archivos, código, vista previa viva de componentes nxgov y terminal */
+/* portátil (ESPEC §29.4, §29.36): editor con notas, código del portafolio, vista previa viva de sus componentes y terminal */
 .win.ide{inset:0 0 calc(var(--dk) + .4em);border-radius:0;border-width:1px 0;box-shadow:none;display:block;container-type:inline-size}
-.scr.full .win.ide{top:0}
+.scr.full .win.ide{top:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .idg{height:100%;display:grid;grid-template:2.9em minmax(0,1fr) auto/11.5em minmax(0,1fr) 19em}
 .itr{grid-row:2/4;border-right:1px solid var(--line);padding:.5em;overflow:auto;background:color-mix(in srgb,var(--ink) 3%,var(--sur));display:grid;align-content:start;gap:.1em}
 .itr .h,.ih{margin:.8em .5em .3em;font-size:.66em;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
@@ -326,40 +326,23 @@ body.app .top{display:none}
 .itm p{margin:0;white-space:pre-wrap}.itm .c{font-weight:700;margin-top:.5em}.itm .c:first-child{margin-top:0}.itm .c::before{content:"$ ";color:var(--mute)}.itm .m{color:var(--mute)}
 .notm .itm{display:none}
 .cd,.itab,.tk,.itm{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
-/* componentes de la librería nxgov con sus tokens; los px del original van en em porque la pantalla 3D escala por font-size */
-.pv{--nxgov-color-primary:#0943B5;--nxgov-color-primary-hover:#4672C8;--nxgov-color-error:#A80521;--nxgov-color-error-light:#EECDD2;--nxgov-color-success:#158361;--nxgov-color-success-light:#CDE6DF;--nxgov-color-bg-subtle:#F4F4F4;--nxgov-color-border-input:#7E7E7E;--nxgov-color-disabled:#C8C8C8;--nxgov-radius-pill:1.5625em;--nxgov-radius-input:.3125em;--nxgov-radius-alert:.1875em;--nxgov-size-control-height:2.625em;
-  background:#fff;color:#000;border:1px solid var(--line);border-radius:.6em;padding:1.3em 1em;min-height:9em;display:grid;place-items:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.86em;line-height:1.45}
-.nxgov-button{--fg:#fff;--bg2:var(--nxgov-color-primary);--bd:var(--nxgov-color-primary);--fgh:#fff;--bgh:var(--nxgov-color-primary-hover);--bdh:var(--nxgov-color-primary-hover);
-  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:var(--nxgov-size-control-height);margin:0;padding:0 1.5em;border:1px solid var(--bd);border-radius:var(--nxgov-radius-pill);background:var(--bg2);color:var(--fg);font:inherit;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
-.nxgov-button--outline{--fg:var(--nxgov-color-primary);--bg2:#fff}
-.nxgov-button--danger{--fg:var(--nxgov-color-error);--bg2:#fff;--bd:var(--nxgov-color-error);--bgh:var(--nxgov-color-error);--bdh:var(--nxgov-color-error)}
-.nxgov-button:hover,.nxgov-button:focus-visible,.nxgov-button:active{border-color:var(--bdh);background:var(--bgh);color:var(--fgh)}
-.scr .pv .nxgov-button:focus-visible,.scr .pv .nxgov-input__control:focus,.scr .pv .nxgov-alert__close:focus-visible{outline:.125em solid #000;outline-offset:.19em}
-.nxgov-button[aria-disabled=true]{--fg:#fff;--bg2:var(--nxgov-color-disabled);--bd:var(--nxgov-color-disabled);--fgh:var(--fg);--bgh:var(--bg2);--bdh:var(--bd);cursor:not-allowed}
-.nxgov-button--outline[aria-disabled=true],.nxgov-button--danger[aria-disabled=true]{--fg:var(--nxgov-color-disabled);--bg2:#fff}
-.nxgov-button[aria-busy=true]{cursor:progress}
-.nxgov-button[aria-busy=true]::after{content:"";box-sizing:border-box;width:1.1em;height:1.1em;border:.14em solid currentColor;border-right-color:transparent;border-radius:50%;animation:nxspin .8s linear infinite}
-@keyframes nxspin{to{transform:rotate(1turn)}}
-.nxgov-field{display:grid;gap:.35em;width:100%;max-width:19em;text-align:left}
-.nxgov-field label{font-weight:700}.nxgov-field p{margin:0;font-size:.9em}.nxgov-field__help{color:#4C4C4C}
-.nxgov-input__control{box-sizing:border-box;width:100%;min-height:var(--nxgov-size-control-height);margin:0;padding:0 1em;border:1px solid var(--nxgov-color-border-input);border-radius:var(--nxgov-radius-input);background:#fff;color:#000;font:inherit;transition:border-color .15s,box-shadow .15s}
-.nxgov-input__control:focus{border-color:var(--nxgov-color-primary-hover);box-shadow:inset 0 0 0 1px var(--nxgov-color-primary-hover)}
-.nxgov-input__control[aria-invalid=true]{border-color:var(--nxgov-color-error);box-shadow:inset 0 0 0 1px var(--nxgov-color-error)}
-.nxgov-field__error{color:var(--nxgov-color-error);font-weight:700}.nxgov-field__error::before{content:"! ";display:inline-block;width:1.2em;height:1.2em;margin-right:.4em;border-radius:50%;background:var(--nxgov-color-error);color:#fff;text-align:center;line-height:1.2}
-.nxgov-field__ok{color:#0D684B}
-.nxgov-alert{--fg:var(--nxgov-color-primary);--bg2:var(--nxgov-color-bg-subtle);--bd:var(--nxgov-color-primary);box-sizing:border-box;display:flex;align-items:center;gap:.75em;width:100%;padding:.5em 1em;border:1px solid var(--bd);border-radius:var(--nxgov-radius-alert);background:var(--bg2);color:var(--fg);text-align:left}
-.nxgov-alert--success{--fg:#0D684B;--bg2:var(--nxgov-color-success-light);--bd:var(--nxgov-color-success)}
-.nxgov-alert--danger{--fg:var(--nxgov-color-error);--bg2:var(--nxgov-color-error-light);--bd:var(--nxgov-color-error)}
-.nxgov-alert p{margin:0;flex:1;min-width:0;padding-block:.3em}
-.nxgov-alert svg{width:1.5em;height:1.5em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.nxgov-alert__close{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:2em;height:2em;border-radius:var(--nxgov-radius-alert);flex:none;position:relative}
-.nxgov-alert__close::after{content:"";position:absolute;inset:-.4em}
-@media(prefers-reduced-motion:reduce){.nxgov-button[aria-busy=true]::after{animation:none;border-right-color:currentColor;opacity:.5}}
+/* vista previa: componentes del portafolio con su gama; el modo (noche/día) llega en variables desde ideHTML */
+.pv{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.6em;padding:1.3em 1em;min-height:9em;display:grid;place-items:center;font-size:.86em;line-height:1.45}
+.p-pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:.45em;min-height:2.75em;padding:0 1.1em;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--sur) 92%,transparent);color:var(--ink);font-weight:600}
+.p-pill.acc{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.p-qs{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center}
+.p-qs button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:2.75em;padding:0 1em;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:600;white-space:nowrap}
+.p-qs button:hover,.p-pill:hover{border-color:var(--ink)}.p-pill.acc:hover{border-color:var(--acc)}
+.p-toast{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:.7em;align-items:baseline;max-width:100%;padding:.75em 1.1em;border-radius:.75em;background:var(--ink);color:var(--bg);font-weight:600}
+.p-toast::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;translate:0 -1px}
+.scr .pv button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.icd.wide{grid-column:2/4}
+.itr .h{display:flex;align-items:center;gap:.4em}
 @container (max-width:52em){.idg{grid-template:2.9em auto auto auto auto/minmax(0,1fr);height:auto;min-height:100%}.win.ide{overflow:auto}
   .itr{grid-row:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:.3em;overflow:auto}.itr .h{display:none}.itr button{white-space:nowrap}
-  .ipv{order:1}.icd{order:2;border-right:0;border-top:1px solid var(--line)}.itm{order:3;grid-column:auto;height:auto}.idoc{grid-column:auto}
+  .ipv{order:1}.icd{order:2;border-right:0;border-top:1px solid var(--line)}.itm{order:3;grid-column:auto;height:auto}.idoc,.icd.wide{grid-column:auto}
   .idg .ebar{position:sticky;top:0;z-index:2;background:var(--sur)}.idg .ff,.idg .ebar .clk,.idg .lights,.idg .bk .lg{display:none}.idg .bk{order:-1}.idg .bk svg{display:block}}
-.scr.full .itr button,.scr.full .pvc button,.scr.full .tk button{min-height:44px}.scr.full .nxgov-alert__close{width:44px;height:44px}.scr.full .pv .nxgov-button,.scr.full .nxgov-input__control{min-height:44px}
+.scr.full .itr button,.scr.full .pvc button,.scr.full .tk button,.scr.full .pv button{min-height:44px}
 .tk i:not([style]){border-color:transparent}
 .scr.full .eb,.scr.full .erow,.scr.full .cl button{min-height:44px}.scr.full .eb{min-width:44px}
 .scr.full .etb button{min-width:44px;height:44px;padding:0 10px}
@@ -402,7 +385,7 @@ button.pc::after{content:"";position:absolute;right:.9em;top:.9em;width:.62em;he
 @container (max-width:58em){.win.mo{overflow:auto}.mos{position:static;margin:1em;grid-template-columns:1fr 1fr;grid-template-rows:none}.mos .pc{grid-area:auto;min-height:8.5em}.mos .p-hero,.mos .p-path,.mos .p-figs{grid-column:span 2}.p-hero .mg{font-size:2.2em;margin-top:1.2em}.p-figs{padding-top:3.4em}
   .sht{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;width:auto;max-width:none;max-height:min(78%,calc(100% - 4.4em));padding-bottom:16px;--from:translateY(1.5em)}.scm{position:fixed}}
 @container (max-width:34em){.tln{grid-template-columns:1fr 1fr;row-gap:1.6em}.tln span:nth-child(n+3)::before{display:none}.p-figs{flex-direction:column;align-items:stretch;gap:.9em}.mos .p-lang,.mos .p-cv,.mos .p-now,.mos .p-place{grid-column:span 2}}
-.scr.full .win.mo{top:2.2em}.scr.full .sht header button{width:44px;height:44px}.scr.full .p-cv .btn{min-height:44px}
+.scr.full .win.mo{top:2.2em;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.scr.full .mos{padding-bottom:env(safe-area-inset-bottom)}.scr.full .sht header button{width:44px;height:44px}.scr.full .p-cv .btn{min-height:44px}
 @media(prefers-reduced-motion:reduce){.mo.opening .pc,.sht{animation:none}button.pc{transition:none}}
 /* celular: contacto con interfaz de teléfono */
 .scr.ph{border-radius:2.6em;background:var(--sur);font-family:-apple-system,BlinkMacSystemFont,system-ui,"Schibsted Grotesk",sans-serif}
@@ -612,6 +595,196 @@ dialog.zoe{bottom:calc(var(--gb) + var(--kb,0px));height:min(60dvh,calc(100dvh -
 <div class="tip" id="tip"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- portátil (ESPEC §29.36): fragmentos del código de este mismo portafolio. Cada «#n» de un comentario se sustituye por t.ide.cmt[archivo][n] -->
+<script type="text/plain" id="src-fichas">// #0
+function chipRow(q, rows) {
+  let moved = false; // #4
+  // #1
+  const fade = () => {
+    q.classList.toggle('ml', q.scrollLeft > 2);
+    q.classList.toggle('mr', q.scrollLeft < q.scrollWidth - q.clientWidth - 2);
+  };
+  // #2
+  const fit = () => {
+    q.classList.remove('sc', 'ml', 'mr');
+    const lines = new Set([...q.children].map(b => b.offsetTop)).size;
+    if (lines > rows()) { q.classList.add('sc'); fade(); }
+  };
+  q.onscroll = fade;
+  // #3
+  q.addEventListener('wheel', e => {
+    if (q.scrollWidth <= q.clientWidth) return;
+    q.scrollLeft += e.deltaX || e.deltaY;
+    e.preventDefault();
+  }, { passive: false });
+  q.addEventListener('click', e => {
+    if (moved) { moved = false; e.stopPropagation(); }
+  }, true);
+  // #5
+  q.onkeydown = e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const b = d && e.target.closest('button');
+    const n = b && (d > 0 ? b.nextElementSibling : b.previousElementSibling);
+    if (n) { e.preventDefault(); n.focus(); }
+  };
+  fit();
+  return fit; // #6
+}</script>
+<script type="text/plain" id="src-pantallas">// #0
+const CS = [[-1, 1], [1, 1], [1, -1], [-1, -1]];
+
+function place(id) {
+  const sc = screens[id], st = S[id], el = st.el, q = [];
+  // #1
+  for (const [sx, sy] of CS) {
+    v.set(sx * sc.w / 2, sy * sc.h / 2, 0);
+    sc.mesh.localToWorld(v);
+    v.project(cam);
+    if (v.z > 1 || v.z < -1) { el.style.visibility = 'hidden'; return; }
+    q.push((v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight);
+  }
+  // #2
+  const [x0, y0, x1, y1, x2, y2, x3, y3] = q;
+  const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3;
+  const dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1;
+  const g = (sx * dy2 - dx2 * sy) / den;
+  const h = (dx1 * sy - sx * dy1) / den;
+  const W = st.W, H = st.H, k = (x1 - x0) / W;
+  el.style.visibility = 'visible';
+  // #3
+  el.style.transform = target === id && ft === 1
+    ? `translate(${Math.round(x0)}px,${Math.round(y0)}px) scale(${k})`
+    : `matrix3d(${(x1 - x0 + g * x1) / W},${(y1 - y0 + g * y1) / W},0,${g / W},` +
+      `${(x3 - x0 + h * x3) / H},${(y3 - y0 + h * y3) / H},0,${h / H},` +
+      `0,0,1,0,${x0},${y0},0,1)`;
+}
+// #4</script>
+<script type="text/plain" id="src-idiomas">// #0
+const TX = {
+  es: {
+    explore: 'Explorar el escritorio',
+    zones: ['Repisa', 'Escritorio', 'Ventana'],
+    yourTime: 'tu hora',
+    foundL: n => `${n} de ${TOTAL} descubiertos`, // #1
+    goTo: (n, w) => `Ir a ${n}, en el ${w}`,
+  },
+  en: {
+    explore: 'Explore the desk',
+    zones: ['Shelf', 'Desk', 'Window'],
+    yourTime: 'your time',
+    foundL: n => `${n} of ${TOTAL} found`,
+    goTo: (n, w) => `Go to ${n}, on the ${w}`,
+  }
+};
+let lang = 'es', t = TX.es;
+
+// #2
+function setLang(l) {
+  lang = l; t = TX[l];
+  try {
+    localStorage.setItem('lang', l);
+    history.replaceState(null, '', '#' + l); // #3
+  } catch {}
+  chrome();
+  document.dispatchEvent(new Event('lang'));
+  for (const s in S) render(s); // #4
+}
+
+// #5
+let l = { '#en': 'en', '#es': 'es' }[location.hash];
+try { l = l || localStorage.getItem('lang'); } catch {}
+setLang(TX[l] ? l : navigator.language.startsWith('es') ? 'es' : 'en');</script>
+<script type="text/plain" id="src-sonido">// #0
+const MIX = { master: 10, amb: -12, mus: -8, th: -6, fx: -10, ui: -20, duck: -6 };
+const dB = v => 10 ** (v / 20);
+
+// #1
+const panK = () => mob() ? .5 : 1;
+
+// #2
+const ac = () => {
+  if (!actx) {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    const pre = actx.createGain();
+    const cp = actx.createDynamicsCompressor();
+    const lim = actx.createDynamicsCompressor();
+    set(cp, { threshold: -14, ratio: 3, knee: 6, attack: .01, release: .25 });
+    set(lim, { threshold: -1, ratio: 20, knee: 0, attack: .003, release: .1 });
+    master = actx.createGain();
+    master.gain.value = mute ? 0 : 1;
+    pre.gain.value = dB(MIX.master);
+    pre.connect(cp); cp.connect(lim); lim.connect(master);
+    master.connect(actx.destination);
+    // #3
+    ['amb', 'mus', 'th', 'fx', 'ui'].forEach(k => {
+      BUS[k] = actx.createGain();
+      BUS[k].gain.value = dB(MIX[k]);
+    });
+    // #4
+    BUS.amb.connect(bq('lowpass', 7000, pn(.5, pre)));
+    BUS.fx.connect(bq('highpass', 90, pre));
+    BUS.th.connect(pre); BUS.mus.connect(pre); BUS.ui.connect(pre);
+  }
+  actx.resume(); // #5
+  return actx;
+};</script>
+<script type="text/plain" id="src-boton">/* #0 */
+.pill {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sur) 92%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+/* #1 */
+.ex {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--accink);
+}
+.pill:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}</script>
+<script type="text/plain" id="src-ficha">/* #0 */
+.qs button {
+  min-height: 44px;
+  padding: 0 1em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.qs button:hover {
+  border-color: var(--ink);
+}
+/* #1 */
+.qs button:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}</script>
+<script type="text/plain" id="src-aviso">/* #0 */
+.toast {
+  display: flex;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+/* #1 */
+.toast::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px currentColor;
+}</script>
 <script type="module">
 let THREE = null, GLTFLoader = null, Meshopt = null; try { THREE = await import('three'); ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')); ({ MeshoptDecoder: Meshopt } = await import('three/addons/libs/meshopt_decoder.module.js')); } catch (e) { console.error(e); }
 {
@@ -697,15 +870,19 @@ const TX = {
             { h: 'Un proyecto académico, contado como tal.', g: [['25', 'diapositivas de presentación'], ['4', 'entregas: presentación, wireframes, sistema de diseño y diseño final'], ['0', 'usuarios reales: es un proyecto de máster']], n: 'No hay producto en el mercado ni datos de uso.' }],
           notes: [[1, '.fg div:nth-child(3)', 'El puntaje resume, no reemplaza: quien quiera el detalle lo tiene en la ficha del proyecto.'], [4, '.fg div:nth-child(3)', 'Sin usuarios reales, lo que se puede evaluar aquí es el razonamiento. Prefiero decirlo yo.']] } } },
     codeT: 'Código', codeDir: 'diseno-a-codigo', aboutFile: 'perfil.md',
-    ide: { proj: 'diseno-a-codigo', comps: 'Componentes', docsL: 'Notas', tree: 'Archivos', prevL: 'Vista previa', tokL: 'Tokens que usa', termL: 'Terminal: historial resumido', termT: 'Mostrar u ocultar la terminal', copyTok: 'Copiar', variant: 'Variante', dis: 'Deshabilitado', again: 'Mostrar de nuevo', closeA: 'Cerrar notificación',
-      files: { boton: ['boton.css', 'Botón'], campo: ['campo.css', 'Campo de formulario'], alerta: ['alerta.css', 'Alerta'], metodo: ['metodo.md', 'Cómo trabajo'], prueba: ['prueba.md', 'JCC Digital en cifras'], freelance: ['freelance.md', 'Para tu proyecto'] },
-      vs: { primary: 'Primario', outline: 'Contorno', danger: 'Peligro', info: 'Información', success: 'Éxito' },
-      btn: 'Presentar declaración', busy: 'Enviando…', fl: 'Correo de notificación', fh: 'Aquí llega el acuse de recibo.', fe: 'Escribe un correo válido, como nombre@entidad.gov.co.', fok: 'Correo válido.',
-      pre: { info: 'Información: ', success: 'Éxito: ', danger: 'Error: ' }, al: { info: 'Esta sección se habilita cuando presentas una declaración de corrección.', success: 'Tu declaración quedó presentada.', danger: 'No pudimos guardar los cambios. Inténtalo de nuevo.' },
-      hint: { boton: 'Pasa el cursor, recorre con Tab y actívalo: tiene estado de espera.', campo: 'Escribe un correo y sal del campo: el error va con texto, no solo con color.', alerta: 'El tipo va escrito para lectores de pantalla y la alerta no se cierra sola.' },
-      cm: { boton: 'nxgov-button: píldora de 42 px; las variantes solo cambian variables', campo: 'nxgov-input: el foco siempre se ve; el error no depende solo del color', alerta: 'nxgov-alert: tres variantes; no se cierra sola (WCAG 2.2.1)' },
-      term: [['c', 'git -C jcc-digital rev-list --count HEAD'], ['o', '246   desde 2026-09-22 · 71 feat · 51 fix · 107 docs'], ['c', 'git -C jcc-digital log --reverse   (resumido)'], ['o', '2026-09-22  Fase 1: cimientos, sistema de diseño y datos de prueba'], ['o', '2026-09-23  feat(fase-2): flujos de entrada, activación y autenticación'], ['o', '2026-10-14  feat(validacion): pantalla de tarjeta consultada al leer un QR'], ['o', '2026-11-26  fix(qr): el QR dinámico vence a los 20 s exactos'], ['o', '2026-12-09  feat(textos): ajustes de texto pedidos por la entidad'],
-        ['c', 'git -C nxgov log --reverse   (14 commits, resumido)'], ['o', '2026-10-15  feat: sprint 1, tokens, átomos y lista de declaraciones'], ['o', '2026-10-15  feat(alert): nxgov-alert con variantes'], ['o', '2026-10-15  feat(form): nxgov-field, nxgov-input y nxgov-select con validación accesible'], ['o', '2026-10-16  fix(bootstrap): componentes independientes de Bootstrap 5'], ['o', '2026-11-03  feat(ica): componentes y tokens para el módulo ICA'], ['m', '# base: Kit GOV.CO 9.2 · CDN v5 · WCAG 2.1 AA'], ['m', '# Yo diseño y valido cada pantalla; el agente de IA escribe el código: desarrollo asistido por IA.']] },
+    ide: { proj: 'portafolio', comps: 'Componentes', codeL: 'Código', docsL: 'Notas', tree: 'Archivos', prevL: 'Vista previa', tokL: 'Tokens que usa', termL: 'Terminal: historial resumido', termT: 'Mostrar u ocultar la terminal', copyTok: 'Copiar', variant: 'Variante', theme: 'Modo', again: 'Mostrar de nuevo',
+      files: { metodo: ['metodo.md', 'Cómo trabajo'], prueba: ['prueba.md', 'JCC Digital en cifras'], freelance: ['freelance.md', 'Para tu proyecto'], fichas: ['fichas.js', 'Fichas del chat de Zoe'], pantallas: ['pantallas.js', 'El HTML pegado a cada pantalla 3D'], idiomas: ['idiomas.js', 'Diccionario de idiomas'], sonido: ['sonido.js', 'Mezcla de sonido'], boton: ['boton.css', 'Botón «Explorar el escritorio»'], ficha: ['ficha.css', 'Ficha del chat'], aviso: ['aviso.css', 'Aviso de objeto'] },
+      vs: { acc: 'Acento', line: 'Contorno', night: 'Noche', day: 'Día' },
+      hint: { boton: 'Pasa el cursor y recórrelo con Tab: el foco siempre se ve. En pantallas táctiles mide 44 px de alto.', ficha: 'Son botones de verdad: con Tab y las flechas se recorren sin ratón.', aviso: 'Tócalo para cerrarlo. En el sitio se va solo, entre 3 y 6 s según lo largo que sea.' },
+      cmt: { fichas: ['Fichas del chat de Zoe: varias filas y, solo si no caben, una fila que se desliza.', 'Degradado en el borde que todavía esconde fichas.', 'Cuenta las filas reales; si pasan del límite, la fila se vuelve deslizable.', 'En escritorio la rueda vertical también desplaza en horizontal: no hay otra forma de llegar.', 'Soltar un arrastre no es pulsar una ficha.', 'Con las flechas del teclado se pasa de ficha en ficha.', 'Devuelve fit para volver a medir al cambiar el tamaño o el idioma.'],
+        pantallas: ['Pega el HTML de cada pantalla a su malla 3D. Las cuatro esquinas, en este orden.', 'Proyecta cada esquina a píxeles; si alguna queda detrás de la cámara, la pantalla se oculta.', 'Homografía: con cuatro puntos sale la perspectiva exacta, sin librerías.', 'Al llegar, píxeles enteros para que el texto se lea nítido; durante el vuelo, matrix3d.', 'Se llama en cada fotograma: el HTML sigue siendo HTML, accesible y con texto seleccionable.'],
+        idiomas: ['Todos los textos viven en un diccionario por idioma; nada va escrito en el HTML.', 'Las frases con números son funciones: cada idioma ordena las palabras a su manera.', 'Cambiar de idioma vuelve a pintar todo sin recargar la página.', 'El idioma va en la URL, así un enlace abre en el idioma en que se compartió.', 'Cada pantalla se vuelve a pintar con sus textos nuevos.', 'Primero la URL, luego lo último elegido y, si no hay nada, el idioma del navegador.'],
+        sonido: ['Los archivos están todos a −23 LUFS: estos números, en dB, son lo único que se ajusta de oído.', 'En el altavoz de un teléfono el paneo completo suena raro: se queda en la mitad.', 'Un solo contexto: sonido → bus → ajuste general → compresor suave → limitador → salida.', 'Un bus por categoría: ambiente, música, tema, efectos e interfaz.', 'La ventana queda a la derecha y tras el vidrio; los efectos cortos no retumban.', 'Nada suena al cargar: el contexto arranca con la primera interacción.'],
+        boton: ['El botón de entrada: píldora de 44 px con la gama del sitio.', 'La variante de acento usa el naranja señal; el texto sobre él es casi negro para pasar AA.'],
+        ficha: ['Ficha del chat de Zoe: 44 px de alto para el dedo, sin cortar el texto.', 'El foco siempre se ve, con el mismo naranja del acento.'],
+        aviso: ['Aviso de objeto: crema sobre petróleo de noche, al revés de día.', 'El punto es un anillo: no compite con el texto.'] },
+      term: [['c', 'git rev-list --count HEAD'], ['o', '36   del 2026-12-09 al 2026-12-13'], ['c', 'git log --reverse --date=short   (resumido)'], ['o', '2026-12-09  Primera escena: escritorio 3D con pantallas de HTML'], ['o', '2026-12-10  Modelos GLB en local, Zoe y su chat, ES|EN'], ['o', '2026-12-12  Pantallas: editor de diseño, «Sobre mí», celular y portátil'], ['o', '2026-12-12  Sala: árbol, silla, planta, corcho, diploma y guitarra'], ['o', '2026-12-12  Cargador de arranque sia·OS'], ['o', '2026-12-13  Móvil por zonas y publicado en GitHub Pages'], ['o', '2026-12-13  Carga optimizada: de 5,27 a 3,38 MB en mallas'], ['o', '2026-12-13  Sonido: mezcla por buses, compresor y limitador'],
+        ['m', '# Yo diseño, decido y reviso cada cambio; el agente de IA escribe el código: desarrollo asistido por IA.']] },
     docs: {
       get metodo() { return mdoc(TX.es.cork); },
       prueba: `<h2>La prueba: una app oficial en las tiendas.</h2><div class="big">${fig('100+', 'pantallas en JCC Digital, app oficial para iOS y Android')}${fig('240+', 'commits dirigiendo agentes de IA en Flutter')}${fig('15+', 'sitios sobre un mismo sistema de diseño')}</div><p>Yo diseño y valido; el agente escribe el código. El caso completo está en el monitor izquierdo.</p><div class="cta"><button class="btn" data-go="work">Ver los casos</button></div>`,
@@ -831,15 +1008,19 @@ const TX = {
             { h: 'An academic project, told as one.', g: [['25', 'presentation slides'], ['4', 'deliverables: presentation, wireframes, design system and final design'], ['0', "real users: it is a master's project"]], n: 'There is no product on the market and no usage data.' }],
           notes: [[1, '.fg div:nth-child(3)', "The score summarizes, it doesn't replace: anyone who wants the detail has it in the project listing."], [4, '.fg div:nth-child(3)', "With no real users, what can be judged here is the reasoning. I'd rather say so myself."]] } } },
     codeT: 'Code', codeDir: 'design-to-code', aboutFile: 'profile.md',
-    ide: { proj: 'design-to-code', comps: 'Components', docsL: 'Notes', tree: 'Files', prevL: 'Preview', tokL: 'Tokens it uses', termL: 'Terminal: summarized history', termT: 'Show or hide the terminal', copyTok: 'Copy', variant: 'Variant', dis: 'Disabled', again: 'Show again', closeA: 'Close notification',
-      files: { boton: ['button.css', 'Button'], campo: ['field.css', 'Form field'], alerta: ['alert.css', 'Alert'], metodo: ['method.md', 'How I work'], prueba: ['proof.md', 'JCC Digital in numbers'], freelance: ['freelance.md', 'For your project'] },
-      vs: { primary: 'Primary', outline: 'Outline', danger: 'Danger', info: 'Info', success: 'Success' },
-      btn: 'File return', busy: 'Sending…', fl: 'Notification email', fh: 'The receipt is sent here.', fe: 'Enter a valid email, like name@agency.gov.co.', fok: 'Valid email.',
-      pre: { info: 'Information: ', success: 'Success: ', danger: 'Error: ' }, al: { info: 'This section is enabled when you file an amended return.', success: 'Your return has been filed.', danger: 'We could not save your changes. Try again.' },
-      hint: { boton: 'Hover it, reach it with Tab and press it: it has a busy state.', campo: 'Type an email and leave the field: the error comes with text, not just color.', alerta: 'The type is written out for screen readers and the alert never closes on its own.' },
-      cm: { boton: 'nxgov-button: 42 px pill; variants only change variables', campo: 'nxgov-input: focus is always visible; the error does not rely on color alone', alerta: 'nxgov-alert: three variants; it never closes on its own (WCAG 2.2.1)' },
-      term: [['c', 'git -C jcc-digital rev-list --count HEAD'], ['o', '246   since 2026-09-22 · 71 feat · 51 fix · 107 docs'], ['c', 'git -C jcc-digital log --reverse   (summarized)'], ['o', '2026-09-22  Phase 1: foundations, design system and test data'], ['o', '2026-09-23  feat(phase-2): sign-in, activation and authentication flows'], ['o', '2026-10-14  feat(validation): card screen shown after scanning a QR'], ['o', '2026-11-26  fix(qr): the dynamic QR expires at exactly 20 s'], ['o', '2026-12-09  feat(copy): text changes requested by the agency'],
-        ['c', 'git -C nxgov log --reverse   (14 commits, summarized)'], ['o', '2026-10-15  feat: sprint 1, tokens, atoms and declaration list'], ['o', '2026-10-15  feat(alert): nxgov-alert with variants'], ['o', '2026-10-15  feat(form): nxgov-field, nxgov-input and nxgov-select with accessible validation'], ['o', '2026-10-16  fix(bootstrap): components independent from Bootstrap 5'], ['o', '2026-11-03  feat(ica): components and tokens for the ICA module'], ['m', '# base: GOV.CO Kit 9.2 · CDN v5 · WCAG 2.1 AA'], ['m', '# I design and validate every screen; the AI agent writes the code: AI-assisted development.']] },
+    ide: { proj: 'portfolio', comps: 'Components', codeL: 'Code', docsL: 'Notes', tree: 'Files', prevL: 'Preview', tokL: 'Tokens it uses', termL: 'Terminal: summarized history', termT: 'Show or hide the terminal', copyTok: 'Copy', variant: 'Variant', theme: 'Mode', again: 'Show again',
+      files: { metodo: ['method.md', 'How I work'], prueba: ['proof.md', 'JCC Digital in numbers'], freelance: ['freelance.md', 'For your project'], fichas: ['chips.js', "Zoe's chat chips"], pantallas: ['screens.js', 'HTML pinned to each 3D screen'], idiomas: ['languages.js', 'Language dictionary'], sonido: ['sound.js', 'Sound mix'], boton: ['button.css', '“Explore the desk” button'], ficha: ['chip.css', 'Chat chip'], aviso: ['toast.css', 'Object notice'] },
+      vs: { acc: 'Accent', line: 'Outline', night: 'Night', day: 'Day' },
+      hint: { boton: 'Hover it and reach it with Tab: focus is always visible. On touch screens it is 44 px tall.', ficha: 'They are real buttons: Tab and the arrow keys move through them without a mouse.', aviso: 'Tap it to close it. On the site it leaves on its own after 3 to 6 s, depending on its length.' },
+      cmt: { fichas: ["Zoe's chat chips: several rows and, only if they don't fit, one row that scrolls.", 'A fade on the edge that still hides chips.', 'Counts the real rows; past the limit, the row becomes scrollable.', 'On desktop the vertical wheel also scrolls sideways: there is no other way to reach them.', 'Releasing a drag is not pressing a chip.', 'The arrow keys move from chip to chip.', 'Returns fit to measure again when the size or language changes.'],
+        pantallas: ['Pins the HTML of each screen to its 3D mesh. The four corners, in this order.', 'Projects each corner to pixels; if one is behind the camera, the screen hides.', 'Homography: four points give the exact perspective, no libraries.', 'On arrival, whole pixels so the text stays sharp; while flying, matrix3d.', 'Runs every frame: the HTML is still HTML, accessible and with selectable text.'],
+        idiomas: ['Every text lives in a dictionary per language; nothing is written in the HTML.', 'Sentences with numbers are functions: each language orders its words its own way.', 'Switching language repaints everything without reloading the page.', 'The language goes in the URL, so a link opens in the language it was shared in.', 'Each screen repaints with its new texts.', 'First the URL, then the last choice and, if there is none, the browser language.'],
+        sonido: ['Every file is at −23 LUFS: these numbers, in dB, are the only thing tuned by ear.', 'On a phone speaker full panning sounds odd: it stays at half.', 'One context: sound → bus → overall level → gentle compressor → limiter → output.', 'One bus per category: ambience, music, theme, effects and interface.', 'The window is on the right and behind glass; short effects do not boom.', 'Nothing plays on load: the context starts with the first interaction.'],
+        boton: ['The entry button: a 44 px pill in the site palette.', 'The accent variant uses signal orange; the text on it is near-black to pass AA.'],
+        ficha: ["Zoe's chat chip: 44 px tall for a finger, without cutting the text.", 'Focus is always visible, in the same accent orange.'],
+        aviso: ['Object notice: cream on petrol at night, the other way round by day.', 'The dot is a ring: it does not compete with the text.'] },
+      term: [['c', 'git rev-list --count HEAD'], ['o', '36   from 2026-12-09 to 2026-12-13'], ['c', 'git log --reverse --date=short   (summarized)'], ['o', '2026-12-09  First scene: 3D desk with HTML screens'], ['o', '2026-12-10  Local GLB models, Zoe and her chat, ES|EN'], ['o', '2026-12-12  Screens: design editor, About, phone and laptop'], ['o', '2026-12-12  Room: tree, chair, plant, cork board, diploma and guitar'], ['o', '2026-12-12  sia·OS boot loader'], ['o', '2026-12-13  Mobile by zones and published on GitHub Pages'], ['o', '2026-12-13  Faster loading: meshes from 5.27 to 3.38 MB'], ['o', '2026-12-13  Sound: bus mix, compressor and limiter'],
+        ['m', '# I design, decide and review every change; the AI agent writes the code: AI-assisted development.']] },
     docs: {
       get metodo() { return mdoc(TX.en.cork); },
       prueba: `<h2>The proof: an official app in the stores.</h2><div class="big">${fig('100+', 'screens in JCC Digital, the official iOS and Android app')}${fig('240+', 'commits directing AI agents in Flutter')}${fig('15+', 'sites on a single design system')}</div><p>I design and validate; the agent writes the code. The full case is on the left monitor.</p><div class="cta"><button class="btn" data-go="work">See the cases</button></div>`,
@@ -903,44 +1084,35 @@ let lang = 'es', t = TX.es;
 /* ---------- content ---------- */
 /* ---------- editor de diseño del monitor izquierdo (ESPEC §29.2): cada caso es una página con cinco marcos ---------- */
 const CLIENT_IMG = true; // capturas de Alianzas que ya estaban publicadas; en false cada marco dibuja su esquema (permiso de Nexura pendiente)
-/* ---------- portátil: del diseño al código (ESPEC §29.4). Reglas y tokens resumidos de la librería nxgov ---------- */
-const IDE = { f: 'boton', v: { boton: 'primary', alerta: 'info' }, off: false, busy: false, shut: false, tm: true, val: '', fs: '' };
-const NX = {
-  boton: { vs: ['primary', 'outline', 'danger'], tok: [['--nxgov-color-primary', '#0943B5'], ['--nxgov-color-primary-hover', '#4672C8'], ['--nxgov-color-error', '#A80521'], ['--nxgov-radius-pill', '25px'], ['--nxgov-size-control-height', '42px'], ['--nxgov-focus-ring-width', '2px']],
-    css: ['.nxgov-button {', '  min-height: var(--nxgov-size-control-height);', '  padding: 11px var(--nxgov-space-600);', '  border: 1px solid var(--nxgov-button-border);', '  border-radius: var(--nxgov-radius-pill);', '  background-color: var(--nxgov-button-bg);', '  color: var(--nxgov-button-fg);', '}', '.nxgov-button--danger {', '  --nxgov-button-fg: var(--nxgov-color-error);', '  --nxgov-button-border: var(--nxgov-color-error);', '}', '.nxgov-button:hover,', '.nxgov-button:focus-visible {', '  background-color: var(--nxgov-button-bg-hover);', '}', '.nxgov-button:focus-visible {', '  outline: var(--nxgov-focus-ring-width) solid var(--nxgov-focus-ring-color);', '  outline-offset: var(--nxgov-focus-ring-offset);', '}'] },
-  campo: { tok: [['--nxgov-color-border-input', '#7E7E7E'], ['--nxgov-color-primary-hover', '#4672C8'], ['--nxgov-color-danger', '#A80521'], ['--nxgov-radius-input', '5px'], ['--nxgov-font-size-body-1', '0.9375rem']],
-    css: ['.nxgov-input__control {', '  border: 1px solid var(--nxgov-color-border-input);', '  border-radius: var(--nxgov-radius-input);', '  font-size: var(--nxgov-font-size-body-1);', '}', '.nxgov-input__control:focus {', '  border-color: var(--nxgov-color-primary-hover);', '  outline: var(--nxgov-focus-ring-width) solid var(--nxgov-focus-ring-color);', '}', '.nxgov-input__control[aria-invalid="true"] {', '  border-color: var(--nxgov-color-danger);', '  box-shadow: inset 0 0 0 1px var(--nxgov-color-danger);', '}'] },
-  alerta: { vs: ['info', 'success', 'danger'], tok: [['--nxgov-alert-info-border', '#0943B5'], ['--nxgov-alert-info-bg', '#F4F4F4'], ['--nxgov-alert-success-bg', '#CDE6DF'], ['--nxgov-alert-danger-fg', '#A80521'], ['--nxgov-alert-danger-bg', '#EECDD2'], ['--nxgov-radius-alert', '3px']],
-    css: ['.nxgov-alert {', '  padding: var(--nxgov-space-200) var(--nxgov-space-400);', '  border: 1px solid var(--nxgov-alert-border);', '  border-radius: var(--nxgov-radius-alert);', '  background-color: var(--nxgov-alert-bg);', '  color: var(--nxgov-alert-fg);', '}', '.nxgov-alert--danger {', '  --nxgov-alert-fg: var(--nxgov-color-error);', '  --nxgov-alert-bg: var(--nxgov-color-error-light);', '  --nxgov-alert-border: var(--nxgov-color-error);', '}'] }
-};
-const hl = l => l.replace(/(\/\*.*\*\/)|^(\s+[\w-]+)(?=:)|(--[\w-]+)/g, (m, c, p) => c ? `<i>${m}</i>` : p ? `<em>${m}</em>` : `<b>${m}</b>`);
+/* ---------- portátil: editor con el código de este portafolio (ESPEC §29.36). Notas primero; los fragmentos viven en <script type="text/plain"> ---------- */
+const IDE = { f: 'metodo', v: { boton: 'acc' }, th: 'night', shut: false, tm: true };
+const CODE = ['fichas', 'pantallas', 'idiomas', 'sonido'];
+// la gama del sitio (petróleo, crema y naranja señal), en sus dos modos
+const PAL = { night: { '--bg': '#15262c', '--sur': '#1b2f36', '--ink': '#f1e9da', '--line': '#2f4750', '--acc': '#ff4d1c', '--accink': '#1c0700' }, day: { '--bg': '#e6e0d2', '--sur': '#fbf7ee', '--ink': '#16242a', '--line': '#d2cab8', '--acc': '#ff4d1c', '--accink': '#1c0700' } };
+const PF = { boton: { vs: ['acc', 'line'], tok: ['--acc', '--accink', '--sur', '--ink', '--line'] }, ficha: { tok: ['--sur', '--ink', '--line', '--acc'] }, aviso: { tok: ['--ink', '--bg'] } };
+const src = (f, c) => document.getElementById('src-' + f).textContent.replace(/(\/\/|\/\*) #(\d+)/g, (m, k, n) => `${k} ${c[n]}`).split('\n');
+const hl = l => l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/(\/\*.*?\*\/|\/\/.*$)|('[^']*'|`[^`]*`)|\b(const|let|function|return|if|for|of|new|try|catch)\b|^(\s+[\w-]+)(?=:)|(--[\w-]+)/g, (m, c, q, k, p) => c ? `<i>${m}</i>` : q ? `<b>${m}</b>` : k || p ? `<em>${m}</em>` : `<b>${m}</b>`);
 function ideHTML() {
-  const e = t.ide, f = IDE.f, C = NX[f], v = IDE.v[f], ic = { info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.010"/>', success: '<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>', danger: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.500v.010"/>' };
+  const e = t.ide, f = IDE.f, C = PF[f], v = IDE.v[f], P = PAL[IDE.th], isCode = CODE.includes(f);
   const fb = k => `<button data-file="${k}" aria-current="${k === f}">${svg('<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>')}${e.files[k][0]}</button>`;
-  const stage = { boton: () => `<button class="nxgov-button nxgov-button--${v}" data-ide="tap"${IDE.off ? ' aria-disabled="true"' : ''}${IDE.busy ? ' aria-busy="true"' : ''}>${IDE.busy ? e.busy : e.btn}</button>`,
-    campo: () => `<div class="nxgov-field"><label for="ifd">${e.fl}</label><p id="ifh" class="nxgov-field__help">${e.fh}</p><input id="ifd" class="nxgov-input__control" type="email" required pattern="[^@ ]+@[^@ ]+[.][^@ ]+" autocomplete="off" aria-describedby="ifh ife" value="${IDE.val.replace(/[&"<]/g, '')}"><p id="ife" aria-live="polite" hidden></p></div>`,
-    alerta: () => IDE.shut ? `<button class="nxgov-button nxgov-button--outline" data-ide="shut">${e.again}</button>` : `<div class="nxgov-alert nxgov-alert--${v}" role="${v === 'danger' ? 'alert' : 'status'}">${svg(ic[v])}<p><span class="sr">${e.pre[v]}</span>${e.al[v]}</p><button class="nxgov-alert__close" data-ide="shut" aria-label="${e.closeA}">${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>` };
+  const grp = (h, ks) => `<p class="h">${svg('<path d="M3 7h6l2 2h10v10H3z"/>')}${h}</p>${ks.map(fb).join('')}`;
+  const seg = (vs, cur, a) => vs.map(k => `<button data-ide="${a}" data-v="${k}" aria-pressed="${k === cur}">${e.vs[k]}</button>`).join('');
+  const stage = { boton: () => `<button class="p-pill${v === 'acc' ? ' acc' : ''}">${t.explore}<span aria-hidden="true">→</span></button>`,
+    ficha: () => `<div class="p-qs">${t.z.quick.slice(0, 3).map(q => `<button>${q[1]}</button>`).join('')}</div>`,
+    aviso: () => IDE.shut ? `<button class="p-pill" data-ide="shut">${e.again}</button>` : `<button class="p-toast" data-ide="shut">${t.toast.musOn}</button>` };
+  const code = `<div class="icd${isCode ? ' wide' : ''}"><p class="itab mono"><b>${e.files[f][0]}</b><span>${e.files[f][1]}</span></p><ol class="cd mono">${(C || isCode) ? src(f, e.cmt[f]).map(l => `<li>${hl(l)}</li>`).join('') : ''}</ol></div>`;
   return `<div class="idg${IDE.tm ? '' : ' notm'}"><header class="ebar"><div class="lights"><button class="r" data-home aria-label="${t.closeW}"></button><button class="y" data-home aria-label="${t.minW}"></button><button class="g" data-ide="term" aria-label="${e.termT}" aria-pressed="${IDE.tm}"></button></div>
       <p class="fn"><span class="ff">${e.proj} / </span><b>${e.files[f][0]}</b></p><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.backS}</span></button></header>
-    <nav class="itr" aria-label="${e.tree}"><p class="h">${e.comps}</p>${Object.keys(NX).map(fb).join('')}<p class="h">${e.docsL}</p>${Object.keys(t.docs).map(fb).join('')}</nav>
-    ${C ? `<div class="icd"><p class="itab mono"><b>${e.files[f][0]}</b><span>${e.files[f][1]}</span></p><ol class="cd mono">${[`/* ${e.cm[f]} */`, ...C.css].map(l => `<li>${hl(l)}</li>`).join('')}</ol></div>
-    <aside class="ipv" aria-label="${e.prevL}"><h2 class="ih">${e.prevL}</h2>${f === 'campo' ? '' : `<div class="pvc" role="group" aria-label="${e.variant}">${C.vs.map(k => `<button data-ide="v" data-v="${k}" aria-pressed="${k === v}">${e.vs[k]}</button>`).join('')}${f === 'boton' ? `<button data-ide="off" aria-pressed="${IDE.off}">${e.dis}</button>` : ''}</div>`}
-      <div class="pv">${stage[f]()}</div><p class="pvn">${e.hint[f]}</p>
-      <h2 class="ih">${e.tokL}</h2><ul class="tk mono">${C.tok.map(([n, val]) => `<li><button data-copy="var(${n})" aria-label="${e.copyTok} ${n}, ${val}"><i${val[0] === '#' ? ` style="--c:${val}"` : ''}></i><span>${n}</span><b>${val}</b></button></li>`).join('')}</ul></aside>` : `<div class="main idoc">${t.docs[f]}</div>`}
+    <nav class="itr" aria-label="${e.tree}">${grp(e.docsL, Object.keys(t.docs))}${grp(e.codeL, CODE)}${grp(e.comps, Object.keys(PF))}</nav>
+    ${C ? `${code}
+    <aside class="ipv" aria-label="${e.prevL}"><h2 class="ih">${e.prevL}</h2><div class="pvc" role="group" aria-label="${e.theme}">${seg(['night', 'day'], IDE.th, 'th')}</div>${C.vs ? `<div class="pvc" role="group" aria-label="${e.variant}">${seg(C.vs, v, 'v')}</div>` : ''}
+      <div class="pv" style="${Object.entries(P).map(([k, x]) => `${k}:${x}`).join(';')}">${stage[f]()}</div><p class="pvn">${e.hint[f]}</p>
+      <h2 class="ih">${e.tokL}</h2><ul class="tk mono">${C.tok.map(n => `<li><button data-copy="var(${n})" aria-label="${e.copyTok} ${n}, ${P[n]}"><i style="--c:${P[n]}"></i><span>${n}</span><b>${P[n]}</b></button></li>`).join('')}</ul></aside>` : isCode ? code : `<div class="main idoc">${t.docs[f]}</div>`}
     <section class="itm mono" tabindex="0" aria-label="${e.termL}">${e.term.map(([k, x]) => `<p class="${k}">${x}</p>`).join('')}</section></div>`;
 }
 function ideAct(a, v) {
-  const el = S.code.el, draw = () => { render('code'); el.querySelector(`[data-ide="${a}"]` + (v ? `[data-v="${v}"]` : ''))?.focus({ preventScroll: true }); };
-  if (a === 'v') { IDE.v[IDE.f] = v; IDE.shut = false; } else if (a === 'off') IDE.off = !IDE.off; else if (a === 'shut') IDE.shut = !IDE.shut; else if (a === 'term') IDE.tm = !IDE.tm;
-  else if (a === 'tap') { if (IDE.off || IDE.busy) return; IDE.busy = true; setTimeout(() => { IDE.busy = false; const had = el.contains(document.activeElement); render('code'); if (had) el.querySelector('[data-ide="tap"]')?.focus({ preventScroll: true }); }, 1400); }
-  draw();
-}
-// el campo valida sin volver a pintar, para no perder el foco ni lo escrito
-function ideMount() {
-  const el = S.code.el, i = el.querySelector('#ifd'), m = el.querySelector('#ife'); if (!i) return;
-  const set = () => { const s = IDE.fs; i.setAttribute('aria-invalid', s === 'bad'); m.hidden = !s; m.className = s === 'bad' ? 'nxgov-field__error' : 'nxgov-field__ok'; m.textContent = s === 'bad' ? t.ide.fe : s ? t.ide.fok : ''; };
-  const chk = () => { IDE.val = i.value; IDE.fs = i.checkValidity() ? 'ok' : 'bad'; set(); };
-  i.onchange = chk; i.oninput = () => { IDE.val = i.value; if (IDE.fs) chk(); }; set();
+  if (a === 'v') IDE.v[IDE.f] = v; else if (a === 'th') IDE.th = v; else if (a === 'shut') IDE.shut = !IDE.shut; else if (a === 'term') IDE.tm = !IDE.tm;
+  render('code'); S.code.el.querySelector(`[data-ide="${a}"]` + (v ? `[data-v="${v}"]` : ''))?.focus({ preventScroll: true });
 }
 const wfR = (x, y, w, h, r = 2, c = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"${c ? ` class="${c}"` : ''}/>`, wfT = (x, y, w) => wfR(x, y, w, 2.6, 1.3, 't');
 const wfPhone = (x, y, b) => `<g transform="translate(${x} ${y})">${wfR(0, 0, 84, 168, 12, 'p')}${wfR(32, 6, 20, 3, 1.5, 't')}${b}</g>`;
@@ -1193,7 +1365,7 @@ function render(s) {
     ${p.ed || p.ide ? '' : `<div class="mbar"><span class="logo">sia</span><b>${t.apps[s][0]}</b><span class="ctx">${p.ctx()}</span><span class="clk mono">${clockB()}</span>${langSel()}<button data-home>${t.back}</button></div>`}
     ${p.ed || p.ide ? `<section class="win ${p.ed ? 'ed' : 'ide'}" tabindex="-1" aria-label="${p.t()}">${p.html()}</section>` : p.mo ? `<section class="win mo" tabindex="-1" aria-label="${p.t()}">${p.html()}</section>` : `<section class="win${st.max ? ' max' : ''}" tabindex="-1" aria-label="${p.t()}"><header class="tb"><div class="lights"><button class="r" data-home aria-label="${t.closeW}"></button><button class="y" data-home aria-label="${t.minW}"></button><button class="g" data-max aria-label="${t.maxW}"></button></div><span class="tt">${p.t()}</span></header><div class="body ${p.cls || ''}">${p.html()}</div></section>`}
     <nav class="dock" aria-label="${t.devices}">${dockB(s, true)}<hr>${dockB(s, false)}<hr><button data-home data-l="${t.desk}" aria-label="${t.back}" style="--g:linear-gradient(160deg,#c9bfa9,#a59a82);--k:#16242a">${svg('<path d="M3 11h18M6 11v8M18 11v8M9 11V6h6v5"/>')}</button></nav>`;
-  if (p.ed) edMount(); if (p.ide) ideMount();
+  if (p.ed) edMount();
 }
 for (const s in S) {
   const el = S[s].el = document.createElement('div'); el.className = 'scr' + (s === 'phone' ? ' ph' : s === 'code' ? ' mac' : ''); el.inert = true; if (S[s].tint) el.style.setProperty('--tint', S[s].tint); document.body.insertBefore(el, $('tip')); render(s); for (const ev of ['pointerdown', 'pointermove', 'wheel']) el.addEventListener(ev, e => e.stopPropagation());
@@ -1219,8 +1391,8 @@ function leave() { if (!active) return; const el = S[active].el; if (active === 
 const menu = $('menu');
 const setMenu = on => { menu.classList.toggle('on', on); $('menuB').setAttribute('aria-expanded', on); $(on ? 'menuX' : 'menuB').focus({ preventScroll: true }); };
 $('menuB').onclick = () => setMenu(true);
-menu.addEventListener('click', e => { const d = e.target.dataset; if (e.target.id === 'menuX') setMenu(false); else if (d.go || d.act) { setMenu(false); if (api) api.zone(+d.z); if (d.go) go(d.go); else if (api) api.act(d.act); } });
-mobQ.addEventListener('change', () => chrome());
+menu.addEventListener('click', e => { const d = e.target.dataset; if (e.target.id === 'menuX') setMenu(false); else if (d.go || d.act) { setMenu(false); if (api && d.act) api.zone(+d.z); if (d.go) go(d.go); else if (api) api.act(d.act); } });
+mobQ.addEventListener('change', () => { chrome(); document.dispatchEvent(new Event('lang')); }); // el evento devuelve la zona marcada
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (menu.classList.contains('on')) setMenu(false); else home(); } });
 $('hints').onclick = () => toast(t.hintsT);
 
@@ -1636,8 +1808,8 @@ if (THREE) try {
       g.fillStyle = '#1d3a41'; [[30, 26], [h - 56, 26], [78, 6], [h - 84, 6]].forEach(([y, k]) => g.fillRect(0, y, w, k)); g.fillStyle = '#8f5f3a'; g.fillRect(0, 98, w, 4); g.fillRect(0, h - 102, w, 4);
       for (let x = 0; x < w; x += 5) { g.fillStyle = `rgba(255,255,255,${rr() * .07})`; g.fillRect(x, 0, 2, h); } });
     rugM = flat(2.1, 2, rugT, { transparent: true, alphaTest: .5 }); rugM.material.color.set(document.documentElement.dataset.mode === 'day' ? 0xffffff : 0x4d5258); rugM.rotation.x = -Math.PI / 2; rugM.position.set(-.05, .004, .5); scene.add(rugM);
-    // silla: de espaldas a la cámara y algo girada. En código queda una silla sencilla por si el GLB no carga
-    const chair = new T.Group(); chair.name = 'chair'; chair.position.set(.62, 0, 1.3); chair.rotation.y = -.3; scene.add(chair); const cm = std(0x5a5661, { roughness: .9 });
+    // silla (ESPEC §29.36): esquina inferior izquierda, de espaldas y girada hacia el escritorio; el respaldo asoma sobre la tarjeta de inicio sin tapar portátil ni guitarra. En código queda una silla sencilla por si el GLB no carga
+    const chair = new T.Group(); chair.name = 'chair'; chair.position.set(-.74, 0, .9); chair.rotation.y = .42; scene.add(chair); const cm = std(0x5a5661, { roughness: .9 });
     for (let i = 0; i < 5; i++) { const a = i * 1.2566; box(.3, .03, .05, cm, Math.cos(a) * .15, .07, Math.sin(a) * .15, chair).rotation.y = -a; }
     part(new T.CylinderGeometry(.025, .025, .34, 10), cm, 0, .26, 0, chair); box(.5, .08, .48, cm, 0, .47, 0, chair); box(.46, .52, .06, cm, 0, .78, .23, chair); box(.3, .14, .07, cm, 0, 1.08, .25, chair); box(.06, .14, .06, cm, 0, 1.0, .26, chair); [-.28, .28].forEach(x => { box(.06, .03, .3, cm, x, .66, .02, chair); box(.04, .18, .04, cm, x, .57, .1, chair); });
     glb('silla', chair, 1.15, { sat: .6 });
@@ -1913,7 +2085,7 @@ if (THREE) try {
   const QS = new Set(['capibara-hp', 'capibara-shrek', 'gafas', 'globo', 'control', 'lego-master-chief', 'lampara', 'audifonos']), hc = navigator.hardwareConcurrency || 8, mem = navigator.deviceMemory || 8; let Q = hc <= 2 || mem <= 2 ? 0 : innerWidth < 1024 || hc <= 4 || mem <= 4 ? 1 : 2, fpsN = 0, fpsT = 0, fpsLow = 0;
   function setQ(q) { Q = q; R.setPixelRatio(Math.min(devicePixelRatio, [1, 1.5, 2][Q])); const ms = [512, 1024, 2048][Q]; if (dir.shadow.mapSize.x !== ms) { dir.shadow.mapSize.setScalar(ms); if (dir.shadow.map) { dir.shadow.map.dispose(); dir.shadow.map = null; } }
     scene.traverse(o => { if (o.userData.glb) { const c = Q === 2 || (Q === 1 && !QS.has(o.name)); o.traverse(m => { if (m.isMesh) m.castShadow = c; }); } else if (o.isPointLight && o.distance && o.distance <= .9) o.visible = Q > 0; }); } // medio: sombras a la mitad y sin sombra en los objetos pequeños; bajo: solo proyecta sombra el mobiliario y se apagan las luces puntuales pequeñas
-  const resize = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 62 : 38; cam.updateProjectionMatrix(); const nar = cam.aspect < 1; HOME.p.set(nar ? .02 : -.1, nar ? 1.85 : 1.62, nar ? 3.4 : 2.6); HOME.t.set(nar ? .02 : -.1, nar ? .62 : .9, -.2); if (mob()) { HOME.p.copy(ZV[zone].p); HOME.t.copy(ZV[zone].t); } R.setPixelRatio(Math.min(devicePixelRatio, [1, 1.5, 2][Q])); for (const id in S) { const st = S[id], sc = screens[id], hp = fit(sc), kk = Math.max(1, 600 / hp); st.k = kk; st.H = hp * kk; st.W = st.H * sc.w / sc.h; st.el.style.width = st.W + 'px'; st.el.style.height = st.H + 'px'; st.el.style.fontSize = st.H / 45 + 'px'; }
+  const resize = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 62 : 38; cam.updateProjectionMatrix(); const nar = cam.aspect < 1; HOME.p.set(nar ? .02 : -.1, nar ? 1.85 : 1.62, nar ? 3.4 : 2.6); HOME.t.set(nar ? .02 : -.1, nar ? .62 : .9, -.2); if (mob()) { HOME.p.copy(ZV[zone].p); HOME.t.copy(ZV[zone].t); } const ch = scene.getObjectByName('chair'); if (ch) { ch.position.set(mob() ? -1.2 : -.74, 0, mob() ? 1.05 : .9); ch.rotation.y = mob() ? .6 : .42; } /* en móvil la silla queda en la esquina de la zona Repisa, fuera de la línea de la guitarra y el portátil */ R.setPixelRatio(Math.min(devicePixelRatio, [1, 1.5, 2][Q])); for (const id in S) { const st = S[id], sc = screens[id], hp = fit(sc), kk = Math.max(1, 600 / hp); st.k = kk; st.H = hp * kk; st.W = st.H * sc.w / sc.h; st.el.style.width = st.W + 'px'; st.el.style.height = st.H + 'px'; st.el.style.fontSize = st.H / 45 + 'px'; }
     const w = target === 'home' ? HOME : viewOf(target); to.p.copy(w.p); to.t.copy(w.t); if (ft === 1) { cur.p.copy(w.p); cur.t.copy(w.t); }
     if (active) S[active].el.classList.toggle('full', active === 'phone' ? innerWidth < 768 : S[active].k > 1.2 || (active === 'work' && ED.pres)); };
   addEventListener('resize', resize); setQ(Q); resize();
