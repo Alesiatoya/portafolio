@@ -506,22 +506,24 @@ dialog.zoom{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;mar
 @media(max-width:760px){.top .hide-s{display:none}}
 /* todo lo que flota sobre la escena usa los mismos márgenes (ESPEC §29.27) */
 :root{--gutter:18px;--gl:max(var(--gutter),env(safe-area-inset-left));--gr:max(var(--gutter),env(safe-area-inset-right));--gb:calc(16px + env(safe-area-inset-bottom))}
-.zones,.pillb,.zhint{display:none}
+.zones,.pillb,.zhint,.bbar{display:none}
 .toast{cursor:pointer;display:flex;gap:10px;align-items:baseline;text-align:left}.toast::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;translate:0 -1px}
 @media(max-width:767px) and (orientation:portrait){
 :root{--gutter:14px}
-.intro,.cap{left:var(--gl);right:var(--gr);bottom:calc(var(--gb) + 56px);max-width:none;padding:20px 20px 22px;transform-origin:0 100%;transition:opacity .3s,transform .3s cubic-bezier(.22,1,.36,1),visibility .3s}
+.intro,.cap{left:var(--gl);right:var(--gr);bottom:var(--gb);max-width:none;padding:20px 20px 22px;transform-origin:0 100%;transition:opacity .3s,transform .3s cubic-bezier(.22,1,.36,1),visibility .3s}
 .cap{bottom:var(--gb);max-height:calc(52dvh - var(--gb));overflow-y:auto}.intro::before,.cap::before{inset:0}
 .pilled .intro{opacity:0;transform:translateY(10px) scale(.94)}
-.pillb{display:inline-flex;align-items:center;position:fixed;z-index:4;left:var(--gl);bottom:calc(var(--gb) + 56px);min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s cubic-bezier(.22,1,.36,1),visibility .3s}.pillb b{color:var(--acct);margin-left:.35em}
-.pilled .pillb{opacity:1;visibility:visible;transform:none}
-.zones{display:flex;position:fixed;z-index:4;left:50%;bottom:var(--gb);transform:translateX(-50%);padding:0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);transition:opacity .3s,visibility .3s}
-.zones button{all:unset;box-sizing:border-box;min-height:44px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;display:grid;place-items:center;white-space:nowrap}.zones button[aria-current=true]{background:var(--ink);color:var(--bg)}.zones button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bbar{display:flex;align-items:center;position:fixed;z-index:4;left:50%;bottom:var(--gb);transform:translate(-50%,8px);max-width:calc(100vw - var(--gl) - var(--gr));border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s cubic-bezier(.22,1,.36,1),visibility .3s}
+.pilled .bbar{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.pillb{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-family:var(--disp);font-size:13px;font-weight:700;letter-spacing:-.02em;color:var(--ink);cursor:pointer}.pillb:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.zones{display:flex;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.bcnt{flex:none;padding:0 14px 0 11px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}.bcnt b{color:var(--acct)}
+.zones button{all:unset;box-sizing:border-box;min-height:44px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;display:grid;place-items:center;white-space:nowrap}.zones button[aria-current=true]{background:var(--ink);color:var(--bg)}.zones button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .zhint{display:flex;align-items:center;gap:10px;position:fixed;z-index:4;left:50%;top:84px;transform:translateX(-50%);margin:0;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .3s,visibility .3s}
 @media(max-width:380px){.nm{white-space:normal}}
 .zhint::before{content:"";width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;animation:zsw 1.8s cubic-bezier(.45,0,.55,1) infinite}@keyframes zsw{0%,15%{transform:translateX(7px);opacity:0}30%{opacity:1}75%{transform:translateX(-7px);opacity:1}100%{transform:translateX(-7px);opacity:0}}
-.swiped .zhint,body.in .zhint,body.in .zones,body.in .pillb,.booting .zhint,.booting .zones,.booting .pillb{opacity:0;visibility:hidden}
-.toast{left:var(--gl);right:var(--gr);bottom:calc(var(--gb) + 108px);transform:none;max-width:none}body.in .toast{bottom:var(--gb)}
+.swiped .zhint,body.in .zhint,body.in .bbar,.booting .zhint,.booting .bbar{opacity:0;visibility:hidden}
+.toast{left:var(--gl);right:var(--gr);bottom:calc(var(--gb) + 58px);transform:none;max-width:none}body.in .toast{bottom:var(--gb)}
 dialog.zoe{inset:auto var(--gr) var(--gb) var(--gl);width:auto;height:min(60dvh,calc(100dvh - 120px));border-radius:22px;border-width:1px}
 }
 @media(prefers-reduced-motion:reduce){.zhint::before{animation:none}}
@@ -544,13 +546,19 @@ button:active,.pill:active{scale:.97;filter:brightness(1.1);transition:scale .12
 .intro .sd{display:none}.intro .sm{display:block}.pilled .intro{visibility:hidden}
 .ex{display:inline-flex;align-items:center;gap:.45em;margin-top:16px;pointer-events:auto;cursor:pointer;background:var(--acc);border-color:var(--acc);color:var(--accink);font-family:inherit}.ex:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 body:not(.booting) .ex{animation:exP 1.1s ease-in-out 6s 1}@keyframes exP{50%{scale:1.05;box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 22%,transparent)}}
-.zhint{top:auto;bottom:calc(var(--gb) + 110px);opacity:0;visibility:hidden}.pilled:not(.swiped):not(.in):not(.booting) .zhint{opacity:1;visibility:visible}body:has(.toast.on) .zhint{opacity:0}
+.zhint{top:auto;bottom:calc(var(--gb) + 58px);opacity:0;visibility:hidden}.pilled:not(.swiped):not(.in):not(.booting) .zhint{opacity:1;visibility:visible}body:has(.toast.on) .zhint{opacity:0}
 dialog.zoe{bottom:calc(var(--gb) + var(--kb,0px));height:min(60dvh,calc(100dvh - 120px),calc(100dvh - var(--kb,0px) - 28px))}
 }
 @media(prefers-reduced-motion:reduce){body:not(.booting) .ex{animation:none}}
 /* fichas del chat de Zoe: en el flujo, sin partirse; si piden más de dos filas pasan a una sola que se desliza */
 .zoe .qs{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;padding:8px 14px 10px}.zoe .qs button{flex:none;white-space:nowrap}
-.zoe .qs.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.4em),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.4em),transparent);padding-right:2.4em}.zoe .qs.sc::-webkit-scrollbar{display:none}
+/* fila de fichas con desplazamiento (ESPEC §29.34): solo cuando no caben en filas; flechas con su degradado en el lado que esconde contenido */
+.zoe .qs.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}.zoe .qs.sc::-webkit-scrollbar{display:none}.zoe .qs.drag{cursor:grabbing}
+.ph .qs.sc{-webkit-mask-image:none;mask-image:none}
+.qs:not(.sc) .ar{display:none!important}.zoe .qs.sc,.ph .qs.sc{padding-left:0;padding-right:0}.qs.sc>button:first-child{margin-left:14px}.qs.sc>button:nth-last-child(3){margin-right:14px}
+.qs.sc .ar{display:grid;place-items:center;position:sticky;left:0;order:-1;z-index:1;flex:none;align-self:center;box-sizing:content-box;width:32px;height:32px;min-height:0;padding:0 16px 0 0;margin:0 -48px 0 0;border:0;border-radius:0;font-size:15px;background:linear-gradient(90deg,var(--arbg,var(--sur)) 62%,transparent);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.qs.sc .ar.r{left:auto;right:0;order:0;padding:0 0 0 16px;margin:0 0 0 -48px;background:linear-gradient(270deg,var(--arbg,var(--sur)) 62%,transparent)}
+.qs.ml .ar.l,.qs.mr .ar.r{opacity:1;visibility:visible}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -581,7 +589,7 @@ dialog.zoe{bottom:calc(var(--gb) + var(--kb,0px));height:min(60dvh,calc(100dvh -
 </div>
 
 <div class="intro" id="intro"></div>
-<button class="pillb" id="pill"></button><nav class="zones" id="zones"></nav><p class="zhint" id="zhint" aria-hidden="true"></p>
+<div class="bbar"><button class="pillb" id="pill">AS</button><nav class="zones" id="zones"></nav><span class="bcnt" id="bcnt" role="img"></span></div><p class="zhint" id="zhint" aria-hidden="true"></p>
 
 <nav class="menu" id="menu"></nav>
 
@@ -615,7 +623,7 @@ let mute = false, gameOn = false, bootGo = () => {}; try { mute = localStorage.g
 const sndUI = () => document.querySelectorAll('[data-snd]').forEach(b => { b.textContent = mute ? t.unmute : t.mute; b.setAttribute('aria-pressed', mute); });
 document.addEventListener('click', e => { if (!e.target.closest('[data-snd]')) return; mute = !mute; try { localStorage.setItem('mute', mute ? '1' : '0'); } catch {} sndUI(); document.dispatchEvent(new Event('mute')); });
 const found = new Set(), TOTAL = 21; // 19 de antes + la caricia de Zoe + el minijuego
-const discover = id => { if (found.has(id)) return; found.add(id); $('cnt').textContent = $('cntP').textContent = found.size; if (found.size === TOTAL) setTimeout(() => toast(t.toast.all), 3200); };
+const discover = id => { if (found.has(id)) return; found.add(id); $('cnt').textContent = $('cntP').textContent = found.size; $('bcnt').setAttribute('aria-label', t.foundL(found.size)); if (found.size === TOTAL) setTimeout(() => toast(t.toast.all), 3200); };
 
 /* ---------- textos: un solo diccionario, español e inglés (ESPEC §14) ---------- */
 const MAIL = 'alesiatoya1999@gmail.com', TEL = '+57 321 373 4355', LI = 'https://www.linkedin.com/in/alesiatoya/';
@@ -630,7 +638,7 @@ const TX = {
       s: [['Entender', 'Escucho al negocio y a los usuarios, y reviso los datos y el producto actual.', 'diagnóstico con hallazgos priorizados'], ['Definir', 'Acordamos qué problema resolver primero y cómo sabremos que funcionó.', 'objetivos, métricas y mapa de flujos'], ['Bocetar', 'Exploro soluciones rápido, en wireframes, antes de invertir en el diseño final.', 'wireframes navegables'],
         ['Diseñar', 'Llevo la solución a pantallas finales sobre un sistema de diseño, accesible desde el inicio.', 'pantallas, componentes y guía de uso'], ['Probar', 'Lo pruebo con personas y reviso la accesibilidad; corrijo lo que no se entiende.', 'hallazgos y versión corregida'], ['Construir y medir', 'Lo llevo a código junto a desarrollo, con apoyo de agentes de IA, acompaño el lanzamiento y miro si cumplió el objetivo.', 'producto en producción y sus métricas']] },
     dip: ['Máster de Formación Permanente en Diseño Web Multidispositivo: UX/UI', 'Universidad Internacional de Valencia (VIU) y ESdesign, Escuela Superior de Diseño de Barcelona', '60 ECTS · finalizado en abril de 2026'],
-    dipV: 'Ver diploma', yourTime: 'tu hora', explore: 'Explorar el escritorio', subM: 'Desliza para recorrer el escritorio y toca lo que quieras, o usa el menú.', zones: ['Repisa', 'Escritorio', 'Ventana'], zonesL: 'Zonas del escritorio', swipe: 'Desliza para recorrer el escritorio', ofW: 'de',
+    dipV: 'Ver diploma', yourTime: 'tu hora', explore: 'Explorar el escritorio', subM: 'Desliza para recorrer el escritorio y toca lo que quieras, o usa el menú.', zones: ['Repisa', 'Escritorio', 'Ventana'], zonesL: 'Zonas del escritorio', showIntro: 'Ver presentación', foundL: n => `${n} de ${TOTAL} descubiertos`, moreQ: 'Más preguntas', swipe: 'Desliza para recorrer el escritorio', ofW: 'de',
     capH: 'Hecho en fieltro, a mano.', capP: 'Este cuadro vive al lado de mis monitores. Me recuerda para quién vale la pena hacer las cosas bien.',
     hintsT: 'Prueba con las pantallas, el teclado, el cuadro, el corcho, el diploma, las figuras, los capibaras, el globo, la repisa, las gafas, la guitarra, los audífonos, la lámpara y quien duerme bajo el escritorio. Y hay un código que todo jugador conoce.',
     nav: { work: 'Trabajo', about: 'Sobre mí y CV', code: 'Diseño a código · Freelance', contact: 'Contacto', frame: 'El cuadro', cork: 'El corcho: cómo trabajo', dipl: 'El diploma del máster', zoe: 'Zoe' },
@@ -765,7 +773,7 @@ const TX = {
       s: [['Understand', 'I listen to the business and to users, and review the data and the current product.', 'a diagnosis with prioritized findings'], ['Define', "We agree on which problem to solve first and how we'll know it worked.", 'goals, metrics and a flow map'], ['Sketch', 'I explore solutions quickly in wireframes before investing in final design.', 'clickable wireframes'],
         ['Design', 'I turn the solution into final screens on a design system, accessible from the start.', 'screens, components and usage guidelines'], ['Test', "I test it with people and check accessibility; I fix what isn't clear.", 'findings and a corrected version'], ['Build and measure', 'I take it to code with the development team, supported by AI agents, see the launch through and check whether it met the goal.', 'a live product and its metrics']] },
     dip: ["Master's Degree (Lifelong Learning) in Multi-device Web Design: UX/UI", 'Valencian International University (VIU) and ESdesign, Barcelona School of Design', '60 ECTS · completed April 2026'],
-    dipV: 'View diploma', yourTime: 'your time', explore: 'Explore the desk', subM: 'Swipe to look around the desk and tap anything, or use the menu.', zones: ['Shelf', 'Desk', 'Window'], zonesL: 'Desk zones', swipe: 'Swipe to explore the desk', ofW: 'of',
+    dipV: 'View diploma', yourTime: 'your time', explore: 'Explore the desk', subM: 'Swipe to look around the desk and tap anything, or use the menu.', zones: ['Shelf', 'Desk', 'Window'], zonesL: 'Desk zones', showIntro: 'Show intro', foundL: n => `${n} of ${TOTAL} found`, moreQ: 'More questions', swipe: 'Swipe to explore the desk', ofW: 'of',
     capH: 'Made of felt, by hand.', capP: "This picture sits next to my monitors. It reminds me who it's worth doing things well for.",
     hintsT: "Try the screens, the keyboard, the felt picture, the cork board, the diploma, the figures, the capybaras, the globe, the shelf, the glasses, the guitar, the headphones, the lamp and whoever sleeps under the desk. And there's a code every gamer knows.",
     nav: { work: 'Work', about: 'About & CV', code: 'Design to code · Freelance', contact: 'Contact', frame: 'The felt picture', cork: 'The cork board: how I work', dipl: "The master's diploma", zoe: 'Zoe' },
@@ -1139,16 +1147,20 @@ function cLog(typing) { const l = S.phone.el.querySelector('.chat'), c = t.c; CH
   l.scrollTop = l.scrollHeight; }
 function cAsk(k) { if (cBusy) return; cBusy = true; CHAT.push({ me: 1, k, h: new Date() }); cLog(true); setTimeout(() => { cBusy = false; CHAT.push({ k, h: new Date() }); cLog(); }, rm || (api && api.paused) ? 0 : 700); }
 // fichas: dos filas si caben; si no, una fila que se desplaza con rueda, arrastre de mouse, dedo y flechas
-function cChips() { const q = S.phone.el.querySelector('.qs'); if (!q) return; let x0 = null, moved = false;
+// fichas: en filas mientras quepan en `rows()` filas; si no, una fila con flechas, rueda, arrastre y flechas del teclado (celular y chat de Zoe)
+function chipRow(q, rows) { let x0 = null, moved = false;
   const fade = () => { q.classList.toggle('ml', q.scrollLeft > 2); q.classList.toggle('mr', q.scrollLeft < q.scrollWidth - q.clientWidth - 2); };
-  const fit = () => { q.classList.remove('sc', 'ml', 'mr'); const r = new Set([...q.children].map(b => b.offsetTop)).size; if (r > 2) { q.classList.add('sc'); fade(); } };
-  fit(); cChips.fit = fit; q.onscroll = fade;
+  const fit = () => { if (!q.querySelector('.ar')) { q.insertAdjacentHTML('beforeend', `<button class="ar l" tabindex="-1" aria-label="${t.moreQ}">‹</button><button class="ar r" tabindex="-1" aria-label="${t.moreQ}">›</button>`); let p = q, bg; do bg = getComputedStyle(p).backgroundColor; while (/rgba\(.*, 0\)|transparent/.test(bg) && (p = p.parentElement)); q.style.setProperty('--arbg', bg); }
+    q.classList.remove('sc', 'ml', 'mr'); if (new Set([...q.children].filter(b => b.offsetWidth).map(b => b.offsetTop)).size > rows()) { q.classList.add('sc'); fade(); } };
+  q.onscroll = fade;
   q.addEventListener('wheel', e => { if (q.scrollWidth <= q.clientWidth) return; q.scrollLeft += e.deltaX || e.deltaY; e.preventDefault(); }, { passive: false });
-  q.onpointerdown = e => { if (e.pointerType === 'mouse' && !e.button && q.classList.contains('sc')) { x0 = e.clientX + q.scrollLeft; moved = false; } };
+  q.onpointerdown = e => { if (e.pointerType === 'mouse' && !e.button && q.classList.contains('sc') && !e.target.closest('.ar')) { x0 = e.clientX + q.scrollLeft; moved = false; } };
   q.onpointermove = e => { if (x0 === null) return; if (!moved && Math.abs(x0 - q.scrollLeft - e.clientX) < 5) return; if (!moved) { moved = true; q.setPointerCapture(e.pointerId); q.classList.add('drag'); } q.scrollLeft = x0 - e.clientX; };
   q.onpointerup = q.onpointercancel = () => { x0 = null; q.classList.remove('drag'); };
-  q.addEventListener('click', e => { if (moved) { moved = false; e.stopPropagation(); } }, true); // soltar un arrastre no es pulsar una ficha
-  q.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], b = d && e.target.closest('button'); const n = b && (d > 0 ? b.nextElementSibling : b.previousElementSibling); if (n) { e.preventDefault(); n.focus(); n.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }; }
+  q.addEventListener('click', e => { const a = e.target.closest('.ar'); if (a) { e.stopPropagation(); q.scrollBy({ left: (a.classList.contains('r') ? 1 : -1) * q.clientWidth * .7, behavior: rm ? 'auto' : 'smooth' }); } else if (moved) { moved = false; e.stopPropagation(); } }, true); // soltar un arrastre no es pulsar una ficha
+  q.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], b = d && e.target.closest('button'); const n = b && (d > 0 ? b.nextElementSibling : b.previousElementSibling); if (n && !n.classList.contains('ar')) { e.preventDefault(); n.focus(); n.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } };
+  fit(); return fit; }
+function cChips() { const q = S.phone.el.querySelector('.qs'); if (q) cChips.fit = chipRow(q, () => 2); }
 console.assert(['es', 'en'].every(l => Object.keys(TX[l].c.q).every(k => TX[l].c.a[k] && TX[l].c.qs[k])), 'contestador: cada pregunta tiene respuesta en ES y EN');
 /* monitor derecho: mosaico de "Sobre mí"; cada pieza abre una hoja con el detalle */
 let abOpen = '';
@@ -1220,7 +1232,7 @@ const zwait = ms => new Promise(r => setTimeout(r, rm || (api && api.paused) ? 0
 const zadd = (h, me) => { const p = document.createElement('p'); p.className = 'bub' + (me ? ' me' : ''); if (me) p.textContent = h; else p.innerHTML = h; zlog.append(p); zlog.scrollTop = zlog.scrollHeight; return p; };
 function zsay(k) { const a = t.z.a[k]; zp = zp.then(async () => { for (const m of a.m) { $('zst').textContent = t.z.typing; const b = zadd('<i></i><i></i><i></i>'); b.classList.add('typ'); b.ariaHidden = true; await zwait(450 + m.length * 13); b.remove(); zadd(m); } $('zst').textContent = t.z.idle; if (a.go) { await zwait(1100); if (zd.open) go(a.go); } }); }
 const zask = (k, t) => { zadd(t, true); zsay(k); };
-const zfit = () => { const q = $('zqs'); q.classList.remove('sc'); q.classList.toggle('sc', q.scrollHeight > 126); }; addEventListener('resize', () => { if (zd.open) zfit(); }); // más de dos filas de 44 px: una sola fila deslizable
+let zfitF = null; const zfit = () => { zfitF ? zfitF() : zfitF = chipRow($('zqs'), () => Math.max(2, Math.floor(zd.clientHeight * .4 / 52))); }; addEventListener('resize', () => { if (zd.open) zfit(); }); // las fichas se acomodan en filas hasta el 40 % del alto del chat
 if (window.visualViewport) { const kb = () => zd.style.setProperty('--kb', Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop)) + 'px'); visualViewport.addEventListener('resize', kb); visualViewport.addEventListener('scroll', kb); } // con el teclado abierto el chat sube y se encoge
 function zopen() { const z = t.z; $('zst').textContent = z.idle; $('zi').placeholder = z.ph; $('zi').setAttribute('aria-label', z.ph); $('zb').textContent = z.ask; $('zqs').innerHTML = z.quick.map(q => `<button data-k="${q[0]}">${q[1]}</button>`).join('') + (api ? `<button data-pet>${z.pet}</button>` : ''); if (!zd.open) zd.showModal(); zfit(); $('zqs').firstChild.focus({ preventScroll: true }); if (!zmet) { zmet = true; zsay('intro'); } }
 $('zqs').onclick = e => { if ('pet' in e.target.dataset) { api.pet(); return; } const k = e.target.dataset.k; if (k) zask(k, e.target.textContent); };
@@ -1237,7 +1249,7 @@ function chrome() {
   const h = document.documentElement; h.lang = lang; document.title = t.title; $('gl').setAttribute('aria-label', t.scene); $('nogl').textContent = t.nogl;
   $('hints').textContent = t.hints; $('mode').textContent = h.dataset.mode === 'day' ? t.night : t.day; $('pause').textContent = $('pause').getAttribute('aria-pressed') === 'true' ? t.resume : t.pause; $('menuB').textContent = t.menu; $('lngTop').innerHTML = langSel();
   $('intro').innerHTML = `<h1>${t.h1}</h1><p class="sd">${t.sub}</p><p class="sm">${t.subM}</p><button class="pill ex" id="explore">${t.explore}<span aria-hidden="true">→</span></button><p class="count"><span class="mono nw"><b id="cnt">${found.size}</b> ${t.found}</span> · <span class="nw nm">Alejandro Siatoya, <span class="nw">Senior Product Designer</span></span></p>`;
-  $('pill').innerHTML = `Alejandro Siatoya · <b id="cntP">${found.size}</b>&nbsp;${t.ofW} ${TOTAL}`; $('zones').setAttribute('aria-label', t.zonesL); $('zones').innerHTML = t.zones.map((z, i) => `<button data-z="${i}" aria-current="${i === 1}">${z}</button>`).join(''); $('zhint').textContent = t.swipe;
+  $('pill').setAttribute('aria-label', t.showIntro); $('bcnt').innerHTML = `<b id="cntP">${found.size}</b>/${TOTAL}`; $('bcnt').setAttribute('aria-label', t.foundL(found.size)); $('zones').setAttribute('aria-label', t.zonesL); $('zones').innerHTML = t.zones.map((z, i) => `<button data-z="${i}" aria-current="${i === 1}">${z}</button>`).join(''); $('zhint').textContent = t.swipe;
   const item = k => NAV.includes(k) ? `<button class="item" data-go="${k}" data-z="${ZN[k] ?? 1}">${t.nav[k]}</button>` : `<button class="item s" data-act="${k}" data-z="${ZN[k] ?? 1}">${t.obj[k]}</button>`; // en móvil el menú va agrupado por zona
   menu.setAttribute('aria-label', t.menu); menu.innerHTML = `<div class="mtop">${langSel()}<button class="pill" data-snd></button><button class="pill" id="menuX">${t.close}</button></div>` + (mobQ.matches ? t.zones.map((z, i) => `<h2>${z}</h2>` + [...NAV, ...TOYS].filter(k => (ZN[k] ?? 1) === i).map(item).join('')).join('') : `<h2>${t.shortcuts}</h2>${NAV.map(item).join('')}<h2>${t.onDesk}</h2>${TOYS.map(item).join('')}`);
   $('cap').innerHTML = capHTML(); $('zx').textContent = t.close; sndUI();
