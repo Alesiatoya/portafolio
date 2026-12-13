@@ -248,6 +248,13 @@ body.app .top{display:none}
 .opening:not(.nar) .epr{--from:translateX(1.2em);animation:eIn .24s cubic-bezier(.2,.8,.2,1) .12s both}
 .opening .fr{--from:translateY(.9em);animation:eIn .26s cubic-bezier(.2,.8,.2,1) calc(.16s + var(--i)*.04s) both}
 .opening .etb{--from:translate(-50%,.8em);animation:eIn .24s cubic-bezier(.2,.8,.2,1) .3s both}
+/* comentario abierto en Presentar angosto (ESPEC §29.32): hoja sobre la barra, nunca encima de ella */
+.cmb{position:absolute;left:.9em;right:.9em;bottom:calc(1.9em + 60px);z-index:5;padding:.9em 1em .6em;border-radius:1em;background:var(--pink);color:var(--pap);font-size:.95em;line-height:1.45;box-shadow:0 .6em 2em rgba(0,0,0,.4);cursor:auto;animation:eIn .18s both;--from:translateY(.4em)}
+.cmb b small{font-weight:400;opacity:.75;margin-left:.35em}.cmb p{margin:.25em 0 .4em}
+.cmb nav{display:flex;align-items:center;gap:.3em;margin:0 -.5em}.cmb nav span{margin-right:auto;padding-left:.5em;font-size:.85em;opacity:.8}
+.cmb button{all:unset;box-sizing:border-box;cursor:pointer;min-width:44px;height:44px;padding:0 .7em;border-radius:.7em;display:grid;place-items:center;font-weight:600;font-size:.9em}.cmb button[aria-disabled=true]{opacity:.4}.cmb button:focus-visible{outline:3px solid var(--pap);outline-offset:-3px}
+.cml{position:absolute;bottom:100%;width:1.5px;background:var(--pink);pointer-events:none}
+.etb .po{white-space:nowrap;display:flex!important;align-items:center}.ed:not(.pres) .po{display:none!important}.po .ps{display:none}.por .po .pl{display:none}.por .po .ps{display:inline}
 /* presentar: un marco a la vez, a toda la ventana */
 .ed.pres{inset:0!important;z-index:8;border:0;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .pres .ebar,.pres .epl,.pres .epr,.pres .ehint,.pres .frn,.pres .sel,.pres .dim,.pres .np{display:none!important}
@@ -637,7 +644,7 @@ const TX = {
     chordN: ['Sol', 'Re', 'Mi menor', 'Do'],
     // editor de diseño del monitor izquierdo (ESPEC §29.2). notes: [marco, elemento comentado (selector dentro del marco), texto]
     ed: {
-      file: 'Portafolio · Alejandro Siatoya', pages: 'Páginas', layers: 'Capas', design: 'Diseño', notes: 'Comentarios', present: 'Presentar', share: 'Compartir', exit: 'Salir de la presentación', tools: 'Herramientas del lienzo', prevF: 'Marco anterior', nextF: 'Marco siguiente', fit: 'Ajustar a pantalla', zin: 'Acercar', zout: 'Alejar', frameL: 'Marco', name: 'Nombre', size: 'Medidas', sheet: 'Ficha del caso', vars: 'Variables', fill: 'Relleno', why: 'por qué', you: 'Tú', collab: 'En este archivo: Alejandro, Zoe y tú', hint: 'Arrastra para moverte · Ctrl + rueda para acercar · doble clic para leer', hintT: 'Arrastra · pellizca · doble toque', cta: 'Quiero algo así', closeS: 'Cerrar', pagesLayers: 'Páginas y capas',
+      file: 'Portafolio · Alejandro Siatoya', pages: 'Páginas', layers: 'Capas', design: 'Diseño', notes: 'Comentarios', present: 'Presentar', share: 'Compartir', exit: 'Salir de la presentación', exitS: 'Salir', prevN: 'Anterior', nextN: 'Siguiente', tools: 'Herramientas del lienzo', prevF: 'Marco anterior', nextF: 'Marco siguiente', fit: 'Ajustar a pantalla', zin: 'Acercar', zout: 'Alejar', frameL: 'Marco', name: 'Nombre', size: 'Medidas', sheet: 'Ficha del caso', vars: 'Variables', fill: 'Relleno', why: 'por qué', you: 'Tú', collab: 'En este archivo: Alejandro, Zoe y tú', hint: 'Arrastra para moverte · Ctrl + rueda para acercar · doble clic para leer', hintT: 'Arrastra · pellizca · doble toque', cta: 'Quiero algo así', closeS: 'Cerrar', pagesLayers: 'Páginas y capas',
       noteN: n => `Comentario ${n}`, noteC: n => n > 1 ? `${n} comentarios` : '1 comentario', at: (i, n, p) => `Marco ${i} de ${n}: ${p}`,
       lab: ['Rol', 'Año', 'Cliente', 'Equipo', 'Plataforma', 'Duración'], parts: ['Contexto', 'Problema', 'Proceso', 'Solución', 'Resultado'],
       cases: {
@@ -771,7 +778,7 @@ const TX = {
       chord: n => `${n} chord. Play it again: there are four.`, chords: 'G, D, E minor and C. Those four cover half the radio.', noAudio: "I'm a musician too. This browser didn't let the guitar play.", all: `${TOTAL} of ${TOTAL}. Now you know my desk. Shall we talk?`, party: `↑↑↓↓←→←→BA · Party mode. Secret ${TOTAL + 1} of ${TOTAL}.`, copied: 'Copied: ' },
     chordN: ['G', 'D', 'E minor', 'C'],
     ed: {
-      file: 'Portfolio · Alejandro Siatoya', pages: 'Pages', layers: 'Layers', design: 'Design', notes: 'Comments', present: 'Present', share: 'Share', exit: 'Exit presentation', tools: 'Canvas tools', prevF: 'Previous frame', nextF: 'Next frame', fit: 'Zoom to fit', zin: 'Zoom in', zout: 'Zoom out', frameL: 'Frame', name: 'Name', size: 'Size', sheet: 'Case file', vars: 'Variables', fill: 'Fill', why: 'why', you: 'You', collab: 'In this file: Alejandro, Zoe and you', hint: 'Drag to move · Ctrl + wheel to zoom · double-click to read', hintT: 'Drag · pinch · double-tap', cta: 'I want something like this', closeS: 'Close', pagesLayers: 'Pages and layers',
+      file: 'Portfolio · Alejandro Siatoya', pages: 'Pages', layers: 'Layers', design: 'Design', notes: 'Comments', present: 'Present', share: 'Share', exit: 'Exit presentation', exitS: 'Exit', prevN: 'Previous', nextN: 'Next', tools: 'Canvas tools', prevF: 'Previous frame', nextF: 'Next frame', fit: 'Zoom to fit', zin: 'Zoom in', zout: 'Zoom out', frameL: 'Frame', name: 'Name', size: 'Size', sheet: 'Case file', vars: 'Variables', fill: 'Fill', why: 'why', you: 'You', collab: 'In this file: Alejandro, Zoe and you', hint: 'Drag to move · Ctrl + wheel to zoom · double-click to read', hintT: 'Drag · pinch · double-tap', cta: 'I want something like this', closeS: 'Close', pagesLayers: 'Pages and layers',
       noteN: n => `Comment ${n}`, noteC: n => n > 1 ? `${n} comments` : '1 comment', at: (i, n, p) => `Frame ${i} of ${n}: ${p}`,
       lab: ['Role', 'Year', 'Client', 'Team', 'Platform', 'Duration'], parts: ['Context', 'Problem', 'Process', 'Solution', 'Result'],
       cases: {
@@ -978,7 +985,7 @@ function edHTML() {
       ${e.parts.map((p, i) => { const n = k.notes.filter(x => x[0] === i).length; return `<button class="erow ly" data-ed="frame" data-v="${i}">${svg(edIc.frame)}<span>${p}</span>${n ? `<span class="n" title="${e.noteC(n)}">${svg(edIc.com)}<span class="sr">${e.noteC(n)}</span><span aria-hidden="true">${n}</span></span>` : ''}</button>`; }).join('')}</nav>
     <div class="cvs"><p class="ehint mono"><span class="mc">${e.hint}</span><span class="tc">${e.hintT}</span></p>
       <div class="world">${e.parts.map((_, i) => edFrame(ED.c, i)).join('')}<div class="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l15 8.5-6.5 1.7L10 20z"/></svg><span>Alejandro</span></div></div>
-      <div class="etb" role="toolbar" aria-label="${e.tools}">${b('prev', e.prevF, 'prev')}<span class="lbl mono"></span>${b('next', e.nextF, 'next')}<hr class="np">${b('fit', e.fit, 'fit', ' class="np"')}${b('zout', e.zout, 'minus', ' class="np nz"')}<span class="zv mono np nz"></span>${b('zin', e.zin, 'plus', ' class="np nz"')}<hr>${b('com', e.notes, 'com', ' aria-pressed="true"')}${b('sheet', e.pagesLayers, 'layers', ' data-v="l" class="so"')}${b('sheet', e.design, 'sliders', ' data-v="r" class="so"')}<button class="po" data-ed="pres">${e.exit}</button></div>
+      <div class="etb" role="toolbar" aria-label="${e.tools}">${b('prev', e.prevF, 'prev')}<span class="lbl mono"></span>${b('next', e.nextF, 'next')}<hr class="np">${b('fit', e.fit, 'fit', ' class="np"')}${b('zout', e.zout, 'minus', ' class="np nz"')}<span class="zv mono np nz"></span>${b('zin', e.zin, 'plus', ' class="np nz"')}<hr>${b('com', e.notes, 'com', ' aria-pressed="true"')}${b('sheet', e.pagesLayers, 'layers', ' data-v="l" class="so"')}${b('sheet', e.design, 'sliders', ' data-v="r" class="so"')}<button class="po" data-ed="pres" aria-label="${e.exit}"><span class="pl">${e.exit}</span><span class="ps">✕ ${e.exitS}</span></button></div><div class="cmb" hidden></div>
       <p class="sr" aria-live="polite"></p></div>
     <aside class="epr" aria-label="${e.design}">${head(e.design, 'r')}<div class="etabs" role="group" aria-label="${e.design}"><button class="eb" data-ed="tab" data-v="design">${e.design}</button><button class="eb" data-ed="tab" data-v="notes">${e.notes} · ${k.notes.length}</button></div>
       <div class="epd"><section class="esec"><h2 class="eh">${e.frameL}</h2><dl class="kv"><dt>${e.name}</dt><dd class="efn"></dd><dt>${e.size}</dt><dd class="esz mono"></dd></dl></section>
@@ -994,6 +1001,7 @@ function edSync() {
   edQA('.fr').forEach((f, i) => f.setAttribute('aria-current', i === ED.f)); edQA('.ly').forEach((b, i) => b.setAttribute('aria-current', i === ED.f));
   edQA('.pin>button').forEach(b => { const on = +b.dataset.v === ED.pin; b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; });
   edQA('.cl button').forEach((b, j) => b.setAttribute('aria-current', j === ED.pin));
+  { const cb = edQ('.cmb'), ns = e.cases[ED.c].notes, on = ED.pin >= 0 && ED.nar && ED.pres; cb.hidden = !on; if (on) { const l = edNs(), at = l.indexOf(ED.pin); cb.innerHTML = `<i class="cml"></i><b>Alejandro<small>${e.why}</small></b><p>${ns[ED.pin][2]}</p><nav><span>${at + 1} / ${l.length}</span><button data-ed="pinp" aria-disabled="${at === 0}">${e.prevN}</button><button data-ed="pinn" aria-disabled="${at === l.length - 1}">${e.nextN}</button><button data-ed="pinx" aria-label="${e.closeS}">✕</button></nav>`; const p = edQ(`.pin>button[data-v="${ED.pin}"]`).getBoundingClientRect(), c = cb.getBoundingClientRect(), li = cb.firstChild; li.style.left = Math.max(12, Math.min(c.width - 12, p.left + p.width / 2 - c.left)) + 'px'; li.style.height = Math.max(0, c.top - p.bottom) + 'px'; } }
   edQ('.lbl').textContent = `0${ED.f + 1} / 0${e.parts.length}`; edQ('[data-ed=prev]').setAttribute('aria-disabled', ED.f === 0); edQ('[data-ed=next]').setAttribute('aria-disabled', ED.f === e.parts.length - 1);
   edQ('[data-ed=com]').setAttribute('aria-pressed', ED.com); edQA('.etabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === ED.tab));
   edQ('.epd').hidden = ED.tab !== 'design'; edQ('.epc').hidden = ED.tab !== 'notes'; edQ('.efn').textContent = e.parts[ED.f]; edQ('.esz').textContent = edQA('.dim')[ED.f].textContent;
@@ -1021,10 +1029,13 @@ function edLayout() {
   edQA('.fr').forEach(f => f.querySelector('.dim').textContent = ED.por ? `390 × ${Math.round(f.offsetHeight / f.offsetWidth * 390)}` : '1440 × 900'); edSync(); edPins(); edFit(ED.all ? undefined : ED.f);
 }
 // cada pin se ancla al elemento que comenta: sigue al texto en cualquier idioma y formato de marco
+const edNs = () => t.ed.cases[ED.c].notes.map((n, j) => n[0] === ED.f ? j : -1).filter(j => j >= 0); // comentarios del marco actual
 function edPins() {
-  const em = parseFloat(getComputedStyle(edQ('.cvs')).fontSize), ns = t.ed.cases[ED.c].notes; ED.pp = [];
+  const em = parseFloat(getComputedStyle(edQ('.cvs')).fontSize), ns = t.ed.cases[ED.c].notes; ED.pp = []; edPins.k = (edPins.k || 0) + 1;
   edQA('.pin').forEach(p => { const fr = p.parentNode, j = +p.firstChild.dataset.v, T = fr.querySelector(ns[j][1]); if (!T) return; const x = T.offsetLeft + T.offsetWidth, y = T.offsetTop + 1.1 * em, px = x / fr.offsetWidth * 100, py = y / fr.offsetHeight * 100;
-    p.style.left = x + 'px'; p.style.top = y + 'px'; p.classList.toggle('l', px > 55); p.classList.toggle('u', py > 55); ED.pp[j] = [px, py, ns[j][0]]; });
+    p.style.left = x + 'px'; p.style.top = y + 'px'; p.classList.toggle('l', px > 55); p.classList.toggle('u', py > 55); ED.pp[j] = [px, py, ns[j][0]];
+    const fb = fr.getBoundingClientRect(), K = fb.width / fr.offsetWidth || 1, bt = p.firstChild; let r = bt.getBoundingClientRect(); if (!r.width) return; if (r.right > fb.right - 6) { p.style.left = x - (r.right - fb.right + 6) / K + 'px'; p.style.top = T.offsetTop + .15 * em + 'px'; r = bt.getBoundingClientRect(); } // en el borde: hacia dentro y sobre la línea del ancla, no sobre su texto
+    const hit = (fr._pr = fr._pr && fr._pk === edPins.k ? fr._pr : []).find(o => o.left < r.right && r.left < o.right && o.top < r.bottom && r.top < o.bottom); fr._pk = edPins.k; if (hit) { p.style.top = parseFloat(p.style.top) + (hit.bottom - r.top + 4) / K + 'px'; r = bt.getBoundingClientRect(); } fr._pr.push(r); });
 }
 function edSheet(v) { const on = ED.sheet !== v; ED.sheet = on ? v : ''; edSync(); edQ(on ? `.ep${v} .shh button` : `.so[data-v=${v}]`).focus({ preventScroll: true }); }
 function edPres(on) { const el = S.work.el; ED.pres = on; ED.sheet = ''; ED.pin = -1; ED.all = false; el.classList.toggle('full', on || !api || S.work.k > 1.2); edSync(); edLayout(); edWake(); edQ(on ? '.po' : '.pb').focus({ preventScroll: true }); presWake(); }
@@ -1042,6 +1053,8 @@ function edAct(a, v) {
   else if (a === 'tab') { ED.tab = v; edSync(); }
   else if (a === 'pres') edPres(!ED.pres);
   else if (a === 'sheet') edSheet(v);
+  else if (a === 'pinp' || a === 'pinn') { const l = edNs(), n = l[l.indexOf(ED.pin) + (a === 'pinn' ? 1 : -1)]; if (n != null) { ED.pin = n; edSync(); foc = `[data-ed=${a}]`; } }
+  else if (a === 'pinx') { foc = `.pin>button[data-v="${ED.pin}"]`; ED.pin = -1; edSync(); }
   else if (a === 'pin' || a === 'note') { // el pin abre su globo; en pantallas angostas, la hoja de comentarios
     const j = +v, f = t.ed.cases[ED.c].notes[j][0], same = ED.pin === j && a === 'pin';
     ED.pin = same ? -1 : j; ED.com = true; if (!same && (f !== ED.f || ED.z < .6)) { ED.f = f; edFit(f); }
@@ -1051,7 +1064,7 @@ function edAct(a, v) {
 }
 function edKey(e) {
   if (e.target.matches('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key;
-  if (k === 'Escape') { if (ED.sheet) edSheet(ED.sheet); else if (ED.pin >= 0) { ED.pin = -1; edSync(); } else if (ED.pres) edPres(false); else return; e.stopPropagation(); }
+  if (k === 'Escape') { if (ED.sheet) edSheet(ED.sheet); else if (ED.pin >= 0) { const b = edQ(`.pin>button[data-v="${ED.pin}"]`); ED.pin = -1; edSync(); if (b) b.focus({ preventScroll: true }); } else if (ED.pres) edPres(false); else return; e.stopPropagation(); }
   else if (k === 'ArrowRight' || k === 'ArrowLeft') { edGo(ED.f + (k === 'ArrowRight' ? 1 : -1)); e.preventDefault(); }
   else if (k === '+' || k === '=') edZoom(ED.z * 1.25); else if (k === '-') edZoom(ED.z / 1.25); else if (k === '0') edFit();
 }
@@ -1068,7 +1081,7 @@ function edCursor() {
 function edBind(cv) {
   const pts = new Map(), K = () => cv.getBoundingClientRect().width / cv.offsetWidth || 1; let st = null, tap = { t: 0, i: -2 };
   const base = () => { const [a, b] = [...pts.values()]; st = { x: a[0], y: a[1], ox: ED.x, oy: ED.y, mv: st ? st.mv : false, i: st ? st.i : -1, d: b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0, z: ED.z }; };
-  cv.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button,a,.etb,.pop')) return; try { cv.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, [e.clientX, e.clientY]); const fr = e.target.closest('.fr'); if (pts.size === 1) st = null; base(); if (pts.size === 1) st.i = fr ? +fr.dataset.i : -1; else st.mv = true; });
+  cv.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button,a,.etb,.pop,.cmb')) return; try { cv.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, [e.clientX, e.clientY]); const fr = e.target.closest('.fr'); if (pts.size === 1) st = null; base(); if (pts.size === 1) st.i = fr ? +fr.dataset.i : -1; else st.mv = true; });
   cv.addEventListener('pointermove', e => {
     if (!st || !pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); const k = K(), [a, b] = [...pts.values()];
     if (b) { const r = cv.getBoundingClientRect(); if (st.d) edZoom(st.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / st.d, ((a[0] + b[0]) / 2 - r.left) / k, ((a[1] + b[1]) / 2 - r.top) / k); return; }
