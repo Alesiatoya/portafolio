@@ -522,6 +522,15 @@ dialog.zoe{inset:auto var(--gr) var(--gb) var(--gl);width:auto;height:min(60dvh,
 *{-webkit-tap-highlight-color:transparent}canvas#gl,button,.pill,.zones,.dock{-webkit-user-select:none;user-select:none}
 button:active,.pill:active{scale:.97;filter:brightness(1.1);transition:scale .12s,filter .12s}.scm:active{scale:1;filter:none}
 .ring{position:fixed;z-index:6;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:2px solid #f3ead8;pointer-events:none;animation:ring .35s cubic-bezier(.22,1,.36,1) forwards}@keyframes ring{from{scale:.75;opacity:.5}to{scale:1;opacity:0}}
+.ch{display:none}
+@media(max-width:767px) and (orientation:portrait){
+/* hoja de objeto (ESPEC §29.31): el fondo es de la caja, no de un ::before que se iba con el desplazamiento */
+.cap{bottom:var(--gb);max-height:calc(65dvh - var(--gb));padding:0 20px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px)}.cap::before{display:none}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:1;margin:0 -20px 14px;padding:8px 8px 8px 20px;background:var(--bg);border-bottom:1px solid var(--line);border-radius:22px 22px 0 0}.ch b{font-family:var(--disp);font-size:17px;letter-spacing:-.01em}
+.ch button{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none;font-size:18px}.ch button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.cap>.mono,.ch+h2,.cap #capB{display:none}
+.cap::after{content:"";display:block;position:sticky;bottom:0;height:44px;margin:-24px -20px 0;background:linear-gradient(transparent,var(--bg));pointer-events:none;transition:opacity .2s}.cap.end::after{opacity:0}
+}
 .ex,.sm{display:none}
 @media(prefers-reduced-motion:reduce){button:active,.pill:active{scale:1}}
 @media(max-width:767px) and (orientation:portrait){
@@ -1208,7 +1217,7 @@ $('zav').onclick = () => { const b = $('zav'); b.classList.remove('spin'); void 
 $('zx').onclick = () => home(); zd.addEventListener('cancel', () => home()); zd.addEventListener('click', e => { if (e.target === zd) home(); });
 /* ---------- idioma y textos fijos de la página ---------- */
 let capId = 'frame'; // qué se lee al acercarse: el cuadro, el corcho o el diploma
-const capHTML = () => (capId === 'cork' ? `<p class="mono">${t.ide.files.metodo[1]}</p>${t.docs.metodo}` : capId === 'dipl' ? `<h2>${t.dip[0]}</h2><p>${t.dip[1]} · ${t.dip[2]}</p><button class="pill" id="capV">${t.dipV}</button> ` : `<h2>${t.capH}</h2><p>${t.capP}</p>`) + `<button class="pill" id="capB">${t.back}</button>`;
+const capHTML = () => `<header class="ch"><b>${capId === 'cork' ? t.ide.files.metodo[1] : capId === 'dipl' ? t.dip[0] : t.capH}</b><button id="capX" aria-label="${t.close}">✕</button></header>` + (capId === 'cork' ? `<p class="mono">${t.ide.files.metodo[1]}</p>${t.docs.metodo}` : capId === 'dipl' ? `<h2>${t.dip[0]}</h2><p>${t.dip[1]} · ${t.dip[2]}</p><button class="pill" id="capV">${t.dipV}</button> ` : `<h2>${t.capH}</h2><p>${t.capP}</p>`) + `<button class="pill" id="capB">${t.back}</button>`;
 const NAV = ['work', 'about', 'code', 'contact', 'frame', 'cork', 'dipl', 'zoe'], TOYS = ['keys', 'lamp', 'phones', 'guitar', 'figs', 'capys', 'sphere', 'plane', 'rocket', 'pad', 'glasses'];
 const ZN = { guitar: 0, plane: 0, rocket: 0, pad: 0, dipl: 0, figs: 2, capys: 2, sphere: 2, glasses: 2, lamp: 2, zoe: 2 }; // zona de cada objeto en móvil: 0 repisa, 1 escritorio (por defecto), 2 ventana
 function chrome() {
@@ -1267,11 +1276,12 @@ let api = null;
 function go(app) {
   $('cap').classList.remove('on'); if (zd.open) zd.close();
   if (app === 'zoe') { leave(); discover('zoe'); document.body.classList.add('in'); if (api) api.fly('zoe', zopen); else zopen(); return; }
-  if (app === 'frame' || app === 'cork' || app === 'dipl') { leave(); discover(app); capId = app; $('cap').innerHTML = capHTML(); const on = () => $('cap').classList.add('on'); document.body.classList.add('in'); if (api) api.fly(app, on); else on(); return; }
+  if (app === 'frame' || app === 'cork' || app === 'dipl') { leave(); discover(app); capId = app; $('cap').innerHTML = capHTML(); $('cap').scrollTop = 0; $('cap').onscroll(); const on = () => $('cap').classList.add('on'); document.body.classList.add('in'); if (api) api.fly(app, on); else on(); return; }
   const s = APPS[app][2]; discover(s); if (active === s) return; leave(); document.body.classList.add('in'); if (api) api.fly(s, () => activate(s)); else activate(s);
 }
 function home() { const f = document.activeElement.closest('.scr,dialog'); leave(); if (zd.open) zd.close(); if (f) $('menuB').focus({ preventScroll: true }); $('cap').classList.remove('on'); document.body.classList.remove('in'); if (api) api.fly('home'); }
-$('cap').onclick = e => { if (e.target.id === 'capB') home(); else if (e.target.id === 'capV') dzOpen(); };
+$('cap').onscroll = () => $('cap').classList.toggle('end', $('cap').scrollTop + $('cap').clientHeight > $('cap').scrollHeight - 12);
+$('cap').onclick = e => { if (e.target.id === 'capB' || e.target.id === 'capX') home(); else if (e.target.id === 'capV') dzOpen(); };
 /* ---------- diploma en grande: arrastrar, pellizcar, doble toque o rueda (ESPEC §29.27) ---------- */
 const dz = $('zoom'), dzI = $('zoomI'), dzP = new Map(); let dzS = 1, dzX = 0, dzY = 0, dzD = 0, dzT = 0;
 const dzPut = () => { const mx = Math.max(0, (dzI.offsetWidth * dzS - innerWidth) / 2), my = Math.max(0, (dzI.offsetHeight * dzS - innerHeight) / 2); dzS = Math.max(1, Math.min(5, dzS)); dzX = Math.max(-mx, Math.min(mx, dzX)); dzY = Math.max(-my, Math.min(my, dzY)); dzI.style.transform = `translate(${dzX}px,${dzY}px) scale(${dzS})`; };
@@ -1765,7 +1775,7 @@ if (THREE) try {
     // Zoe: la cámara queda delante y a la izquierda de la cama, fuera de la pata del escritorio y de la silla (comprobado con rayos: nada entre cámara y Zoe, más de 40 cm de aire alrededor y en todo el vuelo). En horizontal Zoe va al tercio izquierdo, porque el chat ocupa la derecha; en vertical va arriba
     if (id === 'zoe') { const nar = cam.aspect < 1, p = v.clone().add(new T.Vector3(nar ? -.55 : -.5, nar ? .5 : .42, nar ? 1.42 : 1.17)), c = v.clone().add(new T.Vector3(0, nar ? -.36 : .13, 0)), d = c.clone().sub(p); return { p, t: nar ? c : c.addScaledVector(new T.Vector3(-d.z, 0, d.x).normalize(), .3 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect * d.length()) }; }
     // corcho y diploma: de frente; en vertical la cámara se aleja y sube el encuadre para dejar sitio al texto
-    if (id === 'cork' && mob()) return { p: v.clone().add(new T.Vector3(0, -.52, 1.75)), t: v.clone().add(new T.Vector3(0, -.52, 0)) };
+    if (id === 'cork' && mob()) return { p: v.clone().add(new T.Vector3(0, -.78, 1.9)), t: v.clone().add(new T.Vector3(0, -.78, 0)) }; // la hoja ocupa hasta el 65 % de abajo: el corcho va al tercio de arriba
     if (id === 'dipl' && mob()) return { p: v.clone().add(new T.Vector3(0, -.2, .78)), t: v.clone().add(new T.Vector3(0, -.2, 0)) }; /* en móvil el diploma ocupa el ancho, arriba; el panel va debajo */
     if (id === 'cork' || id === 'dipl') { const nar = cam.aspect < 1, c = id === 'cork', o = new T.Vector3(nar ? (c ? 0 : .1) : c ? -.2 : .08, nar ? (c ? -.45 : -.22) : c ? -.03 : -.1, 0); return { p: v.clone().add(o).add(new T.Vector3(0, 0, c ? (nar ? 2.4 : 1.2) : (nar ? 1.2 : .62))), t: v.clone().add(o) }; } // en horizontal el objeto queda a la derecha del texto
     return { p: v.clone().add(new T.Vector3(-.05, .16, .42)), t: v.clone().add(new T.Vector3(0, .03, 0)) };
