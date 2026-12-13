@@ -254,14 +254,17 @@ body.app .top{display:none}
 .cmb nav{display:flex;align-items:center;gap:.3em;margin:0 -.5em}.cmb nav span{margin-right:auto;padding-left:.5em;font-size:.85em;opacity:.8}
 .cmb button{all:unset;box-sizing:border-box;cursor:pointer;min-width:44px;height:44px;padding:0 .7em;border-radius:.7em;display:grid;place-items:center;font-weight:600;font-size:.9em}.cmb button[aria-disabled=true]{opacity:.4}.cmb button:focus-visible{outline:3px solid var(--pap);outline-offset:-3px}
 .cml{position:absolute;bottom:100%;width:1.5px;background:var(--pink);pointer-events:none}
-.etb .po{white-space:nowrap;display:flex!important;align-items:center}.ed:not(.pres) .po{display:none!important}.po .ps{display:none}.por .po .pl{display:none}.por .po .ps{display:inline}
+.etb .po{white-space:nowrap;display:flex!important;align-items:center;gap:.45em}.ed:not(.pres) .po,.ed:not(.pres) .pe{display:none!important}
+/* barra de Presentar: 56 px, tres grupos (navegación | herramientas | salir) y «Salir» con aire propio */
+.pres .etb{box-sizing:border-box;height:56px;padding:0 16px;gap:8px;border-radius:16px;max-width:calc(100% - 16px)}.pres .etb .lbl{min-width:0;padding:0 2px;white-space:nowrap}.pres .etb hr{margin:0;height:24px;flex:none}.pres .etb .pe{margin:0 4px}
+.pres .etb button{min-width:44px;height:44px;flex:none}.pres .etb .po{padding:0 14px 0 12px;border:1px solid var(--line)}.po .ps{display:none}.por .po .pl{display:none}.por .po .ps{display:inline}
 /* presentar: un marco a la vez, a toda la ventana */
 .ed.pres{inset:0!important;z-index:8;border:0;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .pres .ebar,.pres .epl,.pres .epr,.pres .ehint,.pres .frn,.pres .sel,.pres .dim,.pres .np{display:none!important}
 .pres .cvs{background:#0f1c21}
 .pres .fr:not([aria-current=true]){visibility:hidden}
 .pres .fr[aria-current=true] .frb{outline:0;box-shadow:0 1.5em 4em rgba(0,0,0,.4)}
-.pres .po{display:grid!important}
+.pres .po{display:flex!important}
 .dock{transition:opacity .2s,transform .2s,visibility .2s}.scr:has(.ed.pres,.sht,.epl.open,.epr.open) .dock{opacity:0;visibility:hidden;transform:translate(-50%,120%);pointer-events:none}.pres .etb{transition:opacity .3s}.pres.quiet .etb{opacity:.22}
 /* angosto (tableta y móvil): los paneles laterales se pliegan a hojas inferiores */
 .ed.nar{grid-template-columns:minmax(0,1fr)}
@@ -1158,14 +1161,14 @@ function edHTML() {
   const head = (l, v) => `<div class="shh"><b>${l}</b><button class="eb" data-ed="sheet" data-v="${v}">${e.closeS}</button></div>`;
   return `<header class="ebar"><div class="lights"><button class="r" data-home aria-label="${t.closeW}"></button><button class="y" data-home aria-label="${t.minW}"></button><button class="g" data-ed="pres" aria-label="${e.present}"></button></div>
       <p class="fn"><span class="ff">${e.file} / </span><b>${k.t}</b></p><div class="avs" role="img" aria-label="${e.collab}"><span class="me">AS</span><span>${$('zav').innerHTML}</span><span class="u">${e.you}</span></div>
-      <button class="eb pb" data-ed="pres">${svg(edIc.play)}<span>${e.present}</span></button><button class="eb a" data-go="contact" aria-label="${e.share}: ${t.goTo(...t.apps.contact)}">${e.share}</button><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.backS}</span></button></header>
+      <button class="eb pb" data-ed="pres" aria-label="${e.present}">${svg(edIc.play)}<span>${e.present}</span></button><button class="eb a" data-go="contact" aria-label="${e.share}: ${t.goTo(...t.apps.contact)}">${e.share}</button><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.backS}</span></button></header>
     <nav class="epl" aria-label="${e.pagesLayers}">${head(e.pagesLayers, 'l')}<h2 class="eh">${e.pages}<small>${CASES.length}</small></h2>
       ${CASES.map(c => `<button class="erow" data-ed="case" data-v="${c}" aria-current="${c === ED.c}" style="--pc:${PROJ[c].c}"><i class="dot"></i><span>${e.cases[c].t}<small>${e.cases[c].s}</small></span></button>`).join('')}
       <hr class="esep"><h2 class="eh">${e.layers}<small>${k.t}</small></h2>
       ${e.parts.map((p, i) => { const n = k.notes.filter(x => x[0] === i).length; return `<button class="erow ly" data-ed="frame" data-v="${i}">${svg(edIc.frame)}<span>${p}</span>${n ? `<span class="n" title="${e.noteC(n)}">${svg(edIc.com)}<span class="sr">${e.noteC(n)}</span><span aria-hidden="true">${n}</span></span>` : ''}</button>`; }).join('')}</nav>
     <div class="cvs"><p class="ehint mono"><span class="mc">${e.hint}</span><span class="tc">${e.hintT}</span></p>
       <div class="world">${e.parts.map((_, i) => edFrame(ED.c, i)).join('')}<div class="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l15 8.5-6.5 1.7L10 20z"/></svg><span>Alejandro</span></div></div>
-      <div class="etb" role="toolbar" aria-label="${e.tools}">${b('prev', e.prevF, 'prev')}<span class="lbl mono"></span>${b('next', e.nextF, 'next')}<hr class="np">${b('fit', e.fit, 'fit', ' class="np"')}${b('zout', e.zout, 'minus', ' class="np nz"')}<span class="zv mono np nz"></span>${b('zin', e.zin, 'plus', ' class="np nz"')}<hr>${b('com', e.notes, 'com', ' aria-pressed="true"')}${b('sheet', e.pagesLayers, 'layers', ' data-v="l" class="so"')}${b('sheet', e.design, 'sliders', ' data-v="r" class="so"')}<button class="po" data-ed="pres" aria-label="${e.exit}"><span class="pl">${e.exit}</span><span class="ps">✕ ${e.exitS}</span></button></div><div class="cmb" hidden></div>
+      <div class="etb" role="toolbar" aria-label="${e.tools}">${b('prev', e.prevF, 'prev')}<span class="lbl mono"></span>${b('next', e.nextF, 'next')}<hr class="np">${b('fit', e.fit, 'fit', ' class="np"')}${b('zout', e.zout, 'minus', ' class="np nz"')}<span class="zv mono np nz"></span>${b('zin', e.zin, 'plus', ' class="np nz"')}<hr>${b('com', e.notes, 'com', ' aria-pressed="true"')}${b('sheet', e.pagesLayers, 'layers', ' data-v="l" class="so"')}${b('sheet', e.design, 'sliders', ' data-v="r" class="so"')}<hr class="pe"><button class="po" data-ed="pres" aria-label="${e.exit}">${svg('<path d="M6 6l12 12M18 6L6 18"/>')}<span class="pl">${e.exit}</span><span class="ps">${e.exitS}</span></button></div><div class="cmb" hidden></div>
       <p class="sr" aria-live="polite"></p></div>
     <aside class="epr" aria-label="${e.design}">${head(e.design, 'r')}<div class="etabs" role="group" aria-label="${e.design}"><button class="eb" data-ed="tab" data-v="design">${e.design}</button><button class="eb" data-ed="tab" data-v="notes">${e.notes} · ${k.notes.length}</button></div>
       <div class="epd"><section class="esec"><h2 class="eh">${e.frameL}</h2><dl class="kv"><dt>${e.name}</dt><dd class="efn"></dd><dt>${e.size}</dt><dd class="esz mono"></dd></dl></section>
