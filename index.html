@@ -1357,7 +1357,7 @@ if (THREE) try {
   const LATE = new Set(['avion-crucero', 'silla', 'planta', 'capibara-shrek', 'capibara-hp', 'lego-master-chief', 'gafas', 'globo', 'control', 'audifonos']), GL2 = GLTFLoader && new GLTFLoader(), lateQ = [], bootLate = () => { lateQ.splice(0).forEach(f => f()); imgGo(); }; if (GL2 && Meshopt) GL2.setMeshoptDecoder(Meshopt); // segundo grupo: lo que no hace falta para entrar se pide cuando el cargador ya se fue y no cuenta en su avance
   console.assert(GLTFLoader && Meshopt, "sin GLTFLoader o sin meshopt: no se cargará ningún modelo"); const GL = GLTFLoader && new GLTFLoader(LM), uT = { value: 0 }, uH = { value: 0 }, via = {}; if (GL && Meshopt) GL.setMeshoptDecoder(Meshopt); let glN = 0, glD = 0;
   const glUI = () => { const e = $('ld'), ts = 'test' in document.documentElement.dataset; e.textContent = t.loading(glD, glN) + (ts ? ' · ' + JSON.stringify(via) : ''); e.classList.toggle('on', glD < glN || ts); };
-  const GV = '2026-12-13b'; // versión de los modelos: cámbiala cada vez que cambie un archivo de glb/, para que el navegador no sirva el anterior desde su caché
+  const GV = '2026-12-13c'; // versión de los modelos: cámbiala cada vez que cambie un archivo de glb/, para que el navegador no sirva el anterior desde su caché
   function glb(name, g, size, o = {}) {
     if (!GL) return; const late = LATE.has(name), Ld = late ? GL2 : GL, old = g.children.filter(c => !c.isLight && !c.userData.keep), src = [[(window.GLBS || {})[name], 'asset'], ['glb/' + name + '.glb?v=' + GV, 'glb'], ['glb/' + name + '.json?v=' + GV, 'json']].filter(x => x[0]); glN++; glUI();
     const put = r => { const sc = r.scene, m = sc.getObjectByProperty('isMesh', true), w = new T.Group(), b = new T.Box3().setFromObject(sc), k = 1 / Math.max(...b.getSize(new T.Vector3()).toArray()), c = b.getCenter(new T.Vector3());
@@ -1800,7 +1800,7 @@ if (THREE) try {
     if (paused) { cur.p.copy(to.p); cur.t.copy(to.t); if (onArrive) { onArrive(); onArrive = null; } }
   }
   // efectos de sonido sintetizados (Web Audio): rasgueo, sables, cohete, avión, control
-  function sfx(k) { if (!k) return; try { const A = ac(), t = A.currentTime, out = A.createGain(); out.gain.value = .22; out.connect(master);
+  function sfx(k) { if (!k) return; try { const A = ac(), t = A.currentTime, out = A.createGain(); if (t - (sfx[k] || -1) < .09) return; sfx[k] = t; out.gain.value = .22; out.connect(pn({ guitar: -.5, rocket: -.5, pad: -.5 }[k], BUS.fx)); /* la repisa y la guitarra quedan a la izquierda; dos clics seguidos no lo doblan */
     const tone = (type, f0, f1, d, g = .5, dl = 0) => { const o = A.createOscillator(), e = A.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t + dl); o.frequency.exponentialRampToValueAtTime(f1, t + dl + d); e.gain.setValueAtTime(0.0001, t + dl); e.gain.linearRampToValueAtTime(g, t + dl + .02); e.gain.exponentialRampToValueAtTime(.001, t + dl + d); o.connect(e); e.connect(out); o.start(t + dl); o.stop(t + dl + d + .05); };
     if (k === 'guitar') [164.8, 246.9, 329.6, 415.3, 493.9, 659.3].forEach((f, i) => tone('triangle', f, f * .997, 2, .32, i * .05));
     else if (k === 'saber') { tone('sawtooth', 70, 190, .4, .4); tone('sawtooth', 121, 118, 1.4, .22, .3); tone('square', 60.5, 59, 1.4, .12, .3); }
@@ -1812,7 +1812,7 @@ if (THREE) try {
     else if (id === 'lamp') setMode(!day);
     else if (id === 'figs') { saberOn = !saberOn; blades.forEach(b => b.material.color.set(saberOn ? b.userData.c : 0x444444)); sl.intensity = saberOn ? .7 : 0; toast(saberOn ? t.toast.saberOn : t.toast.saberOff); }
     else if (id === 'capys') { if (!paused) capys.userData.j = 1.6; toast(t.toast.capys); }
-    else if (id === 'plane') { toast(t.toast.plane); if (fly0) { planeT = performance.now() + 6000; playA('avion-despegue', { g: .7 }); if (paused || rm || !planeOK) ob.userData.b = 1; else PF = 0; } } // el motor suena siempre; con movimiento reducido o en pausa solo da un saltito sobre el brazo
+    else if (id === 'plane') { toast(t.toast.plane); if (fly0) { planeT = performance.now() + 6000; playA('avion-despegue', { pan: -.5, panTo: -.9 }); if (paused || rm || !planeOK) ob.userData.b = 1; else PF = 0; } } // el motor suena siempre; con movimiento reducido o en pausa solo da un saltito sobre el brazo
     else if (id === 'rocket') { if (paused) toast(t.toast.rocket); else if (L < 0) { L = 0; Ln = 4; } }
     else if (id === 'pad') GM.open();
     else if (id === 'glasses') toast(t.toast.glasses);
@@ -1823,8 +1823,8 @@ if (THREE) try {
   }
   // secretos: acordes en la guitarra, cuenta regresiva del Artemis, capibaras que saltan y un código en el teclado
   const CH = [[0, [98, 123.5, 146.8, 196, 246.9, 392]], [0, [146.8, 220, 293.7, 370]], [0, [82.4, 123.5, 164.8, 196, 246.9, 329.6]], [0, [130.8, 164.8, 196, 261.6, 329.6]]]; let chi = 0, L = -1, Ln = 0, partyT = 0;
-  function strum() { try { ac(); const [, fs] = CH[chi++ % 4], t0 = actx.currentTime;
-    fs.forEach((f, k) => { const o = actx.createOscillator(), e = actx.createGain(), lp = actx.createBiquadFilter(), t = t0 + k * .035; o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(500, t + .9); e.gain.setValueAtTime(0, t0); e.gain.setValueAtTime(.11, t); e.gain.exponentialRampToValueAtTime(.0008, t + 2.2); o.connect(lp); lp.connect(e); e.connect(master); o.start(t); o.stop(t + 2.4); });
+  function strum() { try { ac(); const [, fs] = CH[chi++ % 4], t0 = actx.currentTime, po = pn(-.5, BUS.fx);
+    fs.forEach((f, k) => { const o = actx.createOscillator(), e = actx.createGain(), lp = actx.createBiquadFilter(), t = t0 + k * .035; o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(500, t + .9); e.gain.setValueAtTime(0, t0); e.gain.setValueAtTime(.11, t); e.gain.exponentialRampToValueAtTime(.0008, t + 2.2); o.connect(lp); lp.connect(e); e.connect(po); o.start(t); o.stop(t + 2.4); });
     toast(chi % 4 ? t.toast.chord(t.chordN[(chi - 1) % 4]) : t.toast.chords); } catch { toast(t.toast.noAudio); } }
   function party() { discover('konami'); if (!saberOn) act('figs'); capys.userData.j = 1.6; if (L < 0) { L = 3; Ln = 0; } partyT = 6; toast(t.toast.party); }
   const KON = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a']; let ki = 0;
@@ -1840,28 +1840,44 @@ if (THREE) try {
       ? `translate(${Math.round(x0)}px,${Math.round(y0)}px) scale(${Math.abs(k - 1) < .02 ? 1 : k})`
       : `matrix3d(${(x1 - x0 + g * x1) / W},${(y1 - y0 + g * y1) / W},0,${g / W},${(x3 - x0 + h * x3) / H},${(y3 - y0 + h * y3) / H},0,${h / H},0,0,1,0,${x0},${y0},0,1)`;
   }
-  if (location.search.includes('dbg')) window.dbg = { get ZV() { return ZV; }, get Q() { return Q; }, setQ, setZone, look(a) { target = "x"; cur.p.set(a[0], a[1], a[2]); cur.t.set(a[3], a[4], a[5]); ft = 1; }, fly, cam, scene, T, get api() { return api; }, get pet() { return pet; }, bolt: () => bolt(performance.now()), hold: v => flHold = v, get PF() { return PF; }, set PF(v) { PF = v; } }; // solo para pruebas en local
-  api = { fly, act, zone(z) { if (mob()) { setZone(z); document.body.classList.add('pilled'); } }, get paused() { return paused; }, bark() { playA('ladrido', { g: .9 }); zoe.userData.bk = 1; }, pet() { pet.auto = performance.now() + 2600; } };
+  if (location.search.includes('dbg')) window.dbg = { get ZV() { return ZV; }, get Q() { return Q; }, setQ, setZone, look(a) { target = "x"; cur.p.set(a[0], a[1], a[2]); cur.t.set(a[3], a[4], a[5]); ft = 1; }, fly, cam, scene, T, get api() { return api; }, get pet() { return pet; }, bolt: () => bolt(performance.now()), hold: v => flHold = v, get PF() { return PF; }, set PF(v) { PF = v; }, get au() { return { actx, BUS, MIX, live, ambS, master, playA, music }; } }; // solo para pruebas en local
+  api = { fly, act, zone(z) { if (mob()) { setZone(z); document.body.classList.add('pilled'); } }, get paused() { return paused; }, bark() { playA('ladrido', { pan: .1 }); zoe.userData.bk = 1; }, pet() { pet.auto = performance.now() + 2600; } };
   if (!paused) { cur.p.set(1.5, 2.5, 3.6); cur.t.set(0, 1.0, -.2); } bootGo = () => { if (!paused) { fly('home'); flyD = 2.8 / bootSp; } }; // la primera entrada es más lenta que los vuelos normales // la entrada de cámara espera a que el cargador se retire
-  // sonido (ESPEC §29.20): un solo contexto. Nada suena al cargar: el ambiente arranca con la primera interacción y todo pasa por "master", que el botón de silencio pone a cero
-  let actx = null, master = null, ambG = null, ambS = null, mus = null, sOn = false;
-  const AU = {}, ac = () => { if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); master = actx.createGain(); master.gain.value = mute ? 0 : 1; master.connect(actx.destination); ambG = actx.createGain(); ambG.connect(master); } actx.resume(); return actx; };
+  // sonido (ESPEC §29.33): un solo contexto y una sola mezcla. Nada suena al cargar: el ambiente arranca con la primera interacción.
+  // Los archivos están todos a −23 LUFS, así que estos números (en dB) son lo único que hay que tocar de oído:
+  const MIX = { master: 10, amb: -12, mus: -8, th: -6, fx: -10, ui: -20, duck: -6 }, dB = v => 10 ** (v / 20);
+  let actx = null, master = null, ambG = null, ambS = null, mus = null, sOn = false; const BUS = {}, AU = {}, live = {};
+  const panK = () => mob() ? .5 : 1; // en el altavoz de un teléfono el paneo entero suena raro
+  const pn = (p, to) => { if (!p || !actx.createStereoPanner) return to; const n = actx.createStereoPanner(); n.pan.value = p * panK(); n.connect(to); return n; };
+  const bq = (type, f, to, gain = 0) => { const n = actx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.gain.value = gain; n.connect(to); return n; };
+  // cadena: sonido → ganancia → paneo → bus de su categoría → ajuste general → compresor suave → limitador → silencio → salida
+  const ac = () => { if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); const pre = actx.createGain(), cp = actx.createDynamicsCompressor(), lim = actx.createDynamicsCompressor(), set = (n, o) => Object.keys(o).forEach(k => n[k].value = o[k]);
+      set(cp, { threshold: -14, ratio: 3, knee: 6, attack: .01, release: .25 }); set(lim, { threshold: -1, ratio: 20, knee: 0, attack: .003, release: .1 });
+      master = actx.createGain(); master.gain.value = mute ? 0 : 1; pre.gain.value = dB(MIX.master); pre.connect(cp); cp.connect(lim); lim.connect(master); master.connect(actx.destination);
+      ['amb', 'mus', 'th', 'fx', 'ui'].forEach(k => { BUS[k] = actx.createGain(); BUS[k].gain.value = dB(MIX[k]); });
+      BUS.amb.connect(bq('lowpass', 7000, pn(.5, pre))); BUS.th.connect(pre); BUS.mus.connect(pre); BUS.ui.connect(pre); BUS.fx.connect(bq('highpass', 90, pre)); // la ventana queda a la derecha y tras el vidrio; los efectos cortos no retumban
+      ambG = actx.createGain(); ambG.connect(BUS.amb); } actx.resume(); return actx; };
   const loadA = n => AU[n] || (AU[n] = fetch('audio/' + n + '.mp3?v=' + GV).then(r => r.arrayBuffer()).then(b => ac().decodeAudioData(b)));
-  const playA = (n, { g = 1, rate = 1, pan = 0, panTo, loop = false, to, at = 0 } = {}) => { try { ac(); } catch { return Promise.resolve(null); } return loadA(n).then(b => { const s = actx.createBufferSource(), e = actx.createGain(); s.buffer = b; s.loop = loop; s.playbackRate.value = rate; e.gain.value = g; s.connect(e);
-    if (pan && actx.createStereoPanner) { const p = actx.createStereoPanner(); p.pan.value = pan; if (panTo != null) p.pan.linearRampToValueAtTime(panTo, actx.currentTime + at + b.duration); e.connect(p); p.connect(to || master); } else e.connect(to || master); s.start(actx.currentTime + at); return { s, e, d: b.duration }; }).catch(() => null); };
-  document.addEventListener('mute', () => { if (master) master.gain.setTargetAtTime(mute ? 0 : 1, actx.currentTime, .05); });
-  // ambiente: tormenta de noche y aves de día, los dos bucles vivos; el bucle de render deja sonar solo el del modo actual y corta el otro en seco al cambiar
-  const ambStart = () => { if (ambS) return; ambS = {}; [['n', 'noche-lluvia-loop'], ['d', 'dia-aves-loop']].forEach(([k, n]) => playA(n, { g: 0, loop: true, to: ambG }).then(x => { if (x) ambS[k] = x.e; })); };
+  const fadeOut = (x, d = .2) => { const T0 = actx.currentTime; x.e.gain.cancelScheduledValues(T0); x.e.gain.setTargetAtTime(0, T0, d / 4); try { x.s.stop(T0 + d + .05); } catch {} };
+  // un mismo efecto no se monta sobre sí mismo: el anterior sale con fundido. Entradas con 40 ms de fundido
+  const playA = (n, { g = 1, rate = 1, pan = 0, panTo, bus = 'fx', to, at = 0, lp = 0, bass = 0, solo = true } = {}) => { try { ac(); } catch { return Promise.resolve(null); } return loadA(n).then(b => { const s = actx.createBufferSource(), e = actx.createGain(), T0 = actx.currentTime + at; s.buffer = b; s.playbackRate.value = rate; e.gain.setValueAtTime(0, T0); e.gain.linearRampToValueAtTime(g, T0 + .04); s.connect(e);
+    let out = to || BUS[bus]; if (pan || panTo != null) { const p = pn(pan || .001, out); if (p !== out && panTo != null) p.pan.linearRampToValueAtTime(panTo * panK(), T0 + b.duration); out = p; } if (bass) out = bq('lowshelf', 120, out, bass); if (lp) out = bq('lowpass', lp, out); e.connect(out);
+    const x = { s, e, d: b.duration }; if (solo) { if (live[n]) fadeOut(live[n], .15); live[n] = x; s.onended = () => { if (live[n] === x) live[n] = null; }; } s.start(T0); return x; }).catch(() => null); };
+  // bucle con fundido cruzado en el empalme: así el MP3 no deja hueco ni clic al repetirse
+  const xloop = (n, to, xf) => { const h = { src: [], t: 0, off: false, stop() { h.off = true; clearTimeout(h.t); setTimeout(() => h.src.forEach(s => { try { s.stop(); } catch {} }), 1600); } };
+    const next = () => playA(n, { g: 0, to, solo: false }).then(x => { if (!x || h.off) { if (x) x.s.stop(); return; } const T0 = actx.currentTime, G = x.e.gain; G.cancelScheduledValues(T0); G.setValueAtTime(0, T0); G.linearRampToValueAtTime(1, T0 + xf); G.setValueAtTime(1, T0 + x.d - xf); G.linearRampToValueAtTime(0, T0 + x.d); h.src.push(x.s); if (h.src.length > 2) h.src.shift(); h.t = setTimeout(next, (x.d - xf) * 1000); }); next(); return h; };
+  document.addEventListener('mute', () => { if (master) master.gain.setTargetAtTime(mute ? 0 : 1, actx.currentTime, .05); }); // unos 200 ms de fundido
+  // ambiente: tormenta de noche y aves de día, los dos bucles vivos; el bucle de render deja sonar solo el del modo actual
+  const ambStart = () => { if (ambS) return; try { ac(); } catch { return; } ambS = {}; [['n', 'noche-lluvia-loop'], ['d', 'dia-aves-loop']].forEach(([k, n]) => { const g = ambS[k] = actx.createGain(); g.gain.value = 0; g.connect(ambG); xloop(n, g, 1.5); }); };
   addEventListener('pointerdown', ambStart, { once: true }); addEventListener('keydown', ambStart, { once: true });
-  // música de los audífonos: la pista no se descarga hasta el primer clic; se repite con 2 s de fundido cruzado en el empalme
-  function music() { try { ac(); } catch { toast(t.toast.noSnd); return; } sOn = !sOn; ambG.gain.setTargetAtTime(sOn ? .4 : 1, actx.currentTime, .5); toast(sOn ? t.toast.musOn : t.toast.musOff);
-    if (!sOn) { const m = mus; mus = null; if (m) { clearTimeout(m.t); m.g.gain.setTargetAtTime(0, actx.currentTime, .3); setTimeout(() => m.src.forEach(s => { try { s.stop(); } catch {} }), 1600); } return; }
-    const m = mus = { g: actx.createGain(), src: [], t: 0 }; m.g.gain.value = 0; m.g.connect(master); m.g.gain.setTargetAtTime(.32, actx.currentTime, .8);
-    const next = () => playA('zen-lofi', { g: 0, to: m.g }).then(x => { if (!x || mus !== m) { if (x) x.s.stop(); return; } const T0 = actx.currentTime; x.e.gain.setValueAtTime(0, T0); x.e.gain.linearRampToValueAtTime(1, T0 + 2); x.e.gain.setValueAtTime(1, T0 + x.d - 2); x.e.gain.linearRampToValueAtTime(0, T0 + x.d); m.src.push(x.s); m.t = setTimeout(next, (x.d - 2) * 1000); }); next(); }
-  // rayos: uno cada 15 a 40 s, solo de noche. Destello de 2 o 3 pulsos en 300 ms (nunca más de tres por segundo, WCAG 2.3.1) y trueno con retraso y volumen según la distancia
+  // música de los audífonos: la pista no se descarga hasta el primer clic; mientras suena, el ambiente baja 6 dB en 1,5 s
+  function music() { try { ac(); } catch { toast(t.toast.noSnd); return; } sOn = !sOn; ambG.gain.setTargetAtTime(sOn ? dB(MIX.duck) : 1, actx.currentTime, .5); toast(sOn ? t.toast.musOn : t.toast.musOff);
+    if (!sOn) { const m = mus; mus = null; if (m) { m.g.gain.setTargetAtTime(0, actx.currentTime, .3); m.h.stop(); } return; }
+    const m = mus = { g: actx.createGain() }; m.g.gain.value = 0; m.g.connect(BUS.mus); m.g.gain.setTargetAtTime(1, actx.currentTime, .8); m.h = xloop('zen-lofi', m.g, 2); }
+  // rayos: uno cada 15 a 40 s, solo de noche. Destello de 2 o 3 pulsos en 300 ms (nunca más de tres por segundo, WCAG 2.3.1) y trueno con retraso, volumen y timbre según la distancia
   let thN = null, flHold = 0, Lt = performance.now() + 8000 + Math.random() * 10000, flT = 0, flA = 0, flN = 2, lastTh = 0, ambK = 0;
-  function bolt(now) { const d = Math.random(), x = Math.random() * 2 - 1, quiet = paused || rm; if (!quiet) { flA = 1 - .5 * d; flT = now; flN = 2 + (Math.random() * 2 | 0); }
-    if (ambS) { let k; do k = 1 + (Math.random() * 3 | 0); while (k === lastTh); lastTh = k; playA('trueno-' + k, { g: (quiet ? .35 : .9) * (1 - .6 * d), rate: .92 + Math.random() * .16, pan: x * .8, at: .5 + 1.5 * d }).then(x => { if (x) thN = x.e; }); } }
+  function bolt(now) { const d = Math.random(), quiet = paused || rm; if (!quiet) { flA = 1 - .5 * d; flT = now; flN = 2 + (Math.random() * 2 | 0); }
+    if (ambS) { let k; do k = 1 + (Math.random() * 3 | 0); while (k === lastTh); lastTh = k; playA('trueno-' + k, { bus: 'th', g: dB(4 - 8 * d - (quiet ? 6 : 0)), rate: .92 + Math.random() * .16, pan: .4 + .2 * Math.random(), lp: 7000 - 5000 * d, bass: 5 * (1 - d), at: .5 + 1.5 * d }).then(x => { if (x) thN = x.e; }); } } // cerca: ±4 dB sobre su bus y más graves; lejos: más apagado
   // caricias a Zoe: mantener pulsado o arrastrar sobre ella; también desde el botón de su chat
   const pet = { down: 0, over: false, go: false, on: false, k: 0, t: 0, n: 0, auto: 0, sup: false, snd: 0, five: false, x: 0, y: 0 };
   // avión: despega de la repisa, cruza el cielo tras la ventana y vuelve a su base
@@ -1901,23 +1917,23 @@ if (THREE) try {
         core.position.y = .02 + a * .09 + b * .06; upper.position.y = core.position.y + .178 + b * .1; flame.visible = on; flame.scale.y = .8 + Math.random() * .6;
         boost.forEach(o => { const sd = o.userData.s; o.position.set(.012 + sd * (.0195 + a * .034), .02 + a * .03, 0); o.rotation.z = -sd * a * .42; o.userData.f.visible = on; o.userData.f.scale.y = .7 + Math.random() * .6; }); if (u > 4.6) L = -1; } }
     { const u = zoe.userData, still = paused || rm, up = hot === zoe || target === 'zoe' ? 1 : 0, petting = (pet.down && pet.over && (pet.go || now - pet.down > 350)) || now < pet.auto;
-      if (petting && !pet.on) { pet.on = true; pet.n++; discover('pet'); playA('caricia', { g: .8 }); pet.snd = now; if (pet.n === 5) pet.five = true; cv.style.cursor = 'grabbing'; }
+      if (petting && !pet.on) { pet.on = true; pet.n++; discover('pet'); playA('caricia', { pan: .1 }); pet.snd = now; if (pet.n === 5) pet.five = true; cv.style.cursor = 'grabbing'; }
       if (!petting && pet.on) { pet.on = false; if (pet.five) { pet.five = false; if (!zd.open) go('zoe'); zsay('pet5'); } }
-      if (pet.on && now - pet.snd > 2600) { playA('caricia', { g: .7 }); pet.snd = now; }
+      if (pet.on && now - pet.snd > 2600) { playA('caricia', { pan: .1 }); pet.snd = now; }
       pet.k += ((pet.on ? 1 : 0) - pet.k) * Math.min(1, dt * 6); 
       
       if (u.bk > 0) u.bk = Math.max(0, u.bk - dt * 3.4); uH.value = Math.sin((u.bk || 0) * Math.PI) - (still ? 0 : pet.k * .55); if (u.lids) u.lids.forEach((l, i) => { const y = EYES[i][1], q = Math.max(0, Math.min(1, (y - .1) / .6)); l.visible = pet.k > .4; l.position.y = y + uH.value * .1 * q * q * (3 - 2 * q); });
       if (!paused) { uW.value = rm ? 0 : Math.sin(now / 2600) + .35 * Math.sin(now / 1100); u.ph = (u.ph || 0) + dt * 1000 / (900 + 900 * pet.k); u.bd.scale.y = u.bs * (1 + Math.sin(u.ph) * .045); uT.value = u.tail.rotation.z = Math.sin(now / (pet.on ? 48 : up ? 70 : 190)) * (up || pet.on ? .6 : .3); u.ears.forEach(e => e.scale.y += ((up ? 1.25 : 1) - e.scale.y) * .15); }
     } // al acariciarla agacha un poco la cabeza: el mismo desplazamiento del sombreador se aplica a los párpados, que no pasan por él
     // ambiente y tormenta
-    { const sw = .7 + .2 * Math.sin(now / 9070) + .1 * Math.sin(now / 3660); if (ambS && now - ambK > 250) { ambK = now; const T0 = actx.currentTime; if (ambS.n) ambS.n.gain.setTargetAtTime(day ? 0 : .55 * sw, T0, day ? .02 : .25); if (ambS.d) ambS.d.gain.setTargetAtTime(day ? .45 : 0, T0, day ? .25 : .02); if (day && thN) { thN.gain.setTargetAtTime(0, T0, .02); thN = null; } }
+    { const sw = .7 + .2 * Math.sin(now / 9070) + .1 * Math.sin(now / 3660); if (ambS && now - ambK > 250) { ambK = now; const T0 = actx.currentTime; if (ambS.n) ambS.n.gain.setTargetAtTime(day ? 0 : sw, T0, day ? .08 : .25); if (ambS.d) ambS.d.gain.setTargetAtTime(day ? .8 : 0, T0, day ? .25 : .08); if (day && thN) { thN.gain.cancelScheduledValues(T0); thN.gain.setTargetAtTime(0, T0, .06); thN = null; } }
       if (!day && now > Lt) { Lt = now + 15000 + Math.random() * 25000; bolt(now); }
       const fk = flHold || (!day && flT && now - flT < 300 && !(Math.floor((now - flT) / (300 / (flN * 2 - 1))) % 2) ? flA : 0); win.material.color.setScalar(1 + fk * 2); flashP.material.opacity = fk * .5; yard.material.emissive.setRGB(.16 * fk, .2 * fk, .3 * fk); if (!day) moon.intensity = 1.6 * (1 + fk * 5);
       rain.material.opacity = .55 + .45 * sw; if (!paused) { rainT.offset.y += dt * (1.6 + 1.6 * sw); kT.offset.x -= dt * .12; } }
     // avión: despega de su brazo (0 a 1,9 s), cruza la ventana (5,2 a 12,2 s) y vuelve a posarse (12,4 a 14,2 s)
     if (PF >= 0) { PF += dt; const c1 = x => Math.max(0, Math.min(1, x)), arc = (r, u, nose) => { plane.position.set(planeBase.x - .08 * r * r - u * 1.6, planeBase.y + .012 * r + u * .55, planeBase.z + u * .25); plane.rotation.z = nose; };
       if (PF < 1.9) { plane.visible = true; arc(c1(PF / .6), c1((PF - .5) / 1.4) ** 2, -.32 * c1((PF - .45) / .5)); }
-      else if (PF < 12.4) { plane.visible = false; const k = c1((PF - 5.2) / 7), on = skyOK && planeOK && k > 0 && k < 1; if (on && !passS) { passS = true; playA('avion-paso-ventana', { g: .38, pan: -.8, panTo: .8 }); }
+      else if (PF < 12.4) { plane.visible = false; const k = c1((PF - 5.2) / 7), on = skyOK && planeOK && k > 0 && k < 1; if (on && !passS) { passS = true; playA('avion-paso-ventana', { pan: .2, panTo: .8, lp: 7000 }); }
         { jetS.visible = on; jetS.position.set(.85 + k * 1.9, 1.56, -2.3); jetS.rotation.set(Math.sin(now / 900) * .03, 0, 0); skyM.color.set(day ? 0xffffff : 0x232a38); navL.forEach((l, i) => l.visible = !day && (i < 2 || now % 1200 < 110)); } }
       else if (PF < 14.2) { jetS.visible = false; plane.visible = true; const q = 1 - c1((PF - 12.4) / 1.8); arc(c1(q / .25), q * q, -.2 * c1(q / .3)); }
       else { arc(0, 0, 0); passS = false; PF = -1; } }
