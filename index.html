@@ -1312,7 +1312,7 @@ if (THREE) try {
   const LATE = new Set(['avion-crucero', 'silla', 'planta', 'capibara-shrek', 'capibara-hp', 'lego-master-chief']), GL2 = GLTFLoader && new GLTFLoader(), lateQ = [], bootLate = () => lateQ.splice(0).forEach(f => f()); if (GL2 && Meshopt) GL2.setMeshoptDecoder(Meshopt); // segundo grupo: lo que no hace falta para entrar se pide cuando el cargador ya se fue y no cuenta en su avance
   const GL = GLTFLoader && new GLTFLoader(LM), uT = { value: 0 }, uH = { value: 0 }, via = {}; if (GL && Meshopt) GL.setMeshoptDecoder(Meshopt); let glN = 0, glD = 0;
   const glUI = () => { const e = $('ld'), ts = 'test' in document.documentElement.dataset; e.textContent = t.loading(glD, glN) + (ts ? ' · ' + JSON.stringify(via) : ''); e.classList.toggle('on', glD < glN || ts); };
-  const GV = '2026-12-12g'; // versión de los modelos: cámbiala cada vez que cambie un archivo de glb/, para que el navegador no sirva el anterior desde su caché
+  const GV = '2026-12-13a'; // versión de los modelos: cámbiala cada vez que cambie un archivo de glb/, para que el navegador no sirva el anterior desde su caché
   function glb(name, g, size, o = {}) {
     if (!GL) return; const late = LATE.has(name), Ld = late ? GL2 : GL, old = g.children.filter(c => !c.isLight && !c.userData.keep), src = [[(window.GLBS || {})[name], 'asset'], ['glb/' + name + '.glb?v=' + GV, 'glb'], ['glb/' + name + '.json?v=' + GV, 'json']].filter(x => x[0]); glN++; glUI();
     const put = r => { const sc = r.scene, m = sc.getObjectByProperty('isMesh', true), w = new T.Group(), b = new T.Box3().setFromObject(sc), k = 1 / Math.max(...b.getSize(new T.Vector3()).toArray()), c = b.getCenter(new T.Vector3());
@@ -1321,7 +1321,7 @@ if (THREE) try {
       const M = m.material; M.roughness = o.rough ?? .9; M.metalness = 0; m.castShadow = m.receiveShadow = true; M.customProgramCacheKey = () => name;
       M.onBeforeCompile = sh => { Object.assign(sh.uniforms, { uT, uC, uS, uW, uH }); sh.vertexShader = 'uniform float uT, uS, uW, uH; uniform vec3 uC; varying vec3 vP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = (position - uC) / uS;' + (o.vert || ''));
         sh.fragmentShader = 'varying vec3 vP;\n' + sh.fragmentShader.replace('#include <map_fragment>', (o.cut ? 'if (' + o.cut + ') discard;\n' : '') + '#include <map_fragment>\ndiffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(.3, .59, .11))), diffuseColor.rgb, ' + (o.sat ?? .82).toFixed(2) + ');').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (o.frag || '')); };
-      old.forEach(c => g.remove(c)); g.add(w); if (o.then) o.then(w, n, m); };
+      old.forEach(c => g.remove(c)); w.name = name; w.userData.glb = true; g.add(w); setQ(Q); if (o.then) o.then(w, n, m); };
     const go = i => { if (!src[i]) { console.error('GLB sin cargar: ' + name); via.fallo = (via.fallo || 0) + 1; glD++; glUI(); return; } const [u, kind] = src[i], ok = r => { put(r); via[kind] = (via[kind] || 0) + 1; glD++; glUI(); if (late && glD === glN) hitBoxes(); }, no = () => go(i + 1);
       if (kind === 'json') { if (!late) LM.itemStart(u); const fin = f => x => { if (!late) LM.itemEnd(u); f(x); }; fetch(u).then(r => r.json()).then(j => Ld.parse(Uint8Array.from(atob(j.glb), ch => ch.charCodeAt(0)).buffer, '', fin(ok), fin(no))).catch(fin(no)); } else Ld.load(u, ok, undefined, no); };
     if (late && boot.el) lateQ.push(() => go(0)); else go(0);
@@ -1678,7 +1678,7 @@ if (THREE) try {
 
   // lights
   const amb = new T.HemisphereLight(0xcfe0ea, 0x2a1d14, .55), dir = new T.DirectionalLight(0xb7c9ee, .75); dir.position.set(-3.2, 3.4, 1.6); dir.target.position.set(.1, .8, -.2); scene.add(amb, dir, dir.target);
-  dir.castShadow = true; dir.shadow.mapSize.setScalar(innerWidth < 768 ? 1024 : 2048); dir.shadow.bias = -.0005; dir.shadow.normalBias = .012; Object.assign(dir.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2, near: .5, far: 10 });
+  dir.castShadow = true; dir.shadow.mapSize.setScalar(2048); dir.shadow.bias = -.0005; dir.shadow.normalBias = .012; Object.assign(dir.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2, near: .5, far: 10 });
   // tira LED detrás del escritorio: sigue el color de acento
   const led = new T.Mesh(new T.BoxGeometry(1.7, .012, .012), new T.MeshBasicMaterial({ color: 0xff4d1c })); led.position.set(0, .74, -.57); scene.add(led);
   const ledL = new T.PointLight(0xff4d1c, .2, 2.4, 2); ledL.position.set(0, .95, -.5); scene.add(ledL);
@@ -1794,7 +1794,7 @@ if (THREE) try {
       ? `translate(${Math.round(x0)}px,${Math.round(y0)}px) scale(${Math.abs(k - 1) < .02 ? 1 : k})`
       : `matrix3d(${(x1 - x0 + g * x1) / W},${(y1 - y0 + g * y1) / W},0,${g / W},${(x3 - x0 + h * x3) / H},${(y3 - y0 + h * y3) / H},0,${h / H},0,0,1,0,${x0},${y0},0,1)`;
   }
-  if (location.search.includes('dbg')) window.dbg = { get ZV() { return ZV; }, setZone, fly, cam, scene, T, get api() { return api; }, get pet() { return pet; }, bolt: () => bolt(performance.now()), hold: v => flHold = v, get PF() { return PF; }, set PF(v) { PF = v; } }; // solo para pruebas en local
+  if (location.search.includes('dbg')) window.dbg = { get ZV() { return ZV; }, get Q() { return Q; }, setQ, setZone, look(a) { target = "x"; cur.p.set(a[0], a[1], a[2]); cur.t.set(a[3], a[4], a[5]); ft = 1; }, fly, cam, scene, T, get api() { return api; }, get pet() { return pet; }, bolt: () => bolt(performance.now()), hold: v => flHold = v, get PF() { return PF; }, set PF(v) { PF = v; } }; // solo para pruebas en local
   api = { fly, act, zone(z) { if (mob()) { setZone(z); document.body.classList.add('pilled'); } }, get paused() { return paused; }, bark() { playA('ladrido', { g: .9 }); zoe.userData.bk = 1; }, pet() { pet.auto = performance.now() + 2600; } };
   if (!paused) { cur.p.set(1.5, 2.5, 3.6); cur.t.set(0, 1.0, -.2); } bootGo = () => { if (!paused) { fly('home'); flyD = 2.8 / bootSp; } }; // la primera entrada es más lenta que los vuelos normales // la entrada de cámara espera a que el cargador se retire
   // sonido (ESPEC §29.20): un solo contexto. Nada suena al cargar: el ambiente arranca con la primera interacción y todo pasa por "master", que el botón de silencio pone a cero
@@ -1835,13 +1835,18 @@ if (THREE) try {
   cv.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; if (target !== 'home') return; const o = pick(e); if (pet.down) { pet.over = o === zoe; if (pet.over && Math.hypot(e.clientX - pet.x, e.clientY - pet.y) > 14) pet.go = true; } if (o !== hot) { if (hot) hot.scale.setScalar(hot.userData.s); hot = o; if (o) o.scale.setScalar((o.userData.s ??= o.scale.x) * 1.04); } cv.style.cursor = o === zoe ? (pet.on ? 'grabbing' : 'grab') : o ? 'pointer' : 'default'; tip.classList.toggle('on', !!o && !pet.down); if (o) { tip.textContent = t.obj[o.userData.id]; const ir = $('intro').getBoundingClientRect(), tw = tip.offsetWidth; let x = Math.min(e.clientX, innerWidth - tw - 26), y = Math.min(e.clientY, innerHeight - 58); if (x < ir.right + 20 && y + 50 > ir.top - 16) y = ir.top - 66; tip.style.left = x + 'px'; tip.style.top = y + 'px'; } });
   cv.addEventListener('click', e => { if (boot.el || performance.now() < noClick) return; if (pet.sup) { pet.sup = false; return; } if (target !== 'home') { if (ft === 1) home(); return; } const o = pick(e); if (o) { tip.classList.remove('on'); if (hot) hot.scale.setScalar(hot.userData.s); hot = null; act(o.userData.id); } });
 
-  const resize = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 62 : 38; cam.updateProjectionMatrix(); const nar = cam.aspect < 1; HOME.p.set(nar ? .02 : -.1, nar ? 1.85 : 1.62, nar ? 3.4 : 2.6); HOME.t.set(nar ? .02 : -.1, nar ? .62 : .9, -.2); if (mob()) { HOME.p.copy(ZV[zone].p); HOME.t.copy(ZV[zone].t); } R.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 768 ? 1.5 : 2)); for (const id in S) { const st = S[id], sc = screens[id], hp = fit(sc), kk = Math.max(1, 600 / hp); st.k = kk; st.H = hp * kk; st.W = st.H * sc.w / sc.h; st.el.style.width = st.W + 'px'; st.el.style.height = st.H + 'px'; st.el.style.fontSize = st.H / 45 + 'px'; }
+  // calidad según el dispositivo (ESPEC §29.29): 2 alto, 1 medio, 0 bajo. Se elige al arrancar y baja sola un nivel si los cuadros por segundo caen de 30 durante cuatro segundos seguidos
+  const QS = new Set(['capibara-hp', 'capibara-shrek', 'gafas', 'globo', 'control', 'lego-master-chief', 'lampara', 'audifonos']), hc = navigator.hardwareConcurrency || 8, mem = navigator.deviceMemory || 8; let Q = hc <= 2 || mem <= 2 ? 0 : innerWidth < 1024 || hc <= 4 || mem <= 4 ? 1 : 2, fpsN = 0, fpsT = 0, fpsLow = 0;
+  function setQ(q) { Q = q; R.setPixelRatio(Math.min(devicePixelRatio, [1, 1.5, 2][Q])); const ms = [512, 1024, 2048][Q]; if (dir.shadow.mapSize.x !== ms) { dir.shadow.mapSize.setScalar(ms); if (dir.shadow.map) { dir.shadow.map.dispose(); dir.shadow.map = null; } }
+    scene.traverse(o => { if (o.userData.glb) { const c = Q === 2 || (Q === 1 && !QS.has(o.name)); o.traverse(m => { if (m.isMesh) m.castShadow = c; }); } else if (o.isPointLight && o.distance && o.distance <= .9) o.visible = Q > 0; }); } // medio: sombras a la mitad y sin sombra en los objetos pequeños; bajo: solo proyecta sombra el mobiliario y se apagan las luces puntuales pequeñas
+  const resize = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 62 : 38; cam.updateProjectionMatrix(); const nar = cam.aspect < 1; HOME.p.set(nar ? .02 : -.1, nar ? 1.85 : 1.62, nar ? 3.4 : 2.6); HOME.t.set(nar ? .02 : -.1, nar ? .62 : .9, -.2); if (mob()) { HOME.p.copy(ZV[zone].p); HOME.t.copy(ZV[zone].t); } R.setPixelRatio(Math.min(devicePixelRatio, [1, 1.5, 2][Q])); for (const id in S) { const st = S[id], sc = screens[id], hp = fit(sc), kk = Math.max(1, 600 / hp); st.k = kk; st.H = hp * kk; st.W = st.H * sc.w / sc.h; st.el.style.width = st.W + 'px'; st.el.style.height = st.H + 'px'; st.el.style.fontSize = st.H / 45 + 'px'; }
     const w = target === 'home' ? HOME : viewOf(target); to.p.copy(w.p); to.t.copy(w.t); if (ft === 1) { cur.p.copy(w.p); cur.t.copy(w.t); }
     if (active) S[active].el.classList.toggle('full', active === 'phone' ? innerWidth < 768 : S[active].k > 1.2 || (active === 'work' && ED.pres)); };
-  addEventListener('resize', resize); resize();
+  addEventListener('resize', resize); setQ(Q); resize();
   const ease = x => x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2; let last = performance.now();
   (function loop(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const dt = Math.min(.05, (now - last) / 1000), cover = (active && S[active].el.classList.contains('full')) || $('zoom').open; last = now; // con una pantalla a pantalla completa o el diploma encima no se dibuja la escena
+    fpsN++; if (now - fpsT >= 1000) { const f = fpsN * 1000 / (now - fpsT); fpsN = 0; fpsT = now; window.fpsNow = Math.round(f); fpsLow = f < 30 && !boot.el && !gameOn && !cover ? fpsLow + 1 : 0; if (fpsLow >= 4 && Q > 0) { fpsLow = 0; setQ(Q - 1); } }
     if (ft < 1) { ft = Math.min(1, ft + dt / flyD); if (ft === 1) flyD = 2; const k = ease(ft); cur.p.lerpVectors(from.p, to.p, k); cur.t.lerpVectors(from.t, to.t, k); if (flyD >= 1) cur.p.y += Math.sin(k * Math.PI) * .09 * from.p.distanceTo(to.p); if (ft === 1 && onArrive) { onArrive(); onArrive = null; } }
     const par = target === 'home' && !paused ? 1 : 0; cam.position.copy(cur.p); cam.position.x += mx * .12 * par; cam.position.y -= my * .06 * par; cam.lookAt(cur.t); bootTick(now);
     for (const o of inter) if (o.userData.b > 0) { o.userData.b = Math.max(0, o.userData.b - dt * 1.6); o.position.y = o.userData.y + Math.sin(o.userData.b * Math.PI) * (o.userData.id === 'rocket' ? .12 : .02); }
@@ -1874,7 +1879,7 @@ if (THREE) try {
     if (partyT > 0) { partyT -= dt; kT.offset.x -= dt * 1.2; col.setHSL(now / 600 % 1, 1, .55); if (partyT <= 0) col.set(accents[ai]); led.material.color.copy(col); ledL.color.copy(col); }
     if (!paused) for (const b of bulbs) b.material.color.setHex(b.userData.c).multiplyScalar(.55 + .45 * Math.sin(now / 700 + b.userData.ph));
     scene.updateMatrixWorld(); cam.updateMatrixWorld(); for (const id in S) place(id);
-    if (!gameOn) { bootDim(1); R.render(scene, cam); bootDim(0); } requestAnimationFrame(loop);
+    if (!gameOn && !cover) { bootDim(1); R.render(scene, cam); bootDim(0); } requestAnimationFrame(loop);
   })(last);
 } catch (err) { api = null; if (active) S[active].el.classList.add('full'); $('gl').style.display = 'none'; $('nogl').style.display = 'grid'; console.error(err); bootOut(); }
 else { $('gl').style.display = 'none'; $('nogl').style.display = 'grid'; bootOut(); }
