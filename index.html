@@ -6,6 +6,7 @@
 <title>Escritorio de Alejandro</title>
 <meta name="claude:search" content="Prototipo de portafolio interactivo en 3D: un escritorio de noche con dos monitores, un portátil, un teclado de colores, un cuadro de fieltro, figuras y una guitarra. Cada pantalla muestra un mini sistema operativo al estilo de macOS, con dock y fondo de pantalla; al hacer clic la cámara vuela hacia ella. El monitor izquierdo abre los casos de estudio dentro de un editor de diseño, con páginas, capas, marcos y comentarios; las demás pantallas tienen el perfil, los servicios y el contacto. Incluye menú rápido, contador de objetos descubiertos y modo día o noche.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2315262c%27/%3E%3Ctext x=%2732%27 y=%2743%27 text-anchor=%27middle%27 font-family=%27system-ui,sans-serif%27 font-weight=%27800%27 font-size=%2730%27 letter-spacing=%27-2%27 fill=%27%23f3ead8%27%3EAS%3C/text%3E%3C/svg%3E">
+<!-- el mapa va antes de las precargas: si no, GLTFLoader no resuelve «three» y no carga ningún modelo --><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -587,7 +588,6 @@ dialog.zoe{bottom:calc(var(--gb) + var(--kb,0px));height:min(60dvh,calc(100dvh -
 <div class="tip" id="tip"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 let THREE = null, GLTFLoader = null, Meshopt = null; try { THREE = await import('three'); ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')); ({ MeshoptDecoder: Meshopt } = await import('three/addons/libs/meshopt_decoder.module.js')); } catch (e) { console.error(e); }
 {
@@ -1332,7 +1332,7 @@ if (THREE) try {
   LM.onLoad = () => bootEnd(); // sin tope de tiempo: solo se entra antes con el botón «Entrar igualmente»
   LM.itemStart('fuentes'); Promise.race([Promise.all(['700 40px "Bricolage Grotesque"', '16px "Schibsted Grotesk"', '13px "JetBrains Mono"', '600 30px Caveat'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 8000))]).catch(() => {}).then(() => LM.itemEnd('fuentes'));
   const LATE = new Set(['avion-crucero', 'silla', 'planta', 'capibara-shrek', 'capibara-hp', 'lego-master-chief', 'gafas', 'globo', 'control', 'audifonos']), GL2 = GLTFLoader && new GLTFLoader(), lateQ = [], bootLate = () => { lateQ.splice(0).forEach(f => f()); imgGo(); }; if (GL2 && Meshopt) GL2.setMeshoptDecoder(Meshopt); // segundo grupo: lo que no hace falta para entrar se pide cuando el cargador ya se fue y no cuenta en su avance
-  const GL = GLTFLoader && new GLTFLoader(LM), uT = { value: 0 }, uH = { value: 0 }, via = {}; if (GL && Meshopt) GL.setMeshoptDecoder(Meshopt); let glN = 0, glD = 0;
+  console.assert(GLTFLoader && Meshopt, "sin GLTFLoader o sin meshopt: no se cargará ningún modelo"); const GL = GLTFLoader && new GLTFLoader(LM), uT = { value: 0 }, uH = { value: 0 }, via = {}; if (GL && Meshopt) GL.setMeshoptDecoder(Meshopt); let glN = 0, glD = 0;
   const glUI = () => { const e = $('ld'), ts = 'test' in document.documentElement.dataset; e.textContent = t.loading(glD, glN) + (ts ? ' · ' + JSON.stringify(via) : ''); e.classList.toggle('on', glD < glN || ts); };
   const GV = '2026-12-13b'; // versión de los modelos: cámbiala cada vez que cambie un archivo de glb/, para que el navegador no sirva el anterior desde su caché
   function glb(name, g, size, o = {}) {
