@@ -6,6 +6,7 @@
 <title>Escritorio de Alejandro</title>
 <meta name="claude:search" content="Prototipo de portafolio interactivo en 3D: un escritorio de noche con dos monitores, un portátil, un teclado de colores, un cuadro de fieltro, figuras y una guitarra. Cada pantalla muestra un mini sistema operativo al estilo de macOS, con dock y fondo de pantalla; al hacer clic la cámara vuela hacia ella. El monitor izquierdo abre los casos de estudio dentro de un editor de diseño, con páginas, capas, marcos y comentarios; las demás pantallas tienen el perfil, los servicios y el contacto. Incluye menú rápido, contador de objetos descubiertos y modo día o noche.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2315262c%27/%3E%3Ctext x=%2732%27 y=%2743%27 text-anchor=%27middle%27 font-family=%27system-ui,sans-serif%27 font-weight=%27800%27 font-size=%2730%27 letter-spacing=%27-2%27 fill=%27%23f3ead8%27%3EAS%3C/text%3E%3C/svg%3E">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -516,6 +517,23 @@ dialog.zoom{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;mar
 dialog.zoe{inset:auto var(--gr) var(--gb) var(--gl);width:auto;height:min(60dvh,calc(100dvh - 120px));border-radius:22px;border-width:1px}
 }
 @media(prefers-reduced-motion:reduce){.zhint::before{animation:none}}
+/* toque (ESPEC §29.30): sin el destello del navegador; la señal es propia */
+*{-webkit-tap-highlight-color:transparent}canvas#gl,button,.pill,.zones,.dock{-webkit-user-select:none;user-select:none}
+button:active,.pill:active{scale:.97;filter:brightness(1.1);transition:scale .12s,filter .12s}.scm:active{scale:1;filter:none}
+.ring{position:fixed;z-index:6;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:2px solid #f3ead8;pointer-events:none;animation:ring .35s cubic-bezier(.22,1,.36,1) forwards}@keyframes ring{from{scale:.75;opacity:.5}to{scale:1;opacity:0}}
+.ex,.sm{display:none}
+@media(prefers-reduced-motion:reduce){button:active,.pill:active{scale:1}}
+@media(max-width:767px) and (orientation:portrait){
+.intro .sd{display:none}.intro .sm{display:block}.pilled .intro{visibility:hidden}
+.ex{display:inline-flex;align-items:center;gap:.45em;margin-top:16px;pointer-events:auto;cursor:pointer;background:var(--acc);border-color:var(--acc);color:var(--accink);font-family:inherit}.ex:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+body:not(.booting) .ex{animation:exP 1.1s ease-in-out 6s 1}@keyframes exP{50%{scale:1.05;box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 22%,transparent)}}
+.zhint{top:auto;bottom:calc(var(--gb) + 110px);opacity:0;visibility:hidden}.pilled:not(.swiped):not(.in):not(.booting) .zhint{opacity:1;visibility:visible}body:has(.toast.on) .zhint{opacity:0}
+dialog.zoe{bottom:calc(var(--gb) + var(--kb,0px));height:min(60dvh,calc(100dvh - 120px),calc(100dvh - var(--kb,0px) - 28px))}
+}
+@media(prefers-reduced-motion:reduce){body:not(.booting) .ex{animation:none}}
+/* fichas del chat de Zoe: en el flujo, sin partirse; si piden más de dos filas pasan a una sola que se desliza */
+.zoe .qs{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;padding:8px 14px 10px}.zoe .qs button{flex:none;white-space:nowrap}
+.zoe .qs.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.4em),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.4em),transparent);padding-right:2.4em}.zoe .qs.sc::-webkit-scrollbar{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -569,7 +587,7 @@ dialog.zoe{inset:auto var(--gr) var(--gb) var(--gl);width:auto;height:min(60dvh,
 <div class="tip" id="tip"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 let THREE = null, GLTFLoader = null, Meshopt = null; try { THREE = await import('three'); ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')); ({ MeshoptDecoder: Meshopt } = await import('three/addons/libs/meshopt_decoder.module.js')); } catch (e) { console.error(e); }
 {
@@ -596,7 +614,7 @@ const TX = {
       s: [['Entender', 'Escucho al negocio y a los usuarios, y reviso los datos y el producto actual.', 'diagnóstico con hallazgos priorizados'], ['Definir', 'Acordamos qué problema resolver primero y cómo sabremos que funcionó.', 'objetivos, métricas y mapa de flujos'], ['Bocetar', 'Exploro soluciones rápido, en wireframes, antes de invertir en el diseño final.', 'wireframes navegables'],
         ['Diseñar', 'Llevo la solución a pantallas finales sobre un sistema de diseño, accesible desde el inicio.', 'pantallas, componentes y guía de uso'], ['Probar', 'Lo pruebo con personas y reviso la accesibilidad; corrijo lo que no se entiende.', 'hallazgos y versión corregida'], ['Construir y medir', 'Lo llevo a código junto a desarrollo, con apoyo de agentes de IA, acompaño el lanzamiento y miro si cumplió el objetivo.', 'producto en producción y sus métricas']] },
     dip: ['Máster de Formación Permanente en Diseño Web Multidispositivo: UX/UI', 'Universidad Internacional de Valencia (VIU) y ESdesign, Escuela Superior de Diseño de Barcelona', '60 ECTS · finalizado en abril de 2026'],
-    dipV: 'Ver diploma', zones: ['Repisa', 'Escritorio', 'Ventana'], zonesL: 'Zonas del escritorio', swipe: 'Desliza para recorrer el escritorio', ofW: 'de',
+    dipV: 'Ver diploma', yourTime: 'tu hora', explore: 'Explorar el escritorio', subM: 'Desliza para recorrer el escritorio y toca lo que quieras, o usa el menú.', zones: ['Repisa', 'Escritorio', 'Ventana'], zonesL: 'Zonas del escritorio', swipe: 'Desliza para recorrer el escritorio', ofW: 'de',
     capH: 'Hecho en fieltro, a mano.', capP: 'Este cuadro vive al lado de mis monitores. Me recuerda para quién vale la pena hacer las cosas bien.',
     hintsT: 'Prueba con las pantallas, el teclado, el cuadro, el corcho, el diploma, las figuras, los capibaras, el globo, la repisa, las gafas, la guitarra, los audífonos, la lámpara y quien duerme bajo el escritorio. Y hay un código que todo jugador conoce.',
     nav: { work: 'Trabajo', about: 'Sobre mí y CV', code: 'Diseño a código · Freelance', contact: 'Contacto', frame: 'El cuadro', cork: 'El corcho: cómo trabajo', dipl: 'El diploma del máster', zoe: 'Zoe' },
@@ -731,7 +749,7 @@ const TX = {
       s: [['Understand', 'I listen to the business and to users, and review the data and the current product.', 'a diagnosis with prioritized findings'], ['Define', "We agree on which problem to solve first and how we'll know it worked.", 'goals, metrics and a flow map'], ['Sketch', 'I explore solutions quickly in wireframes before investing in final design.', 'clickable wireframes'],
         ['Design', 'I turn the solution into final screens on a design system, accessible from the start.', 'screens, components and usage guidelines'], ['Test', "I test it with people and check accessibility; I fix what isn't clear.", 'findings and a corrected version'], ['Build and measure', 'I take it to code with the development team, supported by AI agents, see the launch through and check whether it met the goal.', 'a live product and its metrics']] },
     dip: ["Master's Degree (Lifelong Learning) in Multi-device Web Design: UX/UI", 'Valencian International University (VIU) and ESdesign, Barcelona School of Design', '60 ECTS · completed April 2026'],
-    dipV: 'View diploma', zones: ['Shelf', 'Desk', 'Window'], zonesL: 'Desk zones', swipe: 'Swipe to explore the desk', ofW: 'of',
+    dipV: 'View diploma', yourTime: 'your time', explore: 'Explore the desk', subM: 'Swipe to look around the desk and tap anything, or use the menu.', zones: ['Shelf', 'Desk', 'Window'], zonesL: 'Desk zones', swipe: 'Swipe to explore the desk', ofW: 'of',
     capH: 'Made of felt, by hand.', capP: "This picture sits next to my monitors. It reminds me who it's worth doing things well for.",
     hintsT: "Try the screens, the keyboard, the felt picture, the cork board, the diploma, the figures, the capybaras, the globe, the shelf, the glasses, the guitar, the headphones, the lamp and whoever sleeps under the desk. And there's a code every gamer knows.",
     nav: { work: 'Work', about: 'About & CV', code: 'Design to code · Freelance', contact: 'Contact', frame: 'The felt picture', cork: 'The cork board: how I work', dipl: "The master's diploma", zoe: 'Zoe' },
@@ -879,7 +897,7 @@ function ideHTML() {
     campo: () => `<div class="nxgov-field"><label for="ifd">${e.fl}</label><p id="ifh" class="nxgov-field__help">${e.fh}</p><input id="ifd" class="nxgov-input__control" type="email" required pattern="[^@ ]+@[^@ ]+[.][^@ ]+" autocomplete="off" aria-describedby="ifh ife" value="${IDE.val.replace(/[&"<]/g, '')}"><p id="ife" aria-live="polite" hidden></p></div>`,
     alerta: () => IDE.shut ? `<button class="nxgov-button nxgov-button--outline" data-ide="shut">${e.again}</button>` : `<div class="nxgov-alert nxgov-alert--${v}" role="${v === 'danger' ? 'alert' : 'status'}">${svg(ic[v])}<p><span class="sr">${e.pre[v]}</span>${e.al[v]}</p><button class="nxgov-alert__close" data-ide="shut" aria-label="${e.closeA}">${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>` };
   return `<div class="idg${IDE.tm ? '' : ' notm'}"><header class="ebar"><div class="lights"><button class="r" data-home aria-label="${t.closeW}"></button><button class="y" data-home aria-label="${t.minW}"></button><button class="g" data-ide="term" aria-label="${e.termT}" aria-pressed="${IDE.tm}"></button></div>
-      <p class="fn"><span class="ff">${e.proj} / </span><b>${e.files[f][0]}</b></p><span class="clk mono">Bogotá ${clock()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.backS}</span></button></header>
+      <p class="fn"><span class="ff">${e.proj} / </span><b>${e.files[f][0]}</b></p><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.backS}</span></button></header>
     <nav class="itr" aria-label="${e.tree}"><p class="h">${e.comps}</p>${Object.keys(NX).map(fb).join('')}<p class="h">${e.docsL}</p>${Object.keys(t.docs).map(fb).join('')}</nav>
     ${C ? `<div class="icd"><p class="itab mono"><b>${e.files[f][0]}</b><span>${e.files[f][1]}</span></p><ol class="cd mono">${[`/* ${e.cm[f]} */`, ...C.css].map(l => `<li>${hl(l)}</li>`).join('')}</ol></div>
     <aside class="ipv" aria-label="${e.prevL}"><h2 class="ih">${e.prevL}</h2>${f === 'campo' ? '' : `<div class="pvc" role="group" aria-label="${e.variant}">${C.vs.map(k => `<button data-ide="v" data-v="${k}" aria-pressed="${k === v}">${e.vs[k]}</button>`).join('')}${f === 'boton' ? `<button data-ide="off" aria-pressed="${IDE.off}">${e.dis}</button>` : ''}</div>`}
@@ -928,7 +946,7 @@ const edIc = { play: '<path d="M8 5l11 7-11 7z"/>', prev: '<path d="M15 6l-6 6 6
 const edQ = q => S.work.el.querySelector(q), edQA = q => [...S.work.el.querySelectorAll(q)];
 function edFrame(c, i) {
   const e = t.ed, k = e.cases[c], f = k.fr[i], P = PROJ[c], im = CLIENT_IMG && P.img && P.img[i], w = P.wf[i];
-  const m = im ? `<div class="md"><img src="img/${im}.jpg" alt="${f.alt}" draggable="false" style="object-position:${(P.pos && P.pos[i]) || '50% 50%'}"></div>` : w ? `<div class="md wf" role="img" aria-label="${f.alt}">${WF[w]}</div>` : '';
+  const m = im ? `<div class="md"><img ${window.imgOK ? 'src' : 'data-src'}="img/${im}.jpg" alt="${f.alt}" draggable="false" style="object-position:${(P.pos && P.pos[i]) || '50% 50%'}"></div>` : w ? `<div class="md wf" role="img" aria-label="${f.alt}">${WF[w]}</div>` : '';
   const tx = `<p class="kk mono">0${i + 1} · ${e.parts[i]}${f.k ? ' · ' + f.k : ''}</p><h3>${f.h}</h3>`
     + (f.g ? `<div class="fg">${f.g.map(g => `<div><b${g[0].length > 8 ? ' class="w"' : ''}>${g[0]}</b><span>${g[1]}</span></div>`).join('')}</div>` : '')
     + (f.s ? `<ol class="stp">${f.s.map(x => `<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol>` : '')
@@ -944,7 +962,7 @@ function edHTML() {
   const head = (l, v) => `<div class="shh"><b>${l}</b><button class="eb" data-ed="sheet" data-v="${v}">${e.closeS}</button></div>`;
   return `<header class="ebar"><div class="lights"><button class="r" data-home aria-label="${t.closeW}"></button><button class="y" data-home aria-label="${t.minW}"></button><button class="g" data-ed="pres" aria-label="${e.present}"></button></div>
       <p class="fn"><span class="ff">${e.file} / </span><b>${k.t}</b></p><div class="avs" role="img" aria-label="${e.collab}"><span class="me">AS</span><span>${$('zav').innerHTML}</span><span class="u">${e.you}</span></div>
-      <button class="eb pb" data-ed="pres">${svg(edIc.play)}<span>${e.present}</span></button><button class="eb a" data-go="contact" aria-label="${e.share}: ${t.goTo(...t.apps.contact)}">${e.share}</button><span class="clk mono">Bogotá ${clock()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.backS}</span></button></header>
+      <button class="eb pb" data-ed="pres">${svg(edIc.play)}<span>${e.present}</span></button><button class="eb a" data-go="contact" aria-label="${e.share}: ${t.goTo(...t.apps.contact)}">${e.share}</button><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.backS}</span></button></header>
     <nav class="epl" aria-label="${e.pagesLayers}">${head(e.pagesLayers, 'l')}<h2 class="eh">${e.pages}<small>${CASES.length}</small></h2>
       ${CASES.map(c => `<button class="erow" data-ed="case" data-v="${c}" aria-current="${c === ED.c}" style="--pc:${PROJ[c].c}"><i class="dot"></i><span>${e.cases[c].t}<small>${e.cases[c].s}</small></span></button>`).join('')}
       <hr class="esep"><h2 class="eh">${e.layers}<small>${k.t}</small></h2>
@@ -1085,6 +1103,8 @@ const APPS = { // [icono, color, pantalla donde vive]; los nombres están en TX.
 };
 // fondo de pantalla: curvas de nivel estilizadas de la laguna de Guatavita, junto a Sesquilé
 const topo = (() => { let d = ''; for (let k = 1; k <= 17; k++) for (let i = 0; i <= 72; i++) { const a = i / 72 * 6.2832, r = k * 36 * (1 + .13 * Math.sin(a * 3 + k * .1) + .05 * Math.sin(a * 5 - k * .16) + .05 * Math.sin(a * 2 + 1)); d += (i ? 'L' : 'M') + (880 + Math.cos(a) * r * 1.3).toFixed(1) + ' ' + (440 + Math.sin(a) * r).toFixed(1); } return `<svg viewBox="0 0 1240 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`; })();
+const imgGo = () => { window.imgOK = 1; document.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
+const clockB = () => 'Bogotá ' + clock() + (new Date().getTimezoneOffset() === 300 ? '' : ' · ' + t.yourTime + ' ' + new Date().toLocaleTimeString(lang === 'en' ? 'en-US' : 'es-CO', { hour: '2-digit', minute: '2-digit' })); // la hora del visitante sale solo del navegador; si coincide con Bogotá no se repite
 const clock = (d = new Date()) => d.toLocaleTimeString(lang === 'en' ? 'en-US' : 'es-CO', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Bogota' });
 const clockS = () => clock().replace(/^0|\s.*$/g, ''); // hora como en la barra de estado: 5:10
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -1136,7 +1156,7 @@ function render(s) {
     cLog(); cChips(); return; }
   const p = panels[s];
   st.el.innerHTML = `<div class="wall">${topo}</div><p class="geo mono">Laguna de Guatavita · 4°58′ N, 73°46′ O</p>
-    ${p.ed || p.ide ? '' : `<div class="mbar"><span class="logo">sia</span><b>${t.apps[s][0]}</b><span class="ctx">${p.ctx()}</span><span class="clk mono">Bogotá ${clock()}</span>${langSel()}<button data-home>${t.back}</button></div>`}
+    ${p.ed || p.ide ? '' : `<div class="mbar"><span class="logo">sia</span><b>${t.apps[s][0]}</b><span class="ctx">${p.ctx()}</span><span class="clk mono">${clockB()}</span>${langSel()}<button data-home>${t.back}</button></div>`}
     ${p.ed || p.ide ? `<section class="win ${p.ed ? 'ed' : 'ide'}" tabindex="-1" aria-label="${p.t()}">${p.html()}</section>` : p.mo ? `<section class="win mo" tabindex="-1" aria-label="${p.t()}">${p.html()}</section>` : `<section class="win${st.max ? ' max' : ''}" tabindex="-1" aria-label="${p.t()}"><header class="tb"><div class="lights"><button class="r" data-home aria-label="${t.closeW}"></button><button class="y" data-home aria-label="${t.minW}"></button><button class="g" data-max aria-label="${t.maxW}"></button></div><span class="tt">${p.t()}</span></header><div class="body ${p.cls || ''}">${p.html()}</div></section>`}
     <nav class="dock" aria-label="${t.devices}">${dockB(s, true)}<hr>${dockB(s, false)}<hr><button data-home data-l="${t.desk}" aria-label="${t.back}" style="--g:linear-gradient(160deg,#c9bfa9,#a59a82);--k:#16242a">${svg('<path d="M3 11h18M6 11v8M18 11v8M9 11V6h6v5"/>')}</button></nav>`;
   if (p.ed) edMount(); if (p.ide) ideMount();
@@ -1157,7 +1177,7 @@ for (const s in S) {
     else if (d.copy) { try { await navigator.clipboard.writeText(d.copy); toast(t.toast.copied + d.copy); } catch { toast(d.copy); } }
   });
 }
-setInterval(() => document.querySelectorAll('.clk').forEach(c => c.textContent = c.dataset.s ? clockS() : (c.closest('.mbar,.ebar') ? 'Bogotá ' : '') + clock()), 20000);
+setInterval(() => document.querySelectorAll('.clk').forEach(c => c.textContent = c.dataset.s ? clockS() : c.closest('.mbar,.ebar') ? clockB() : clock()), 20000);
 function activate(s) { active = s; const el = S[s].el; el.inert = false; el.classList.add('on'); if (!api || (s === 'phone' ? innerWidth < 768 : S[s].k > 1.2)) el.classList.add('full'); el.querySelector('.win,.phx').focus({ preventScroll: true }); if (s === 'work') edOpen(); if (s === 'phone') cChips.fit(); if (s === 'about') el.querySelector('.win').classList.add('opening'); document.body.classList.add('app'); }
 function leave() { if (!active) return; const el = S[active].el; if (active === 'work') edReset(); if (active === 'about' && abOpen) { abOpen = ''; render('about'); } document.body.classList.remove('app'); el.classList.remove('on', 'full'); el.inert = true; active = null; }
 
@@ -1178,7 +1198,9 @@ const zwait = ms => new Promise(r => setTimeout(r, rm || (api && api.paused) ? 0
 const zadd = (h, me) => { const p = document.createElement('p'); p.className = 'bub' + (me ? ' me' : ''); if (me) p.textContent = h; else p.innerHTML = h; zlog.append(p); zlog.scrollTop = zlog.scrollHeight; return p; };
 function zsay(k) { const a = t.z.a[k]; zp = zp.then(async () => { for (const m of a.m) { $('zst').textContent = t.z.typing; const b = zadd('<i></i><i></i><i></i>'); b.classList.add('typ'); b.ariaHidden = true; await zwait(450 + m.length * 13); b.remove(); zadd(m); } $('zst').textContent = t.z.idle; if (a.go) { await zwait(1100); if (zd.open) go(a.go); } }); }
 const zask = (k, t) => { zadd(t, true); zsay(k); };
-function zopen() { const z = t.z; $('zst').textContent = z.idle; $('zi').placeholder = z.ph; $('zi').setAttribute('aria-label', z.ph); $('zb').textContent = z.ask; $('zqs').innerHTML = z.quick.map(q => `<button data-k="${q[0]}">${q[1]}</button>`).join('') + (api ? `<button data-pet>${z.pet}</button>` : ''); if (!zd.open) zd.showModal(); $('zqs').firstChild.focus({ preventScroll: true }); if (!zmet) { zmet = true; zsay('intro'); } }
+const zfit = () => { const q = $('zqs'); q.classList.remove('sc'); q.classList.toggle('sc', q.scrollHeight > 126); }; addEventListener('resize', () => { if (zd.open) zfit(); }); // más de dos filas de 44 px: una sola fila deslizable
+if (window.visualViewport) { const kb = () => zd.style.setProperty('--kb', Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop)) + 'px'); visualViewport.addEventListener('resize', kb); visualViewport.addEventListener('scroll', kb); } // con el teclado abierto el chat sube y se encoge
+function zopen() { const z = t.z; $('zst').textContent = z.idle; $('zi').placeholder = z.ph; $('zi').setAttribute('aria-label', z.ph); $('zb').textContent = z.ask; $('zqs').innerHTML = z.quick.map(q => `<button data-k="${q[0]}">${q[1]}</button>`).join('') + (api ? `<button data-pet>${z.pet}</button>` : ''); if (!zd.open) zd.showModal(); zfit(); $('zqs').firstChild.focus({ preventScroll: true }); if (!zmet) { zmet = true; zsay('intro'); } }
 $('zqs').onclick = e => { if ('pet' in e.target.dataset) { api.pet(); return; } const k = e.target.dataset.k; if (k) zask(k, e.target.textContent); };
 $('zf').onsubmit = e => { e.preventDefault(); const t = $('zi').value.trim(); if (!t) return; $('zi').value = ''; zask(zmatch(t), t); };
 zlog.onclick = e => { const g = e.target.dataset.go; if (g) go(g); };
@@ -1192,7 +1214,7 @@ const ZN = { guitar: 0, plane: 0, rocket: 0, pad: 0, dipl: 0, figs: 2, capys: 2,
 function chrome() {
   const h = document.documentElement; h.lang = lang; document.title = t.title; $('gl').setAttribute('aria-label', t.scene); $('nogl').textContent = t.nogl;
   $('hints').textContent = t.hints; $('mode').textContent = h.dataset.mode === 'day' ? t.night : t.day; $('pause').textContent = $('pause').getAttribute('aria-pressed') === 'true' ? t.resume : t.pause; $('menuB').textContent = t.menu; $('lngTop').innerHTML = langSel();
-  $('intro').innerHTML = `<h1>${t.h1}</h1><p>${t.sub}</p><p class="count"><span class="mono nw"><b id="cnt">${found.size}</b> ${t.found}</span> · <span class="nw nm">Alejandro Siatoya, <span class="nw">Senior Product Designer</span></span></p>`;
+  $('intro').innerHTML = `<h1>${t.h1}</h1><p class="sd">${t.sub}</p><p class="sm">${t.subM}</p><button class="pill ex" id="explore">${t.explore}<span aria-hidden="true">→</span></button><p class="count"><span class="mono nw"><b id="cnt">${found.size}</b> ${t.found}</span> · <span class="nw nm">Alejandro Siatoya, <span class="nw">Senior Product Designer</span></span></p>`;
   $('pill').innerHTML = `Alejandro Siatoya · <b id="cntP">${found.size}</b>&nbsp;${t.ofW} ${TOTAL}`; $('zones').setAttribute('aria-label', t.zonesL); $('zones').innerHTML = t.zones.map((z, i) => `<button data-z="${i}" aria-current="${i === 1}">${z}</button>`).join(''); $('zhint').textContent = t.swipe;
   const item = k => NAV.includes(k) ? `<button class="item" data-go="${k}" data-z="${ZN[k] ?? 1}">${t.nav[k]}</button>` : `<button class="item s" data-act="${k}" data-z="${ZN[k] ?? 1}">${t.obj[k]}</button>`; // en móvil el menú va agrupado por zona
   menu.setAttribute('aria-label', t.menu); menu.innerHTML = `<div class="mtop">${langSel()}<button class="pill" data-snd></button><button class="pill" id="menuX">${t.close}</button></div>` + (mobQ.matches ? t.zones.map((z, i) => `<h2>${z}</h2>` + [...NAV, ...TOYS].filter(k => (ZN[k] ?? 1) === i).map(item).join('')).join('') : `<h2>${t.shortcuts}</h2>${NAV.map(item).join('')}<h2>${t.onDesk}</h2>${TOYS.map(item).join('')}`);
@@ -1309,10 +1331,10 @@ if (THREE) try {
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); hitBoxes(); if (boot.el) boot.el.classList.toggle('bday', day); boot.ready = true; bootUI(); };
   LM.onLoad = () => bootEnd(); // sin tope de tiempo: solo se entra antes con el botón «Entrar igualmente»
   LM.itemStart('fuentes'); Promise.race([Promise.all(['700 40px "Bricolage Grotesque"', '16px "Schibsted Grotesk"', '13px "JetBrains Mono"', '600 30px Caveat'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 8000))]).catch(() => {}).then(() => LM.itemEnd('fuentes'));
-  const LATE = new Set(['avion-crucero', 'silla', 'planta', 'capibara-shrek', 'capibara-hp', 'lego-master-chief']), GL2 = GLTFLoader && new GLTFLoader(), lateQ = [], bootLate = () => lateQ.splice(0).forEach(f => f()); if (GL2 && Meshopt) GL2.setMeshoptDecoder(Meshopt); // segundo grupo: lo que no hace falta para entrar se pide cuando el cargador ya se fue y no cuenta en su avance
+  const LATE = new Set(['avion-crucero', 'silla', 'planta', 'capibara-shrek', 'capibara-hp', 'lego-master-chief', 'gafas', 'globo', 'control', 'audifonos']), GL2 = GLTFLoader && new GLTFLoader(), lateQ = [], bootLate = () => { lateQ.splice(0).forEach(f => f()); imgGo(); }; if (GL2 && Meshopt) GL2.setMeshoptDecoder(Meshopt); // segundo grupo: lo que no hace falta para entrar se pide cuando el cargador ya se fue y no cuenta en su avance
   const GL = GLTFLoader && new GLTFLoader(LM), uT = { value: 0 }, uH = { value: 0 }, via = {}; if (GL && Meshopt) GL.setMeshoptDecoder(Meshopt); let glN = 0, glD = 0;
   const glUI = () => { const e = $('ld'), ts = 'test' in document.documentElement.dataset; e.textContent = t.loading(glD, glN) + (ts ? ' · ' + JSON.stringify(via) : ''); e.classList.toggle('on', glD < glN || ts); };
-  const GV = '2026-12-13a'; // versión de los modelos: cámbiala cada vez que cambie un archivo de glb/, para que el navegador no sirva el anterior desde su caché
+  const GV = '2026-12-13b'; // versión de los modelos: cámbiala cada vez que cambie un archivo de glb/, para que el navegador no sirva el anterior desde su caché
   function glb(name, g, size, o = {}) {
     if (!GL) return; const late = LATE.has(name), Ld = late ? GL2 : GL, old = g.children.filter(c => !c.isLight && !c.userData.keep), src = [[(window.GLBS || {})[name], 'asset'], ['glb/' + name + '.glb?v=' + GV, 'glb'], ['glb/' + name + '.json?v=' + GV, 'json']].filter(x => x[0]); glN++; glUI();
     const put = r => { const sc = r.scene, m = sc.getObjectByProperty('isMesh', true), w = new T.Group(), b = new T.Box3().setFromObject(sc), k = 1 / Math.max(...b.getSize(new T.Vector3()).toArray()), c = b.getCenter(new T.Vector3());
@@ -1619,7 +1641,7 @@ if (THREE) try {
     // diploma: la imagen real (assets/diploma, sin el documento de identidad ni el código de verificación), sin luz ni tono encima, sobre passepartout crema
     const dip = new T.Group(); dip.position.set(-.93, 1.71, -.612); scene.add(dip); reg(dip, 'dipl');
     const dm = new T.Mesh(new T.PlaneGeometry(.32, .2256), new T.MeshBasicMaterial({ color: 0xf6f3ea, toneMapped: false })); dm.position.z = .001;
-    new T.TextureLoader(LM).load('img/diploma.jpg?v=' + GV, x => { x.colorSpace = T.SRGBColorSpace; x.anisotropy = 8; dm.material.map = x; dm.material.color.set(0xffffff); dm.material.needsUpdate = true; });
+    (boot.el ? f => lateQ.push(f) : f => f())(() => new T.TextureLoader().load('img/diploma.jpg?v=' + GV, x => { x.colorSpace = T.SRGBColorSpace; x.anisotropy = 8; dm.material.map = x; dm.material.color.set(0xffffff); dm.material.needsUpdate = true; }));
     dip.add(flat(.36, .2656, null, { color: 0xefe7d6 }), dm); rim(.36, .2656, .014, dip);
     const [tagT, tagD] = cvt(800, 400, (g, w, h) => { const f = getComputedStyle(document.body).fontFamily; g.fillStyle = '#f4efe3'; g.fillRect(0, 0, w, h); g.fillStyle = '#16242a'; g.textBaseline = 'top';
       const wrap = (s, y, lh) => { let l = ''; s.split(' ').forEach(wd => { if (l && g.measureText(l + wd).width > w - 64) { g.fillText(l, 32, y); y += lh; l = ''; } l += wd + ' '; }); g.fillText(l, 32, y); return y + lh; };
@@ -1726,7 +1748,8 @@ if (THREE) try {
   const setZone = z => { zone = Math.max(0, Math.min(2, z)); HOME.p.copy(ZV[zone].p); HOME.t.copy(ZV[zone].t); zonesUI(); if (target !== 'home') return; fly('home'); flyD = .7; if (paused) cv.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' }); }; // con movimiento reducido o en pausa: fundido corto en vez de giro
   const swiped = () => { document.body.classList.add('swiped'); try { localStorage.setItem('swiped', '1'); } catch {} };
   $('zones').onclick = e => { const z = e.target.dataset.z; if (z) { swiped(); setZone(+z); } }; document.addEventListener('lang', zonesUI);
-  $('pill').onclick = () => document.body.classList.remove('pilled');
+  $('pill').onclick = () => document.body.classList.remove('pilled'); $('intro').onclick = e => { if (e.target.closest('#explore')) { document.body.classList.add('pilled'); $('pill').focus({ preventScroll: true }); } };
+  let lastPT = ''; cv.addEventListener('pointerdown', e => lastPT = e.pointerType);
   cv.addEventListener('pointerdown', e => { if (!mob() || target !== 'home' || e.button) return; document.body.classList.add('pilled'); sw = { x: e.clientX, t: e.timeStamp, dx: 0, on: false }; });
   cv.addEventListener('pointermove', e => { if (!sw || pet.on) return; sw.dx = e.clientX - sw.x; if (!sw.on && Math.abs(sw.dx) > 10) { sw.on = true; swiped(); } if (!sw.on || paused) return;
     let f = zone - sw.dx / innerWidth * 1.15; f = f < 0 ? f * .25 : f > 2 ? 2 + (f - 2) * .25 : f; const a = Math.max(0, Math.min(1, Math.floor(f))); cur.p.lerpVectors(ZV[a].p, ZV[a + 1].p, f - a); cur.t.lerpVectors(ZV[a].t, ZV[a + 1].t, f - a); ft = 1; }); // la cámara sigue al dedo; en los extremos cede un poco y vuelve
@@ -1734,7 +1757,7 @@ if (THREE) try {
   addEventListener('pointerup', swEnd); addEventListener('pointercancel', swEnd);
   addEventListener('keydown', e => { if (!mob() || target !== 'home' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.target.closest('input,textarea,dialog,.scr,.menu')) return; swiped(); setZone(zone + (e.key === 'ArrowLeft' ? -1 : 1)); });
   // en móvil los objetos pequeños llevan un volumen invisible para el toque (capa 1: no se dibuja, solo lo ve el rayo), de al menos 17 cm: unos 44 px en pantalla a la distancia de las zonas
-  function hitBoxes() { hitBoxes.m = (hitBoxes.m || []).filter(m => { m.removeFromParent(); m.geometry.dispose(); }); for (const id of ['pad', 'glasses', 'figs', 'capys', 'dipl', 'rocket', 'plane', 'sphere', 'lamp', 'phone', 'phones']) { const o = inter.find(i => i.userData.id === id); if (!o) continue; const b = new T.Box3().setFromObject(o); if (b.isEmpty()) continue; const s = b.getSize(new T.Vector3()), m = new T.Mesh(new T.BoxGeometry(Math.max(s.x, .17), Math.max(s.y, .17), Math.max(s.z, .17))); b.getCenter(m.position); m.layers.set(1); m.userData.keep = true; scene.add(m); o.attach(m); hitBoxes.m.push(m); } } // se rehace cuando llegan los modelos del segundo grupo
+  function hitBoxes() { hitBoxes.m = (hitBoxes.m || []).filter(m => { m.removeFromParent(); m.geometry.dispose(); }); for (const id of ['pad', 'glasses', 'figs', 'capys', 'dipl', 'rocket', 'plane', 'sphere', 'lamp', 'phone', 'phones']) { const o = inter.find(i => i.userData.id === id); if (!o) continue; const b = new T.Box3().setFromObject(o); if (b.isEmpty()) b.setFromCenterAndSize(o.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, .06, 0)), new T.Vector3(.12, .12, .12)); const s = b.getSize(new T.Vector3()), m = new T.Mesh(new T.BoxGeometry(Math.max(s.x, .17), Math.max(s.y, .17), Math.max(s.z, .17))); b.getCenter(m.position); m.layers.set(1); m.userData.keep = true; scene.add(m); o.attach(m); hitBoxes.m.push(m); } } // se rehace cuando llegan los modelos del segundo grupo
   const fit = sc => Math.min(.84 * innerHeight, .92 * innerWidth * sc.h / sc.w); // alto en píxeles de una pantalla al llegar
   function viewOf(id) {
     if (screens[id]) { const s = screens[id]; s.mesh.getWorldPosition(v); s.mesh.getWorldDirection(n); const d = s.h / 2 / Math.tan(cam.fov * Math.PI / 360) * innerHeight / fit(s); return { p: v.clone().addScaledVector(n, d), t: v.clone() }; }
@@ -1828,12 +1851,12 @@ if (THREE) try {
 
   // picking
   const ray = new T.Raycaster(), ptr = new T.Vector2(); let hot = null; const tip = $('tip');
-  const pick = e => { ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.layers.mask = mob() ? 3 : 1; ray.setFromCamera(ptr, cam); const h = ray.intersectObjects(inter, true)[0]; let o = h && h.object; while (o && !o.userData.id) o = o.parent; return o || null; };
+  const pick = e => { ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.layers.mask = mob() || glD < glN ? 3 : 1; ray.setFromCamera(ptr, cam); const h = ray.intersectObjects(inter, true)[0]; let o = h && h.object; while (o && !o.userData.id) o = o.parent; return o || null; };
   cv.addEventListener('pointerdown', e => { if (target !== 'home' || pick(e) !== zoe) return; Object.assign(pet, { down: performance.now(), over: true, go: false, x: e.clientX, y: e.clientY }); });
   const petEnd = () => { if (!pet.down) return; pet.down = 0; if (pet.on) { pet.sup = true; setTimeout(() => pet.sup = false, 120); } };
   addEventListener('pointerup', petEnd); addEventListener('pointercancel', petEnd); cv.addEventListener('contextmenu', e => { if (pet.down) e.preventDefault(); });
   cv.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; if (target !== 'home') return; const o = pick(e); if (pet.down) { pet.over = o === zoe; if (pet.over && Math.hypot(e.clientX - pet.x, e.clientY - pet.y) > 14) pet.go = true; } if (o !== hot) { if (hot) hot.scale.setScalar(hot.userData.s); hot = o; if (o) o.scale.setScalar((o.userData.s ??= o.scale.x) * 1.04); } cv.style.cursor = o === zoe ? (pet.on ? 'grabbing' : 'grab') : o ? 'pointer' : 'default'; tip.classList.toggle('on', !!o && !pet.down); if (o) { tip.textContent = t.obj[o.userData.id]; const ir = $('intro').getBoundingClientRect(), tw = tip.offsetWidth; let x = Math.min(e.clientX, innerWidth - tw - 26), y = Math.min(e.clientY, innerHeight - 58); if (x < ir.right + 20 && y + 50 > ir.top - 16) y = ir.top - 66; tip.style.left = x + 'px'; tip.style.top = y + 'px'; } });
-  cv.addEventListener('click', e => { if (boot.el || performance.now() < noClick) return; if (pet.sup) { pet.sup = false; return; } if (target !== 'home') { if (ft === 1) home(); return; } const o = pick(e); if (o) { tip.classList.remove('on'); if (hot) hot.scale.setScalar(hot.userData.s); hot = null; act(o.userData.id); } });
+  cv.addEventListener('click', e => { if (boot.el || performance.now() < noClick) return; if (pet.sup) { pet.sup = false; return; } if (target !== 'home') { if (ft === 1) home(); return; } const o = pick(e); if (o) { tip.classList.remove('on'); if (hot) hot.scale.setScalar(hot.userData.s); hot = null; if (lastPT === 'touch' && !rm) { const r = document.createElement('i'); r.className = 'ring'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; document.body.append(r); setTimeout(() => r.remove(), 400); } act(o.userData.id); } });
 
   // calidad según el dispositivo (ESPEC §29.29): 2 alto, 1 medio, 0 bajo. Se elige al arrancar y baja sola un nivel si los cuadros por segundo caen de 30 durante cuatro segundos seguidos
   const QS = new Set(['capibara-hp', 'capibara-shrek', 'gafas', 'globo', 'control', 'lego-master-chief', 'lampara', 'audifonos']), hc = navigator.hardwareConcurrency || 8, mem = navigator.deviceMemory || 8; let Q = hc <= 2 || mem <= 2 ? 0 : innerWidth < 1024 || hc <= 4 || mem <= 4 ? 1 : 2, fpsN = 0, fpsT = 0, fpsLow = 0;
@@ -1881,8 +1904,8 @@ if (THREE) try {
     scene.updateMatrixWorld(); cam.updateMatrixWorld(); for (const id in S) place(id);
     if (!gameOn && !cover) { bootDim(1); R.render(scene, cam); bootDim(0); } requestAnimationFrame(loop);
   })(last);
-} catch (err) { api = null; if (active) S[active].el.classList.add('full'); $('gl').style.display = 'none'; $('nogl').style.display = 'grid'; console.error(err); bootOut(); }
-else { $('gl').style.display = 'none'; $('nogl').style.display = 'grid'; bootOut(); }
+} catch (err) { api = null; if (active) S[active].el.classList.add('full'); $('gl').style.display = 'none'; $('nogl').style.display = 'grid'; console.error(err); bootOut(); imgGo(); }
+else { $('gl').style.display = 'none'; $('nogl').style.display = 'grid'; bootOut(); imgGo(); }
 }
 </script>
 </body>
