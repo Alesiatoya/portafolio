@@ -100,13 +100,11 @@ body.in .intro,.pilled .intro{opacity:0;visibility:hidden}.intro{transition:opac
 .lights button::after{content:"";position:absolute;inset:-.5em -.25em}
 .lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
 .tt{font-size:.82em;font-weight:600;color:var(--mute)}
-.dock{position:absolute;z-index:30;left:50%;bottom:.6em;transform:translateX(-50%);display:flex;gap:.4em;padding:.4em;border-radius:1.15em;background:color-mix(in srgb,var(--sur) 78%,transparent);border:1px solid var(--line)}
-.dock button{all:unset;cursor:pointer;width:2.9em;height:2.9em;border-radius:.68em;box-shadow:inset 0 0 0 1px rgba(241,233,218,.16);display:grid;place-items:center;position:relative;transition:filter .15s,box-shadow .15s;background:var(--g);color:var(--k,#fff)}
-.dock button:hover,.dock button:focus-visible{filter:brightness(1.15);box-shadow:inset 0 0 0 2px var(--ink)}
-.dock svg{width:1.6em;height:1.6em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.dock button[aria-current=true]::after{content:"";position:absolute;bottom:-.32em;left:50%;width:.25em;height:.25em;margin-left:-.125em;border-radius:50%;background:var(--ink)}
-.dock button::before{content:attr(data-l);position:absolute;bottom:calc(100% + .7em);left:50%;transform:translateX(-50%);padding:.2em .6em;border-radius:.4em;background:var(--ink);color:var(--bg);font-size:.72em;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .12s;pointer-events:none}
-.dock button:hover::before,.dock button:focus-visible::before{animation:dkTip 1.5s forwards}@keyframes dkTip{0%,88%{opacity:1}100%{opacity:0}}.dock button:first-child::before{left:0;transform:none}.dock button:last-child::before{left:auto;right:0;transform:none}
+.dock{position:absolute;z-index:30;left:50%;bottom:.4em;transform:translateX(-50%);display:flex;gap:.15em;padding:.3em .4em;border-radius:1.15em;background:color-mix(in srgb,var(--sur) 78%,transparent);border:1px solid var(--line)}
+.dock button{all:unset;cursor:pointer;min-width:4.6em;padding:.15em .2em;border-radius:.7em;display:grid;justify-items:center;gap:.3em;font-size:.68em;font-weight:600;line-height:1.2;white-space:nowrap;color:var(--mute)}
+.dock i{display:grid;place-items:center;width:3.15em;height:3.15em;border-radius:.85em;box-shadow:inset 0 0 0 1px rgba(241,233,218,.16);background:var(--g);color:var(--k,#fff);transition:filter .15s,box-shadow .15s}
+.dock button:hover,.dock button:focus-visible,.dock button[aria-current=true]{color:var(--ink)}.dock button:hover i{filter:brightness(1.15)}.dock button:hover i,.dock button[aria-current=true] i{box-shadow:inset 0 0 0 2px var(--ink)}
+.dock svg{width:1.9em;height:1.9em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .dock hr{width:1px;border:0;background:var(--line);margin:.3em .15em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .body{display:grid;grid-template-columns:15em minmax(0,1fr);overflow:hidden}
@@ -277,16 +275,21 @@ body.app .top{display:none}
 .pres .fr:not([aria-current=true]){visibility:hidden}
 .pres .fr[aria-current=true] .frb{outline:0;box-shadow:0 1.5em 4em rgba(0,0,0,.4)}
 .pres .po{display:flex!important}
-.dock{transition:opacity .2s,transform .2s,visibility .2s}.scr:has(.ed.pres,.sht,.epl.open,.epr.open) .dock{opacity:0;visibility:hidden;transform:translate(-50%,120%);pointer-events:none}.pres .etb{transition:opacity .3s}.pres.quiet .etb{opacity:.22}
+.dock{transition:opacity .2s,transform .2s,visibility .2s}.scr:has(.ed.pres,.sht,.epl.open,.epr.open) .dock{opacity:0;visibility:hidden;transform:translate(-50%,120%);pointer-events:none}.pres .etb>*{transition:opacity .3s}.pres.quiet .etb:not(:has(:focus-visible))>:not(.po,[aria-disabled=true]){opacity:.6}
 /* angosto (tableta y móvil): los paneles laterales se pliegan a hojas inferiores */
 .ed.nar{grid-template-columns:minmax(0,1fr)}
 .nar .epl,.nar .epr{position:absolute;left:.7em;right:.7em;bottom:calc(.7em + env(safe-area-inset-bottom));z-index:6;max-height:74%;padding-bottom:16px;border:1px solid var(--line);border-radius:1.1em;box-shadow:0 -1em 3em rgba(0,0,0,.38);transform:translateY(105%);visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility .26s}
 .nar .epl.open,.nar .epr.open{transform:none;visibility:visible}
 .nar .shh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.5em .6em .5em 1.05em;background:var(--sur);border-bottom:1px solid var(--line)}
 .nar:not(.pres) .so{display:grid!important}
-.nar .pb span,.nar .nz,.nar .ff,.nar .ebar .clk,.nar .bk .lg,.por .avs,.por .bk .sh{display:none!important}
+.nar .pb span,.nar .nz,.nar .ff,.nar .ebar .clk,.nar .bk .lg,.por .avs,.nar .cur{display:none!important}
 .nar .bk .sh,.nar .ehint .tc{display:inline}.nar .ehint .mc{display:none}.por .bk{order:-1}.por .bk svg{display:block}.por .ebar{gap:.4em;padding:0 .5em}
 .por .tx .kk{margin-bottom:0}
+.fk{display:none}.por .tx:has(.fk)>p:not(.kk){order:2}.por .fk{order:1;display:grid;padding:.7em 0;border-block:1px solid color-mix(in srgb,var(--pink) 18%,transparent);font-size:.8em}.por .fk dt{color:var(--pmute)}.por .fk dd{padding:0;background:none;color:var(--pink)}
+.por .frb .btn{min-height:calc(44px/var(--z))}
+/* cabecera en dos filas: las acciones arriba y el nombre del caso entero debajo */
+.por .ebar{flex-wrap:wrap;align-content:center;row-gap:0}.por .ebar .bk{margin-right:auto;padding:0 .5em 0 .2em}.por .ebar .fn{order:9;flex:0 0 100%;margin:0;padding:0 .6em 2px;font-size:15px;line-height:24px}.scr.full .ed.por:not(.pres){grid-template-rows:84px minmax(0,1fr)}.por .ebar .eb{min-height:44px}
+.por:not(.pres) .etb{max-width:calc(100% - 12px);padding:4px;gap:0}.por:not(.pres) .etb button{min-width:44px;height:44px;padding:0}.por:not(.pres) .etb .lbl{min-width:0;padding:0 2px;white-space:nowrap}.por:not(.pres) .etb hr{margin:0 2px}
 /* lienzo más alto que ancho (tableta en vertical): los marcos se apilan para aprovecharlo */
 .col .world{flex-direction:column;gap:5.5em}
 .por .fr{width:21em;height:auto}
@@ -305,7 +308,7 @@ body.app .top{display:none}
 .scr.full .ebar .lng button,.scr.full .mbar .lng button{position:relative;min-height:0;width:36px;height:28px;padding:0;font-size:12px;font-weight:600;border-radius:7px}
 .scr.full .ebar .lng button::before,.scr.full .mbar .lng button::before{content:"";position:absolute;inset:-8px -4px}
 .scr.full .ebar .lng button[aria-pressed=true],.scr.full .mbar .lng button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 92%,var(--sur));color:var(--sur)}
-.scr.full .ebar .lights{display:none}
+.scr.full .ebar .lights{display:none}.scr.full .ide .bk .lg{display:none}.scr.full .ide .bk .sh{display:inline}
 /* portátil (ESPEC §29.4, §29.36): editor con notas, código del portafolio, vista previa viva de sus componentes y terminal */
 .win.ide{inset:0 0 calc(var(--dk) + .4em);border-radius:0;border-width:1px 0;box-shadow:none;display:block;container-type:inline-size}
 .scr.full .win.ide{top:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -400,7 +403,7 @@ button.pc::after{content:"";position:absolute;right:.9em;top:.9em;width:.62em;he
 @container (max-width:58em){.win.mo{overflow:auto}.mos{position:static;margin:1em;grid-template-columns:1fr 1fr;grid-template-rows:none}.mos .pc{grid-area:auto;min-height:8.5em}.mos .p-hero,.mos .p-path,.mos .p-figs{grid-column:span 2}.p-hero .mg{font-size:2.2em;margin-top:1.2em}.p-figs{padding-top:3.4em}
   .sht{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;width:auto;max-width:none;max-height:min(78%,calc(100% - 4.4em));padding-bottom:16px;--from:translateY(1.5em)}.scm{position:fixed}}
 @container (max-width:34em){.tln{grid-template-columns:1fr 1fr;row-gap:1.6em}.tln span:nth-child(n+3)::before{display:none}.p-figs{flex-direction:column;align-items:stretch;gap:.9em}.mos .p-lang,.mos .p-cv,.mos .p-now,.mos .p-place{grid-column:span 2}}
-.scr.full .win.mo{top:2.2em;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.scr.full .mos{padding-bottom:env(safe-area-inset-bottom)}.scr.full .sht header button{width:44px;height:44px}.scr.full .p-cv .btn{min-height:44px}
+.scr.full .win.mo{top:2.2em;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.scr.full .mos{padding-bottom:env(safe-area-inset-bottom)}.scr.full .mbar{height:44px}.scr.full .win.mo{top:44px}.scr.full .mbar button[data-home]{min-height:44px;box-sizing:border-box;display:flex;align-items:center}.p-path .pk{margin-bottom:1.8em}.scr.full .sht header button{width:44px;height:44px}.scr.full .p-cv .btn{min-height:44px}
 @media(prefers-reduced-motion:reduce){.mo.opening .pc,.sht{animation:none}button.pc{transition:none}}
 /* celular: contacto con interfaz de teléfono */
 .scr.ph{border-radius:2.6em;background:var(--sur);font-family:-apple-system,BlinkMacSystemFont,system-ui,"Schibsted Grotesk",sans-serif}
@@ -414,7 +417,7 @@ button.pc::after{content:"";position:absolute;right:.9em;top:.9em;width:.62em;he
 .pst b{font-size:.8em;font-weight:600;letter-spacing:-.01em}.pst svg{height:.6em;width:auto;margin-left:.3em;fill:currentColor}
 .isl{position:absolute;left:50%;top:.52em;width:5.95em;height:1.75em;margin-left:-2.975em;border-radius:1em;background:#000}
 .phr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.1em .5em 0}
-.cbk{all:unset;cursor:pointer;display:grid;place-items:center;justify-self:start;width:2.8em;height:2.8em;border-radius:50%}.cbk:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.cbk{all:unset;cursor:pointer;display:flex;align-items:center;gap:.15em;justify-self:start;height:2.8em;padding:0 .5em 0 .2em;border-radius:1.4em}.cbk span{font-size:.72em;font-weight:600}.cbk:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .cbk svg,.snd svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .av{width:2.5em;height:2.5em;border-radius:50%;background:var(--ink);color:var(--sur);display:grid;place-items:center;font-weight:600}
 .phh h2{margin:.25em 0 0;font-size:.72em;font-weight:600;line-height:1.2}.phh small{display:block;margin-top:.1em;color:var(--mute);font-size:.64em;line-height:1.3}
@@ -440,7 +443,7 @@ button.pc::after{content:"";position:absolute;right:.9em;top:.9em;width:.62em;he
 .typ{display:flex;gap:.25em;padding:.75em .8em}.typ i{width:.4em;height:.4em;border-radius:50%;background:var(--mute)}
 .chat{overflow:auto;padding:.8em;display:flex;flex-direction:column;gap:.4em;align-items:flex-start}
 .bub{margin:0;max-width:86%;padding:.5em .8em;border-radius:1.1em 1.1em 1.1em .3em;font-size:.82em;line-height:1.35;background:color-mix(in srgb,var(--ink) 9%,transparent)}
-.ph .bub{max-width:78%;padding:.42em .75em;border-radius:1.1em;font-size:.8em;line-height:1.3;background:var(--sur);animation:zin .24s cubic-bezier(.2,.8,.2,1)}.ph .bub p{margin:0}.ph .bub p+p{margin-top:.45em}
+.ph .bub{max-width:78%;padding:.42em .75em;border-radius:1.1em;font-size:.8em;line-height:1.3;background:var(--sur);animation:zin .24s cubic-bezier(.2,.8,.2,1)}.ph .bub p{margin:0}.ph .bub p+p,.ph .bub ul+p{margin-top:.45em}.ph .bub ul{margin:.3em 0 0;padding-left:1.1em}
 .bub.me{align-self:flex-end;border-radius:1.1em 1.1em .3em 1.1em;background:var(--acc);color:var(--accink)}
 .ph .bub.me{border-radius:1.1em;background:color-mix(in srgb,var(--ink) 84%,var(--sur));color:var(--sur)}.ph .bub.me .tm{color:inherit}
 .bub button{all:unset;cursor:pointer;display:block;margin-top:.4em;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
@@ -832,11 +835,11 @@ const TX = {
     game: { title: 'Fuera de la cuadrícula', label: 'Minijuego: un cursor de diseño corre sobre la línea base de una cuadrícula y salta obstáculos. Espacio, flecha arriba, clic o toque para saltar; P pausa; Escape cierra.', how: 'Salta con espacio, clic o toque. En el aire, salta otra vez.', start: 'Jugar', again: 'Otra vez', pause: 'Pausa', resume: 'Seguir', paused: 'En pausa', unit: 'px alineados', best: 'Récord', over: r => `Fuera de la cuadrícula. Récord: ${r} px`, end: (a, r) => `Fin de la partida: ${a} px alineados. Récord: ${r} px.`,
       obs: ['Hazlo más grande', 'Cambio de última hora', 'Lorem ipsum', 'Contraste 2,96:1', '¿Y si lo hacemos en Comic Sans?'] },
     toast: { musOn: 'Música zen encendida. Clic en los audífonos para apagarla.', musOff: 'Música apagada.', noSnd: 'Este navegador no permitió el sonido.', keys: 'Color de acento cambiado', saberOn: 'Sables encendidos: Ahsoka, y Anakin en la Orden 66.', saberOff: 'Sables apagados.', capys: 'Capibaras tejidos, regalo de mi pareja: uno es Shrek y el otro Harry Potter.', plane: 'Me gustan los aviones: sistemas complejos que no pueden fallar.', rocket: 'LEGO Artemis. Volvemos a la Luna.', lift: 'Despegue. Volvemos a la Luna.', pad: 'También juego. Si te sabes el código de toda la vida, escríbelo: ↑ ↑ ↓ ↓ …', glasses: 'Mis gafas. Sin ellas no hay píxel perfecto.', sphere: 'Mi globo de vidrio. Trabajo desde Bogotá, Colombia, para cualquier zona horaria.',
-      chord: n => `Acorde de ${n}. Tócala otra vez: son cuatro.`, chords: 'Sol, Re, Mi menor y Do. Con esos cuatro se toca media radio.', noAudio: 'También soy músico. Este navegador no dejó sonar la guitarra.', all: `${TOTAL} de ${TOTAL}. Ya conoces mi escritorio. ¿Hablamos?`, party: `↑↑↓↓←→←→BA · Modo fiesta. Secreto ${TOTAL + 1} de ${TOTAL}.`, copied: 'Copiado: ' },
+      chord: n => `Acorde de ${n}. Tócala otra vez: son cuatro.`, chords: 'Sol, Re, Mi menor y Do. Con esos cuatro se toca media radio.', noAudio: 'También soy músico. Este navegador no dejó sonar la guitarra.', all: `${TOTAL} de ${TOTAL}. Ya conoces mi escritorio. ¿Hablamos?`, party: `↑↑↓↓←→←→BA · Modo fiesta. Secreto ${TOTAL + 1} de ${TOTAL}.`, cv: 'CV descargado', copied: 'Copiado: ' },
     chordN: ['Sol', 'Re', 'Mi menor', 'Do'],
     // editor de diseño del monitor izquierdo (ESPEC §29.2). notes: [marco, elemento comentado (selector dentro del marco), texto]
     ed: {
-      file: 'Portafolio · Alejandro Siatoya', pages: 'Páginas', layers: 'Capas', design: 'Diseño', notes: 'Comentarios', present: 'Presentar', share: 'Compartir', exit: 'Salir de la presentación', exitS: 'Salir', prevN: 'Anterior', nextN: 'Siguiente', tools: 'Herramientas del lienzo', prevF: 'Marco anterior', nextF: 'Marco siguiente', fit: 'Ajustar a pantalla', zin: 'Acercar', zout: 'Alejar', frameL: 'Marco', name: 'Nombre', size: 'Medidas', sheet: 'Ficha del caso', vars: 'Variables', fill: 'Relleno', why: 'por qué', you: 'Tú', collab: 'En este archivo: Alejandro, Zoe y tú', hint: 'Arrastra para moverte · Ctrl + rueda para acercar · doble clic para leer', hintT: 'Arrastra · pellizca · doble toque', cta: 'Quiero algo así', closeS: 'Cerrar', pagesLayers: 'Páginas y capas',
+      file: 'Portafolio · Alejandro Siatoya', pages: 'Páginas', layers: 'Capas', design: 'Diseño', notes: 'Comentarios', present: 'Presentar', share: 'Hablemos', nextP: n => `Siguiente proyecto: ${n}`, exit: 'Salir de la presentación', exitS: 'Salir', prevN: 'Anterior', nextN: 'Siguiente', tools: 'Herramientas del lienzo', prevF: 'Marco anterior', nextF: 'Marco siguiente', fit: 'Ajustar a pantalla', zin: 'Acercar', zout: 'Alejar', frameL: 'Marco', name: 'Nombre', size: 'Medidas', sheet: 'Ficha del caso', vars: 'Variables', fill: 'Relleno', why: 'por qué', you: 'Tú', collab: 'En este archivo: Alejandro, Zoe y tú', hint: 'Rueda o flechas para avanzar · Ctrl + rueda para acercar', hintT: 'Desliza para avanzar · pellizca para acercar', cta: 'Quiero algo así', closeS: 'Cerrar', pagesLayers: 'Proyectos',
       noteN: n => `Comentario ${n}`, noteC: n => n > 1 ? `${n} comentarios` : '1 comentario', at: (i, n, p) => `Marco ${i} de ${n}: ${p}`,
       lab: ['Rol', 'Año', 'Cliente', 'Equipo', 'Plataforma', 'Duración'], parts: ['Contexto', 'Problema', 'Proceso', 'Solución', 'Resultado'],
       cases: {
@@ -898,20 +901,21 @@ const TX = {
       get metodo() { return mdoc(TX.es.cork); },
       prueba: `<h2>La prueba: una app oficial en las tiendas.</h2><div class="big">${fig('100+', 'pantallas en JCC Digital, app oficial para iOS y Android')}${fig('240+', 'commits dirigiendo agentes de IA en Flutter')}${fig('15+', 'sitios sobre un mismo sistema de diseño')}</div><p>Yo diseño y valido; el agente escribe el código. El caso completo está en el monitor izquierdo.</p><div class="cta"><button class="btn" data-go="work">Ver los casos</button></div>`,
       freelance: `<h2>Para tu proyecto.</h2>${lis(['Auditoría UX y de accesibilidad', 'Sistema de diseño para tu marca', 'De prototipo a producción con IA', 'Rediseño de flujos complejos'])}<p>Abierto a roles remotos o híbridos y a un proyecto freelance por trimestre.</p><div class="cta"><button class="btn a" data-go="contact">Hablemos</button></div>` },
-    apps: { work: ['Trabajo', 'monitor izquierdo'], about: ['Sobre mí', 'monitor derecho'], code: ['Código', 'portátil'], contact: ['Contacto', 'celular'] }, goTo: (n, w) => `Ir a ${n}, en el ${w}`,
+    apps: { work: ['Proyectos', 'monitor izquierdo'], about: ['Sobre mí', 'monitor derecho'], code: ['Código', 'portátil'], contact: ['Contacto', 'celular'] }, goTo: (n, w) => `Ir a ${n}, en el ${w}`,
     devices: 'Dispositivos', desk: 'Escritorio', closeW: 'Cerrar y volver al escritorio', minW: 'Minimizar y volver al escritorio', maxW: 'Ampliar o reducir la ventana',
-    call: 'Llamar', mail: 'Correo', copyMail: 'Copiar correo', copyTel: 'Copiar número', backS: 'Volver',
+    call: 'Llamar', mail: 'Correo', copyMail: 'Copiar correo', copyTel: 'Copiar número',
     c: {
-      sub: 'Respuestas automáticas', log: 'Conversación', quickL: 'Preguntas frecuentes', today: 'Hoy', ph: 'Escribe y se abre en WhatsApp', send: 'Abrir WhatsApp con este mensaje', read: 'Leído', wa: 'Escribirme por WhatsApp', li: 'LinkedIn', toAbout: 'Abrir Sobre mí',
-      qs: { avail: 'Disponibilidad', remote: 'Remoto o reubicación', contract: 'Contrato', english: 'Inglés', cv: 'Ver CV', call: 'Agendar llamada' },
-      q: { avail: '¿Estás disponible?', remote: '¿Remoto o reubicación?', contract: '¿Qué tipo de contrato?', english: '¿Cómo va tu inglés?', cv: '¿Puedo ver tu CV?', call: '¿Agendamos una llamada?' },
+      sub: 'Respuestas automáticas', log: 'Conversación', quickL: 'Preguntas frecuentes', today: 'Hoy', ph: 'Escribe y se abre en WhatsApp', send: 'Abrir WhatsApp con este mensaje', read: 'Leído', wa: 'Escribirme por WhatsApp', li: 'LinkedIn',
+      qs: { avail: 'Disponibilidad', remote: 'Remoto o reubicación', contract: 'Contrato', english: 'Inglés', project: 'Tengo un proyecto', cv: 'Ver CV', call: 'Agendar llamada' },
+      q: { avail: '¿Estás disponible?', remote: '¿Remoto o reubicación?', contract: '¿Qué tipo de contrato?', english: '¿Cómo va tu inglés?', project: 'Tengo un proyecto. ¿En qué me puedes ayudar?', cv: '¿Puedo ver tu CV?', call: '¿Agendamos una llamada?' },
       a: {
         hi: '<p>Hola. Este chat responde solo, con lo que más me preguntan cuando hay una vacante.</p><p>Elige una pregunta, o escribe abajo: tu mensaje se abre en WhatsApp y ahí contesto yo.</p>',
         avail: '<p>Sí. Hoy trabajo a tiempo completo en Nexura y escucho ofertas de diseño de producto.</p><p>Aparte, tomo un proyecto freelance por trimestre.</p>',
         remote: '<p>Trabajo en remoto desde Sesquilé, cerca de Bogotá (GMT−5).</p><p>Busco remoto o híbrido, y me reubicaría por el rol adecuado.</p>',
         contract: '<p>Tiempo completo, como empleado o como contratista.</p><p>Freelance: por proyecto, con alcance cerrado.</p>',
         english: '<p>Español nativo e inglés B2.</p><p>Mi hoja de vida está en los dos idiomas.</p>',
-        cv: '<p>Mi hoja de vida está en el monitor derecho, junto a mi perfil.</p>',
+        project: '<p>Puedo ayudarte con:</p><ul><li>Auditoría UX y de accesibilidad</li><li>Sistema de diseño para tu marca</li><li>De prototipo a producción con IA</li><li>Rediseño de flujos complejos</li></ul><p>Tomo un proyecto freelance por trimestre, con alcance cerrado.</p>',
+        cv: '<p>Aquí lo tienes, en español y en inglés.</p>',
         call: `<p>Escríbeme por WhatsApp con dos horarios que te sirvan y confirmo uno. Respondo en 24 a 48 horas.</p>`,
         sent: `<p>Abrí WhatsApp con tu mensaje; se envía cuando lo confirmes allá.</p><p>Si no se abrió, mi número es ${TEL}.</p>` } },
     ab: {
@@ -971,10 +975,10 @@ const TX = {
     game: { title: 'Off the grid', label: 'Mini game: a design cursor runs along the baseline of a grid and jumps over obstacles. Space, up arrow, click or tap to jump; P pauses; Escape closes.', how: 'Jump with space, click or tap. In the air, jump again.', start: 'Play', again: 'Again', pause: 'Pause', resume: 'Resume', paused: 'Paused', unit: 'aligned px', best: 'Best', over: r => `Off the grid. Best: ${r} px`, end: (a, r) => `Game over: ${a} aligned px. Best: ${r} px.`,
       obs: ['Make it bigger', 'Last-minute change', 'Lorem ipsum', 'Contrast 2.96:1', 'What if we use Comic Sans?'] },
     toast: { musOn: 'Zen music on. Click the headphones to turn it off.', musOff: 'Music off.', noSnd: "This browser didn't allow sound.", keys: 'Accent color changed', saberOn: 'Lightsabers on: Ahsoka, and Anakin during Order 66.', saberOff: 'Lightsabers off.', capys: 'Knitted capybaras, a gift from my partner: one is Shrek, the other Harry Potter.', plane: "I like planes: complex systems that can't fail.", rocket: "LEGO Artemis. We're going back to the Moon.", lift: "Liftoff. We're going back to the Moon.", pad: 'I play too. If you know the classic code, type it: ↑ ↑ ↓ ↓ …', glasses: 'My glasses. Nothing is pixel-perfect without them.', sphere: 'My glass globe. I work from Bogotá, Colombia, for any time zone.',
-      chord: n => `${n} chord. Play it again: there are four.`, chords: 'G, D, E minor and C. Those four cover half the radio.', noAudio: "I'm a musician too. This browser didn't let the guitar play.", all: `${TOTAL} of ${TOTAL}. Now you know my desk. Shall we talk?`, party: `↑↑↓↓←→←→BA · Party mode. Secret ${TOTAL + 1} of ${TOTAL}.`, copied: 'Copied: ' },
+      chord: n => `${n} chord. Play it again: there are four.`, chords: 'G, D, E minor and C. Those four cover half the radio.', noAudio: "I'm a musician too. This browser didn't let the guitar play.", all: `${TOTAL} of ${TOTAL}. Now you know my desk. Shall we talk?`, party: `↑↑↓↓←→←→BA · Party mode. Secret ${TOTAL + 1} of ${TOTAL}.`, cv: 'CV downloaded', copied: 'Copied: ' },
     chordN: ['G', 'D', 'E minor', 'C'],
     ed: {
-      file: 'Portfolio · Alejandro Siatoya', pages: 'Pages', layers: 'Layers', design: 'Design', notes: 'Comments', present: 'Present', share: 'Share', exit: 'Exit presentation', exitS: 'Exit', prevN: 'Previous', nextN: 'Next', tools: 'Canvas tools', prevF: 'Previous frame', nextF: 'Next frame', fit: 'Zoom to fit', zin: 'Zoom in', zout: 'Zoom out', frameL: 'Frame', name: 'Name', size: 'Size', sheet: 'Case file', vars: 'Variables', fill: 'Fill', why: 'why', you: 'You', collab: 'In this file: Alejandro, Zoe and you', hint: 'Drag to move · Ctrl + wheel to zoom · double-click to read', hintT: 'Drag · pinch · double-tap', cta: 'I want something like this', closeS: 'Close', pagesLayers: 'Pages and layers',
+      file: 'Portfolio · Alejandro Siatoya', pages: 'Pages', layers: 'Layers', design: 'Design', notes: 'Comments', present: 'Present', share: "Let's talk", nextP: n => `Next project: ${n}`, exit: 'Exit presentation', exitS: 'Exit', prevN: 'Previous', nextN: 'Next', tools: 'Canvas tools', prevF: 'Previous frame', nextF: 'Next frame', fit: 'Zoom to fit', zin: 'Zoom in', zout: 'Zoom out', frameL: 'Frame', name: 'Name', size: 'Size', sheet: 'Case file', vars: 'Variables', fill: 'Fill', why: 'why', you: 'You', collab: 'In this file: Alejandro, Zoe and you', hint: 'Scroll or use arrows to move on · Ctrl + wheel to zoom', hintT: 'Swipe to move on · pinch to zoom', cta: 'I want something like this', closeS: 'Close', pagesLayers: 'My work',
       noteN: n => `Comment ${n}`, noteC: n => n > 1 ? `${n} comments` : '1 comment', at: (i, n, p) => `Frame ${i} of ${n}: ${p}`,
       lab: ['Role', 'Year', 'Client', 'Team', 'Platform', 'Duration'], parts: ['Context', 'Problem', 'Process', 'Solution', 'Result'],
       cases: {
@@ -1036,20 +1040,21 @@ const TX = {
       get metodo() { return mdoc(TX.en.cork); },
       prueba: `<h2>The proof: an official app in the stores.</h2><div class="big">${fig('100+', 'screens in JCC Digital, the official iOS and Android app')}${fig('240+', 'commits directing AI agents in Flutter')}${fig('15+', 'sites on a single design system')}</div><p>I design and validate; the agent writes the code. The full case is on the left monitor.</p><div class="cta"><button class="btn" data-go="work">See the cases</button></div>`,
       freelance: `<h2>For your project.</h2>${lis(['UX and accessibility audit', 'Design system for your brand', 'From prototype to production with AI', 'Redesign of complex flows'])}<p>Open to remote or hybrid roles and one freelance project per quarter.</p><div class="cta"><button class="btn a" data-go="contact">Let's talk</button></div>` },
-    apps: { work: ['Work', 'left monitor'], about: ['About', 'right monitor'], code: ['Code', 'laptop'], contact: ['Contact', 'phone'] }, goTo: (n, w) => `Go to ${n}, on the ${w}`,
+    apps: { work: ['My work', 'left monitor'], about: ['About', 'right monitor'], code: ['Code', 'laptop'], contact: ['Contact', 'phone'] }, goTo: (n, w) => `Go to ${n}, on the ${w}`,
     devices: 'Devices', desk: 'Desk', closeW: 'Close and go back to the desk', minW: 'Minimize and go back to the desk', maxW: 'Enlarge or shrink the window',
-    call: 'Call', mail: 'Email', copyMail: 'Copy email', copyTel: 'Copy number', backS: 'Back',
+    call: 'Call', mail: 'Email', copyMail: 'Copy email', copyTel: 'Copy number',
     c: {
-      sub: 'Automatic replies', log: 'Conversation', quickL: 'Frequent questions', today: 'Today', ph: 'Type and it opens in WhatsApp', send: 'Open WhatsApp with this message', read: 'Read', wa: 'Message me on WhatsApp', li: 'LinkedIn', toAbout: 'Open About',
-      qs: { avail: 'Availability', remote: 'Remote or relocation', contract: 'Contract', english: 'English', cv: 'See CV', call: 'Book a call' },
-      q: { avail: 'Are you available?', remote: 'Remote or relocation?', contract: 'What kind of contract?', english: "How's your English?", cv: 'Can I see your CV?', call: 'Can we book a call?' },
+      sub: 'Automatic replies', log: 'Conversation', quickL: 'Frequent questions', today: 'Today', ph: 'Type and it opens in WhatsApp', send: 'Open WhatsApp with this message', read: 'Read', wa: 'Message me on WhatsApp', li: 'LinkedIn',
+      qs: { avail: 'Availability', remote: 'Remote or relocation', contract: 'Contract', english: 'English', project: 'I have a project', cv: 'See CV', call: 'Book a call' },
+      q: { avail: 'Are you available?', remote: 'Remote or relocation?', contract: 'What kind of contract?', english: "How's your English?", project: 'I have a project. What can you help me with?', cv: 'Can I see your CV?', call: 'Can we book a call?' },
       a: {
         hi: '<p>Hi. This chat answers on its own, with what I get asked most when there is an opening.</p><p>Pick a question, or type below: your message opens in WhatsApp and I answer there.</p>',
         avail: '<p>Yes. I work full-time at Nexura today and I am open to product design offers.</p><p>On the side, I take one freelance project per quarter.</p>',
         remote: '<p>I work remotely from Sesquilé, near Bogotá (GMT−5).</p><p>I am looking for remote or hybrid, and I would relocate for the right role.</p>',
         contract: '<p>Full-time, as an employee or as a contractor.</p><p>Freelance: per project, with a fixed scope.</p>',
         english: '<p>Native Spanish and B2 English.</p><p>My CV is in both languages.</p>',
-        cv: '<p>My CV is on the right monitor, next to my profile.</p>',
+        project: '<p>I can help you with:</p><ul><li>UX and accessibility audit</li><li>Design system for your brand</li><li>From prototype to production with AI</li><li>Redesign of complex flows</li></ul><p>I take one freelance project per quarter, with a fixed scope.</p>',
+        cv: '<p>Here it is, in Spanish and in English.</p>',
         call: `<p>Message me on WhatsApp with two time slots that suit you and I will confirm one. I reply within 24 to 48 hours.</p>`,
         sent: `<p>I opened WhatsApp with your message; it is sent once you confirm it there.</p><p>If it did not open, my number is ${TEL}.</p>` } },
     ab: {
@@ -1112,8 +1117,8 @@ function ideHTML() {
     ficha: () => `<div class="p-qs">${t.z.quick.slice(0, 3).map(q => `<button>${q[1]}</button>`).join('')}</div>`,
     aviso: () => IDE.shut ? `<button class="p-pill" data-ide="shut">${e.again}</button>` : `<button class="p-toast" data-ide="shut">${t.toast.musOn}</button>` };
   const code = `<div class="icd${isCode ? ' wide' : ''}"><p class="itab mono"><b>${e.files[f][0]}</b><span>${e.files[f][1]}</span></p><ol class="cd mono">${(C || isCode) ? src(f, e.cmt[f]).map(l => `<li>${hl(l)}</li>`).join('') : ''}</ol></div>`;
-  return `<div class="idg${IDE.tm ? '' : ' notm'}"><header class="ebar"><div class="lights"><button class="r" data-home aria-label="${t.closeW}"></button><button class="y" data-home aria-label="${t.minW}"></button><button class="g" data-ide="term" aria-label="${e.termT}" aria-pressed="${IDE.tm}"></button></div>
-      <p class="fn"><span class="ff">${e.proj} / </span><b>${e.files[f][0]}</b></p><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.backS}</span></button></header>
+  return `<div class="idg${IDE.tm ? '' : ' notm'}"><header class="ebar"><div class="lights"><button class="r" tabindex="-1" aria-hidden="true" data-home></button><button class="y" tabindex="-1" aria-hidden="true" data-home></button><button class="g" data-ide="term" aria-label="${e.termT}" aria-pressed="${IDE.tm}"></button></div>
+      <p class="fn"><span class="ff">${e.proj} / </span><b>${e.files[f][0]}</b></p><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.desk}</span></button></header>
     <nav class="itr" aria-label="${e.tree}">${grp(e.docsL, Object.keys(t.docs))}${grp(e.codeL, CODE)}${grp(e.comps, Object.keys(PF))}</nav>
     ${C ? `${code}
     <aside class="ipv" aria-label="${e.prevL}"><h2 class="ih">${e.prevL}</h2><div class="pvc" role="group" aria-label="${e.theme}">${seg(['night', 'day'], IDE.th, 'th')}</div>${C.vs ? `<div class="pvc" role="group" aria-label="${e.variant}">${seg(C.vs, v, 'v')}</div>` : ''}
@@ -1151,6 +1156,7 @@ const CASES = Object.keys(PROJ);
 const ED = { c: 'ds', f: 0, x: 0, y: 0, z: 1, all: false, com: true, pin: -1, tab: 'design', pres: false, sheet: '', nar: false, por: false, used: false, idle: 0, ci: 0, ro: null };
 const edIc = { play: '<path d="M8 5l11 7-11 7z"/>', prev: '<path d="M15 6l-6 6 6 6"/>', next: '<path d="M9 6l6 6-6 6"/>', fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', minus: '<path d="M5 12h14"/>', plus: '<path d="M5 12h14M12 5v14"/>', com: '<path d="M4 5h16v11H10l-4 4v-4H4z"/>', layers: '<path d="M4 8l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/>', sliders: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>', frame: '<path d="M8 3v18M16 3v18M3 8h18M3 16h18"/>' };
 const edQ = q => S.work.el.querySelector(q), edQA = q => [...S.work.el.querySelectorAll(q)];
+const nx = c => CASES[(CASES.indexOf(c) + 1) % CASES.length]; // tras el último caso vuelve al primero
 function edFrame(c, i) {
   const e = t.ed, k = e.cases[c], f = k.fr[i], P = PROJ[c], im = CLIENT_IMG && P.img && P.img[i], w = P.wf[i];
   const m = im ? `<div class="md"><img ${window.imgOK ? 'src' : 'data-src'}="img/${im}.jpg" alt="${f.alt}" draggable="false" style="object-position:${(P.pos && P.pos[i]) || '50% 50%'}"></div>` : w ? `<div class="md wf" role="img" aria-label="${f.alt}">${WF[w]}</div>` : '';
@@ -1159,7 +1165,8 @@ function edFrame(c, i) {
     + (f.s ? `<ol class="stp">${f.s.map(x => `<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol>` : '')
     + (f.l ? `<ul class="dl">${f.l.map(x => `<li>${x}</li>`).join('')}</ul>` : '')
     + (f.p ? `<p>${f.p}</p>` : '') + (f.n ? `<p class="nt">${f.n}</p>` : '')
-    + (i === 4 ? `<div class="cta"><button class="btn" data-go="contact">${e.cta}</button></div>` : '');
+    + (i === 4 ? `<div class="cta"><button class="btn a" data-ed="nextc" data-v="${nx(c)}">${e.nextP(e.cases[nx(c)].t)}<span aria-hidden="true" style="margin-left:.4em">→</span></button><button class="btn" data-go="contact">${e.cta}</button></div>` : '')
+    + (i ? '' : `<dl class="kv fk">${[0, 3, 5].map(j => `<dt>${e.lab[j]}</dt><dd>${k.props[j]}</dd>`).join('')}</dl>`); // en móvil, rol, equipo y duración van en el primer marco
   const pins = k.notes.map((n, j) => n[0] !== i ? '' : `<div class="pin"><button data-ed="pin" data-v="${j}" aria-expanded="false" aria-label="${e.noteN(j + 1)}">${j + 1}</button><div class="pop" hidden><b>Alejandro<small>${e.why}</small></b>${n[2]}</div></div>`).join('');
   return `<article class="fr" data-i="${i}" style="--i:${i};--pc:${P.c}" aria-label="${e.parts[i]}"><button class="frn" data-ed="frame" data-v="${i}">${e.parts[i]}</button><div class="frb${m ? ' two' : ''}"><div class="tx">${tx}</div>${m}</div><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="dim mono" aria-hidden="true"></span>${pins}</article>`;
 }
@@ -1167,9 +1174,9 @@ function edHTML() {
   const e = t.ed, k = e.cases[ED.c], P = PROJ[ED.c];
   const b = (a, l, i, x = '') => `<button data-ed="${a}" aria-label="${l}" title="${l}"${x}>${svg(edIc[i])}</button>`;
   const head = (l, v) => `<div class="shh"><b>${l}</b><button class="eb" data-ed="sheet" data-v="${v}">${e.closeS}</button></div>`;
-  return `<header class="ebar"><div class="lights"><button class="r" data-home aria-label="${t.closeW}"></button><button class="y" data-home aria-label="${t.minW}"></button><button class="g" data-ed="pres" aria-label="${e.present}"></button></div>
+  return `<header class="ebar"><div class="lights" aria-hidden="true"><button class="r" tabindex="-1" data-home></button><button class="y" tabindex="-1" data-home></button><button class="g" tabindex="-1" data-ed="pres"></button></div>
       <p class="fn"><span class="ff">${e.file} / </span><b>${k.t}</b></p><div class="avs" role="img" aria-label="${e.collab}"><span class="me">AS</span><span>${$('zav').innerHTML}</span><span class="u">${e.you}</span></div>
-      <button class="eb pb" data-ed="pres" aria-label="${e.present}">${svg(edIc.play)}<span>${e.present}</span></button><button class="eb a" data-go="contact" aria-label="${e.share}: ${t.goTo(...t.apps.contact)}">${e.share}</button><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.backS}</span></button></header>
+      <button class="eb pb" data-ed="pres" aria-label="${e.present}">${svg(edIc.play)}<span>${e.present}</span></button><button class="eb a" data-go="contact" aria-label="${e.share}: ${t.goTo(...t.apps.contact)}">${e.share}</button><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.desk}</span></button></header>
     <nav class="epl" aria-label="${e.pagesLayers}">${head(e.pagesLayers, 'l')}<h2 class="eh">${e.pages}<small>${CASES.length}</small></h2>
       ${CASES.map(c => `<button class="erow" data-ed="case" data-v="${c}" aria-current="${c === ED.c}" style="--pc:${PROJ[c].c}"><i class="dot"></i><span>${e.cases[c].t}<small>${e.cases[c].s}</small></span></button>`).join('')}
       <hr class="esep"><h2 class="eh">${e.layers}<small>${k.t}</small></h2>
@@ -1198,9 +1205,11 @@ function edSync() {
   edQ('.epd').hidden = ED.tab !== 'design'; edQ('.epc').hidden = ED.tab !== 'notes'; edQ('.efn').textContent = e.parts[ED.f]; edQ('.esz').textContent = edQA('.dim')[ED.f].textContent;
   [['l', '.epl'], ['r', '.epr']].forEach(([v, q]) => { const p = edQ(q), on = ED.sheet === v; p.classList.toggle('open', on); p.inert = ED.nar && !on; });
 }
-function edApply(glide) {
-  const w = edQ('.world'), cv = w.parentNode, m = 60;
-  ED.x = Math.min(cv.clientWidth - m, Math.max(m - w.offsetWidth * ED.z, ED.x)); ED.y = Math.min(cv.clientHeight - m, Math.max(m - w.offsetHeight * ED.z, ED.y));
+const edZm = () => !ED.all && ED.z > ED.fz * 1.02; // con zoom el lienzo se arrastra; sin él, la rueda y el dedo pasan de marco
+// el marco actual nunca sale de la vista; `raw` solo durante el deslizamiento entre marcos
+function edApply(glide, raw) {
+  const w = edQ('.world'), cv = w.parentNode, f = edQA('.fr')[ED.f], lim = (p, a, b) => Math.max(Math.min(a, b), Math.min(Math.max(a, b), p));
+  if (!raw && !ED.all && f) { const ox = f.offsetLeft * ED.z, oy = f.offsetTop * ED.z; ED.x = lim(ED.x + ox, ED.mx, cv.clientWidth - f.offsetWidth * ED.z - ED.mx) - ox; ED.y = lim(ED.y + oy, ED.mt, cv.clientHeight - f.offsetHeight * ED.z - ED.mb) - oy; }
   if (ED.z < .6 && ED.pin >= 0) { ED.pin = -1; edSync(); }
   w.classList.toggle('glide', !!glide); w.style.transform = `translate(${ED.x}px,${ED.y}px) scale(${ED.z})`; w.style.setProperty('--z', ED.z); edQ('.zv').textContent = Math.round(ED.z * 100) + '%';
 }
@@ -1208,12 +1217,14 @@ function edApply(glide) {
 function edFit(i) {
   const cv = edQ('.cvs'), fs = edQA('.fr'), em = parseFloat(getComputedStyle(cv).fontSize), cw = cv.clientWidth, ch = cv.clientHeight; if (cw < 80 || !fs.length) return;
   const all = i == null, a = fs[all ? 0 : i], b = fs[all ? fs.length - 1 : i], bw = b.offsetLeft + b.offsetWidth - a.offsetLeft, bh = b.offsetTop + b.offsetHeight - a.offsetTop;
-  const mt = (ED.pres ? 1.6 : 3.4) * em, mb = (ED.pres ? 5 : 6.8) * em, mx = (ED.por ? .8 : 2.6) * em, tall = (ED.por || ED.col) && !all;
-  ED.z = Math.min(tall ? 9 : (ch - mt - mb) / bh, (cw - 2 * mx) / bw, all ? 1.6 : 9); ED.all = all;
+  const mt = ED.mt = (ED.pres ? 1.6 : 3.4) * em, mb = ED.mb = (ED.pres ? 5 : 6.8) * em, mx = ED.mx = (ED.por ? .8 : 2.6) * em, flow = ED.por || ED.col, tall = flow && !all, cf = fs[ED.f];
+  ED.fz = Math.min(flow ? 9 : (ch - mt - mb) / cf.offsetHeight, (cw - 2 * mx) / cf.offsetWidth, 9); ED.z = all ? Math.min((ch - mt - mb) / bh, (cw - 2 * mx) / bw, 1.6) : ED.fz; ED.all = all;
   ED.x = (cw - bw * ED.z) / 2 - a.offsetLeft * ED.z; ED.y = (tall ? mt : mt + (ch - mt - mb - bh * ED.z) / 2) - a.offsetTop * ED.z; edApply(true);
 }
+// baja o sube dentro de un marco más alto que la vista; devuelve si se movió
+function edPan(dy) { const cv = edQ('.cvs'), f = edQA('.fr')[ED.f], y = ED.y; if (ED.all || f.offsetHeight * ED.z <= cv.clientHeight - ED.mt - ED.mb + 1) return false; ED.y += dy; edApply(); return Math.abs(ED.y - y) > .5; }
 function edZoom(z, px, py) { const cv = edQ('.cvs'); if (px == null) { px = cv.clientWidth / 2; py = cv.clientHeight / 2; } z = Math.max(.12, Math.min(4, z)); ED.x = px - (px - ED.x) * z / ED.z; ED.y = py - (py - ED.y) * z / ED.z; ED.z = z; ED.all = false; edApply(); }
-function edGo(i) { const e = t.ed, n = e.parts.length; i = Math.max(0, Math.min(n - 1, i)); ED.f = i; ED.pin = -1; edSync(); edFit(i); edQ('.cvs>.sr').textContent = e.at(i + 1, n, e.parts[i]); }
+function edGo(i) { const e = t.ed, n = e.parts.length; i = Math.max(0, Math.min(n - 1, i)); ED.f = i; ED.pin = -1; edSync(); edFit(i); edQ('.cvs>.sr').textContent = e.cases[ED.c].t + '. ' + e.at(i + 1, n, e.parts[i]); }
 function edLayout() {
   const ed = edQ('.ed'); if (!ed || !ed.clientWidth) return; const w = ed.clientWidth / parseFloat(getComputedStyle(ed).fontSize);
   const cv = edQ('.cvs'); ED.nar = w < 62; ED.por = w < 36; ed.classList.toggle('nar', ED.nar); ed.classList.toggle('por', ED.por); ED.col = !ED.por && cv.clientHeight > cv.clientWidth * 1.15; ed.classList.toggle('col', ED.col); if (!ED.nar) ED.sheet = '';
@@ -1238,6 +1249,7 @@ function edAct(a, v) {
   let foc = '';
   if ((a === 'case' || a === 'frame') && ED.sheet) { foc = `.so[data-v=${ED.sheet}]`; ED.sheet = ''; }
   if (a === 'case') { ED.c = v; ED.f = 0; ED.pin = -1; ED.all = false; render('work'); edQ(foc || `[data-ed=case][data-v=${v}]`).focus({ preventScroll: true }); return; }
+  if (a === 'nextc') { ED.c = v; ED.f = 0; ED.pin = -1; ED.all = false; render('work'); edGo(0); edQ('.ed').focus({ preventScroll: true }); return; }
   if (a === 'frame') edGo(+v); else if (a === 'prev') edGo(ED.f - 1); else if (a === 'next') edGo(ED.f + 1);
   else if (a === 'fit') edFit(); else if (a === 'zin') edZoom(ED.z * 1.25); else if (a === 'zout') edZoom(ED.z / 1.25);
   else if (a === 'com') { ED.com = !ED.com; ED.pin = -1; edSync(); }
@@ -1257,6 +1269,7 @@ function edKey(e) {
   if (e.target.matches('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key;
   if (k === 'Escape') { if (ED.sheet) edSheet(ED.sheet); else if (ED.pin >= 0) { const b = edQ(`.pin>button[data-v="${ED.pin}"]`); ED.pin = -1; edSync(); if (b) b.focus({ preventScroll: true }); } else if (ED.pres) edPres(false); else return; e.stopPropagation(); }
   else if (k === 'ArrowRight' || k === 'ArrowLeft') { edGo(ED.f + (k === 'ArrowRight' ? 1 : -1)); e.preventDefault(); }
+  else if ((k === 'ArrowDown' || k === 'ArrowUp') && edPan(k === 'ArrowDown' ? -80 : 80)) e.preventDefault();
   else if (k === '+' || k === '=') edZoom(ED.z * 1.25); else if (k === '-') edZoom(ED.z / 1.25); else if (k === '0') edFit();
 }
 const edUse = () => { if (!ED.used) { ED.used = true; edQ('.cvs').classList.add('used'); } edWake(); };
@@ -1265,36 +1278,45 @@ const edWake = () => { ED.idle = performance.now(); const c = ED.cur; if (c) c.c
 function edCursor() {
   const c = ED.cur, fr = edQA('.fr')[ED.f]; if (!c || !fr) return;
   if (rm || (api && api.paused) || ED.pres || document.hidden || performance.now() - ED.idle < 6000) { c.classList.remove('on'); return; }
-  const pts = [[16, 30], ...(ED.pp || []).filter(n => n && n[2] === ED.f).map(n => [n[0] + 1, n[1] + 1]), [74, 62], [38, 84]], p = pts[ED.ci++ % pts.length];
+  const pts = fr.querySelector('.md') ? [[70, 24], [82, 58], [68, 80]] : [[6, 102.5], [78, 102.5], [24, 102.5]], /* sobre la imagen o bajo el marco, nunca sobre el texto */ p = pts[ED.ci++ % pts.length];
   c.style.transform = `translate(${fr.offsetLeft + fr.offsetWidth * p[0] / 100}px,${fr.offsetTop + fr.offsetHeight * p[1] / 100}px) scale(${1 / ED.z})`; c.classList.add('on');
 }
 // arrastrar, pellizcar y rueda. La pantalla va pegada al monitor con una escala k: los píxeles del puntero se dividen por k
 function edBind(cv) {
   const pts = new Map(), K = () => cv.getBoundingClientRect().width / cv.offsetWidth || 1; let st = null, tap = { t: 0, i: -2 };
-  const base = () => { const [a, b] = [...pts.values()]; st = { x: a[0], y: a[1], ox: ED.x, oy: ED.y, mv: st ? st.mv : false, i: st ? st.i : -1, d: b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0, z: ED.z }; };
+  const W = { t: 0, a: 0, acc: 0, done: 0 };
+  const base = () => { const [a, b] = [...pts.values()]; st = { t: performance.now(), x: a[0], y: a[1], ox: ED.x, oy: ED.y, mv: st ? st.mv : false, i: st ? st.i : -1, d: b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0, z: ED.z }; };
   cv.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button,a,.etb,.pop,.cmb')) return; try { cv.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, [e.clientX, e.clientY]); const fr = e.target.closest('.fr'); if (pts.size === 1) st = null; base(); if (pts.size === 1) st.i = fr ? +fr.dataset.i : -1; else st.mv = true; });
   cv.addEventListener('pointermove', e => {
     if (!st || !pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); const k = K(), [a, b] = [...pts.values()];
     if (b) { const r = cv.getBoundingClientRect(); if (st.d) edZoom(st.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / st.d, ((a[0] + b[0]) / 2 - r.left) / k, ((a[1] + b[1]) / 2 - r.top) / k); return; }
     const dx = (a[0] - st.x) / k, dy = (a[1] - st.y) / k; if (!st.mv && Math.hypot(dx, dy) < 5) return;
-    st.mv = true; ED.used = true; cv.classList.add('drag', 'used'); ED.x = st.ox + dx; ED.y = st.oy + dy; ED.all = false; edApply();
+    st.mv = true; ED.used = true; cv.classList.add('drag', 'used'); st.dx = dx;
+    if (edZm()) { ED.x = st.ox + dx; ED.y = st.oy + dy; edApply(); return; }
+    st.ax ??= Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y'; if (st.ax === 'y') { edPan(st.oy + dy - ED.y); return; }
+    ED.x = st.ox + dx * ((dx > 0 ? ED.f === 0 : ED.f === edQA('.fr').length - 1) ? .25 : 1); edApply(false, true); // el marco sigue al dedo; en los extremos cede un poco y vuelve
   });
   const up = e => {
-    if (!st || !pts.delete(e.pointerId)) return; if (pts.size) { base(); return; } cv.classList.remove('drag'); const s = st, now = performance.now(); st = null; if (s.mv || e.type === 'pointercancel') return;
+    if (!st || !pts.delete(e.pointerId)) return; if (pts.size) { base(); return; } cv.classList.remove('drag'); const s = st, now = performance.now(); st = null;
+    if (s.ax === 'x') { const d = Math.abs(s.dx); if (e.type === 'pointerup' && (d > Math.min(90, cv.clientWidth * .18) || (d > 24 && d / (now - s.t) > .5))) edGo(ED.f - Math.sign(s.dx)); else { ED.x = s.ox; edApply(true); } return; }
+    if (s.mv || e.type === 'pointercancel') return;
     if (s.i < 0) { if (ED.pin >= 0 || ED.sheet) { ED.pin = -1; ED.sheet = ''; edSync(); } }
-    else if (tap.i === s.i && now - tap.t < 380) edGo(s.i); else if (s.i !== ED.f || ED.pin >= 0) { ED.f = s.i; ED.pin = -1; edSync(); }
+    else if (tap.i === s.i && now - tap.t < 380) edGo(s.i); else if (s.i !== ED.f && !ED.all) edGo(s.i); else if (s.i !== ED.f || ED.pin >= 0) { ED.f = s.i; ED.pin = -1; edSync(); }
     tap = { t: now, i: s.i };
   };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('wheel', e => {
     if (e.target.closest('.pop')) return; e.preventDefault(); const k = K(), r = cv.getBoundingClientRect(); ED.used = true; cv.classList.add('used');
     if (e.ctrlKey || e.metaKey) edZoom(ED.z * Math.exp(-e.deltaY * (Math.abs(e.deltaY) < 50 ? .01 : .0022)), (e.clientX - r.left) / k, (e.clientY - r.top) / k);
-    else { ED.x -= e.deltaX / k; ED.y -= e.deltaY / k; ED.all = false; edApply(); }
+    else if (edZm()) { ED.x -= e.deltaX / k; ED.y -= e.deltaY / k; edApply(); }
+    else { const u = e.deltaMode ? 16 : 1, dx = e.deltaX * u, dy = e.deltaY * u, ver = Math.abs(dy) >= Math.abs(dx), d = ver ? dy : dx, a = Math.abs(d), now = performance.now(); if (now - W.t > 180) W.acc = W.done = 0;
+      const again = W.done && now - W.done > 600 && a >= 50 && a >= W.a; W.t = now; W.a = a; // un marco por gesto: la inercia del panel táctil, que va a menos, no cuenta como otro
+      if (ver && edPan(-dy / k)) { W.done = now; W.acc = 0; return; } if (W.done && !again) return; W.acc += d; if (Math.abs(W.acc) < 30) return; W.acc = 0; W.done = now; edGo(ED.f + Math.sign(d)); }
   }, { passive: false });
 }
 function edMount() {
   const el = S.work.el, cv = edQ('.cvs'); ED.cur = edQ('.cur');
-  if (!ED.ro) { ED.ro = new ResizeObserver(edLayout); el.addEventListener('keydown', edKey); el.addEventListener('pointermove', edWake); el.addEventListener('pointerdown', edUse); el.addEventListener('keydown', edUse, true); setInterval(edCursor, 2300); }
+  if (!ED.ro) { ED.ro = new ResizeObserver(edLayout); el.addEventListener('keydown', edKey); el.addEventListener('pointermove', edWake); el.addEventListener('pointerdown', edUse); el.addEventListener('focusin', e => { const f = e.target.closest('.fr'); if (!f || !e.target.matches(':focus-visible')) return; edQ('.cvs').scrollTo(0, 0); if (+f.dataset.i !== ED.f) edGo(+f.dataset.i); }); /* con Tab, el marco que recibe el foco pasa a ser el actual */ el.addEventListener('keydown', edUse, true); setInterval(edCursor, 2300); }
   ED.ro.disconnect(); ED.ro.observe(cv); edBind(cv); edLayout(); edSync();
 }
 document.fonts.ready.then(() => S.work.el && edLayout());
@@ -1323,10 +1345,13 @@ const clockS = () => clock().replace(/^0|\s.*$/g, ''); // hora como en la barra 
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 /* celular: contestador de guion fijo (sin IA). La conversación se guarda por claves para poder cambiar de idioma */
 const WA = 'https://wa.me/573213734355', CHAT = [{ k: 'hi', h: '' }]; let cBusy = false;
+// los dos PDF del CV, con el del idioma activo destacado (contestador y mosaico)
+const cvA = (c, on) => ['es', 'en'].map(l => `<a class="${c}${l === lang ? on : ''}" href="cv/${l}.pdf" download="Alejandro Siatoya - CV - ${l.toUpperCase()}.pdf" aria-label="${t.ab.cvA(t.ab[l])}">${l.toUpperCase()} · PDF</a>`).join('');
+document.addEventListener('click', e => { if (e.target.closest('a[download]')) toast(t.toast.cv); });
 const cBtn = k => ({ call: `<a class="cb p" target="_blank" rel="noopener" href="${WA}">${t.c.wa}</a><a class="cb" href="tel:+573213734355">${t.call}</a><a class="cb" href="mailto:${MAIL}">${t.mail}</a>`,
-  cv: `<button class="cb p" data-go="about">${t.c.toAbout}</button><a class="cb" target="_blank" rel="noopener" href="${LI}">${t.c.li}</a>`, sent: `<a class="cb" target="_blank" rel="noopener" href="${WA}">${t.c.wa}</a>` })[k] || '';
+  cv: `${cvA('cb', ' p')}<a class="cb" target="_blank" rel="noopener" href="${LI}">${t.c.li}</a>`, project: `<a class="cb p" target="_blank" rel="noopener" href="${WA}">${t.c.wa}</a>`, sent: `<a class="cb" target="_blank" rel="noopener" href="${WA}">${t.c.wa}</a>` })[k] || '';
 function cLog(typing) { const l = S.phone.el.querySelector('.chat'), c = t.c; CHAT[0].h = CHAT[0].h || new Date();
-  l.innerHTML = `<p class="day mono">${c.today}</p>` + CHAT.map(m => m.me ? `<p class="bub me">${c.q[m.k]}<span class="tm mono"> ${clock(m.h)}<svg viewBox="0 0 22 12" role="img" aria-label="${c.read}"><path d="M1 6.5l4 4L13.5 1.5M8 9.5l1 1L18.5 1.5"/></svg></span></p>` : `<div class="bub">${c.a[m.k]}<span class="tm mono"> ${clock(m.h)}</span>${m.k === 'call' ? [[TEL, t.copyTel], [MAIL, t.copyMail]].map(d => `<p class="dat">${d[0]}<button class="cpi" data-copy="${d[0]}" aria-label="${d[1]}">${svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>')}</button></p>`).join('') : ''}${cBtn(m.k) && `<div class="cbs">${cBtn(m.k)}</div>`}</div>`).join('') + (typing ? '<p class="bub typ" aria-hidden="true"><i></i><i></i><i></i></p>' : '');
+  l.innerHTML = `<p class="day mono">${c.today}</p>` + CHAT.map(m => m.me ? `<p class="bub me">${c.q[m.k]}<span class="tm mono"> ${clock(m.h)}<svg viewBox="0 0 22 12" role="img" aria-label="${c.read}"><path d="M1 6.5l4 4L13.5 1.5M8 9.5l1 1L18.5 1.5"/></svg></span></p>` : `<div class="bub">${c.a[m.k]}<span class="tm mono"> ${clock(m.h)}</span>${m.k === 'call' || m.k === 'hi' ? [[TEL, t.copyTel], [MAIL, t.copyMail]].map(d => `<p class="dat">${d[0]}<button class="cpi" data-copy="${d[0]}" aria-label="${d[1]}">${svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>')}</button></p>`).join('') : ''}${cBtn(m.k) && `<div class="cbs">${cBtn(m.k)}</div>`}</div>`).join('') + (typing ? '<p class="bub typ" aria-hidden="true"><i></i><i></i><i></i></p>' : '');
   l.scrollTop = l.scrollHeight; }
 function cAsk(k) { if (cBusy) return; cBusy = true; CHAT.push({ me: 1, k, h: new Date() }); cLog(true); setTimeout(() => { cBusy = false; CHAT.push({ k, h: new Date() }); cLog(); }, rm || (api && api.paused) ? 0 : 700); }
 // fichas: dos filas si caben; si no, una fila que se desplaza con rueda, arrastre de mouse, dedo y flechas
@@ -1343,7 +1368,7 @@ function chipRow(q, rows) { let x0 = null, moved = false;
   q.addEventListener('click', e => { const a = e.target.closest('.ar'); if (a) { e.stopPropagation(); q.scrollBy({ left: (a.classList.contains('r') ? 1 : -1) * q.clientWidth * .7, behavior: rm ? 'auto' : 'smooth' }); } else if (moved) { moved = false; e.stopPropagation(); } }, true); // soltar un arrastre no es pulsar una ficha
   q.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], b = d && e.target.closest('button'); const n = b && (d > 0 ? b.nextElementSibling : b.previousElementSibling); if (n && !n.classList.contains('ar')) { e.preventDefault(); n.focus(); n.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } };
   fit(); return fit; }
-function cChips() { const q = S.phone.el.querySelector('.qs'); if (q) cChips.fit = chipRow(q, () => 2); }
+function cChips() { const q = S.phone.el.querySelector('.qs'); if (q) cChips.fit = chipRow(q, () => 3); }
 console.assert(['es', 'en'].every(l => Object.keys(TX[l].c.q).every(k => TX[l].c.a[k] && TX[l].c.qs[k])), 'contestador: cada pregunta tiene respuesta en ES y EN');
 /* monitor derecho: mosaico de "Sobre mí"; cada pieza abre una hoja con el detalle */
 let abOpen = '';
@@ -1351,19 +1376,19 @@ function abHTML() { const a = t.ab, p = a.p, pc = (k, i, h) => `<button class="p
   return `<div class="mos" ${abOpen ? 'inert' : ''}>${pc('hero', 0, `<span class="mg">${p.hero[1]}</span><small>${p.hero[2]}</small>`)}${pc('now', 1, `<b>${p.now[1]}</b><small>${p.now[2]}</small><span class="st">${p.now[3]}</span>`)}${pc('place', 2, `<span class="clk">${clock()}</span><small>${p.place[1]}</small>`)}
     ${pc('path', 3, `<span class="tln">${p.path[1].map(x => `<span><i>${x[0]}</i><b>${x[1]}</b><small>${x[2]}</small></span>`).join('')}</span>`)}${pc('figs', 4, p.figs[1].map(x => `<span><b>${x[0]}</b><small>${x[1]}</small></span>`).join(''))}${pc('edu', 5, `<b>${p.edu[1]}</b><small>${p.edu[2]}</small>`)}
     ${pc('tools', 6, `<span class="tg">${p.tools[1].map(x => `<i>${x}</i>`).join('')}</span>`)}${pc('lang', 7, `<span class="lv">${p.lang[1].map(x => `<span>${x[0]}<b>${x[1]}</b></span>`).join('')}</span>`)}
-    <div class="pc p-cv" style="--i:8"><span class="pk">${a.cvL}</span><div>${['es', 'en'].map(l => `<a class="btn${l === lang ? ' a' : ''}" href="cv/${l}.pdf" download="Alejandro Siatoya - CV - ${l.toUpperCase()}.pdf" aria-label="${a.cvA(a[l])}">${l.toUpperCase()} · PDF</a>`).join('')}</div></div></div>` +
+    <div class="pc p-cv" style="--i:8"><span class="pk">${a.cvL}</span><div>${cvA('btn', ' a')}</div></div></div>` +
     (abOpen ? `<button class="scm" data-ab="" tabindex="-1" aria-label="${a.close}"></button><div class="sht" role="dialog" aria-modal="true" aria-labelledby="shh"><header><h2 id="shh">${p[abOpen][0]}</h2><button data-ab="" aria-label="${a.close}">${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header><div class="shb">${a.d[abOpen]}</div></div>` : ''); }
-function abSet(k) { const was = abOpen, el = S.about.el; abOpen = k; render('about'); (el.querySelector(k ? '.sht header button' : `[data-ab="${was}"]`) || el.querySelector('.win')).focus({ preventScroll: true }); }
+function abSet(k) { const was = abOpen, el = S.about.el, y = el.querySelector('.win').scrollTop; abOpen = k; render('about'); el.querySelector('.win').scrollTop = y; (el.querySelector(k ? '.sht header button' : `[data-ab="${was}"]`) || el.querySelector('.win')).focus({ preventScroll: true }); }
 console.assert(['es', 'en'].every(l => Object.keys(TX[l].ab.p).every(k => TX[l].ab.d[k])), 'mosaico: cada pieza tiene su detalle en ES y EN');
 const langSel = () => `<span class="lng" role="group" aria-label="${t.langL}">${['es', 'en'].map(l => `<button data-lang="${l}" lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</span>`;
-// dock: primero la app de esta pantalla; después, accesos que vuelan a los otros dispositivos
-const dockB = (s, own) => Object.entries(APPS).filter(([, v]) => (v[2] === s) === own).map(([k, v]) => { const [n, w] = t.apps[k]; return `<button data-go="${k}" data-l="${own ? n : n + ' · ' + w}" aria-label="${own ? n : t.goTo(n, w)}" aria-current="${own}" style="--g:${v[1]}">${svg(v[0])}</button>`; }).join('');
+// dock: las mismas apps en el mismo orden en todas las pantallas, con su nombre debajo
+const dockB = s => Object.entries(APPS).map(([k, v]) => { const [n, w] = t.apps[k], own = v[2] === s; return `<button data-go="${k}" aria-label="${own ? n : t.goTo(n, w)}" aria-current="${own}"><i style="--g:${v[1]}">${svg(v[0])}</i>${n}</button>`; }).join('');
 function render(s) {
   const st = S[s];
   if (s === 'phone') { const c = t.c; st.el.innerHTML = `<div class="phx" tabindex="-1" aria-label="${t.nav.contact}">
     <div class="cw"><div class="wall">${topo}</div>
       <header class="phh"><div class="pst" aria-hidden="true"><b class="clk" data-s="1">${clockS()}</b><i class="isl"></i><span><svg viewBox="0 0 18 12"><rect y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 17 12"><path d="M8.5 2.6c2.4 0 4.6.9 6.3 2.5l1.1-1.2A10.800 10.800 0 008.500.900C5.600.900 3 2 1.100 3.900l1.100 1.200a9.100 9.100 0 016.300-2.500zm0 3.500c1.400 0 2.700.5 3.700 1.400l1.200-1.200a7.200 7.200 0 00-9.800 0l1.200 1.200c1-.9 2.300-1.400 3.700-1.400zm0 3.400L6.300 11.700 8.500 14l2.200-2.300z" transform="translate(0 -2)"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2.2"/><path d="M25 4v4c.9-.3 1.500-1.100 1.500-2S25.900 4.300 25 4z" opacity=".5"/></svg></span></div>
-        <div class="phr"><button class="cbk" data-home aria-label="${t.back}">${svg(edIc.prev)}</button><span class="av" aria-hidden="true">AS</span>${langSel()}</div>
+        <div class="phr"><button class="cbk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span>${t.desk}</span></button><span class="av" aria-hidden="true">AS</span>${langSel()}</div>
         <h2>Alejandro Siatoya</h2><small>${c.sub}</small></header>
       <div class="chat" role="log" aria-live="polite" aria-label="${c.log}" tabindex="0"></div></div>
     <div class="qs" role="group" aria-label="${c.quickL}">${Object.entries(c.qs).map(([k, v]) => `<button data-q="${k}">${v}</button>`).join('')}</div>
@@ -1375,7 +1400,7 @@ function render(s) {
   st.el.innerHTML = `<div class="wall">${topo}</div><p class="geo mono">Laguna de Guatavita · 4°58′ N, 73°46′ O</p>
     ${p.ed || p.ide ? '' : `<div class="mbar"><span class="logo">sia</span><b>${t.apps[s][0]}</b><span class="ctx">${p.ctx()}</span><span class="clk mono">${clockB()}</span>${langSel()}<button data-home>${t.back}</button></div>`}
     ${p.ed || p.ide ? `<section class="win ${p.ed ? 'ed' : 'ide'}" tabindex="-1" aria-label="${p.t()}">${p.html()}</section>` : p.mo ? `<section class="win mo" tabindex="-1" aria-label="${p.t()}">${p.html()}</section>` : `<section class="win${st.max ? ' max' : ''}" tabindex="-1" aria-label="${p.t()}"><header class="tb"><div class="lights"><button class="r" data-home aria-label="${t.closeW}"></button><button class="y" data-home aria-label="${t.minW}"></button><button class="g" data-max aria-label="${t.maxW}"></button></div><span class="tt">${p.t()}</span></header><div class="body ${p.cls || ''}">${p.html()}</div></section>`}
-    <nav class="dock" aria-label="${t.devices}">${dockB(s, true)}<hr>${dockB(s, false)}<hr><button data-home data-l="${t.desk}" aria-label="${t.back}" style="--g:linear-gradient(160deg,#c9bfa9,#a59a82);--k:#16242a">${svg('<path d="M3 11h18M6 11v8M18 11v8M9 11V6h6v5"/>')}</button></nav>`;
+    <nav class="dock" aria-label="${t.devices}">${dockB(s)}<hr><button data-home aria-label="${t.back}"><i style="--g:linear-gradient(160deg,#c9bfa9,#a59a82);--k:#16242a">${svg('<path d="M3 11h18M6 11v8M18 11v8M9 11V6h6v5"/>')}</i>${t.desk}</button></nav>`;
   if (p.ed) edMount();
 }
 for (const s in S) {
