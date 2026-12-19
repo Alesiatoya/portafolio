@@ -287,6 +287,8 @@ body.app .top{display:none}
 .por .tx .kk{margin-bottom:0}
 .fk{display:none}.por .tx:has(.fk)>p:not(.kk){order:2}.por .fk{order:1;display:grid;padding:.7em 0;border-block:1px solid color-mix(in srgb,var(--pink) 18%,transparent);font-size:.8em}.por .fk dt{color:var(--pmute)}.por .fk dd{padding:0;background:none;color:var(--pink)}
 .por .frb .btn{min-height:calc(44px/var(--z))}
+/* 16 px siempre libres sobre la barra y un fundido encima: el texto no la toca y se nota que el marco sigue */
+.por:not(.pres) .cvs::after{content:"";position:absolute;inset:auto 0 0;height:calc(.9em + 54px + 16px + 22px);background:linear-gradient(transparent,var(--cv) 22px);z-index:3;pointer-events:none}
 /* cabecera en dos filas: las acciones arriba y el nombre del caso entero debajo */
 .por .ebar{flex-wrap:wrap;align-content:center;row-gap:0}.por .ebar .bk{margin-right:auto;padding:0 .5em 0 .2em}.por .ebar .fn{order:9;flex:0 0 100%;margin:0;padding:0 .6em 2px;font-size:15px;line-height:24px}.scr.full .ed.por:not(.pres){grid-template-rows:84px minmax(0,1fr)}.por .ebar .eb{min-height:44px}
 .por:not(.pres) .etb{max-width:calc(100% - 12px);padding:4px;gap:0}.por:not(.pres) .etb button{min-width:44px;height:44px;padding:0}.por:not(.pres) .etb .lbl{min-width:0;padding:0 2px;white-space:nowrap}.por:not(.pres) .etb hr{margin:0 2px}
@@ -839,7 +841,7 @@ const TX = {
     chordN: ['Sol', 'Re', 'Mi menor', 'Do'],
     // editor de diseño del monitor izquierdo (ESPEC §29.2). notes: [marco, elemento comentado (selector dentro del marco), texto]
     ed: {
-      file: 'Portafolio · Alejandro Siatoya', pages: 'Páginas', layers: 'Capas', design: 'Diseño', notes: 'Comentarios', present: 'Presentar', share: 'Hablemos', nextP: n => `Siguiente proyecto: ${n}`, exit: 'Salir de la presentación', exitS: 'Salir', prevN: 'Anterior', nextN: 'Siguiente', tools: 'Herramientas del lienzo', prevF: 'Marco anterior', nextF: 'Marco siguiente', fit: 'Ajustar a pantalla', zin: 'Acercar', zout: 'Alejar', frameL: 'Marco', name: 'Nombre', size: 'Medidas', sheet: 'Ficha del caso', vars: 'Variables', fill: 'Relleno', why: 'por qué', you: 'Tú', collab: 'En este archivo: Alejandro, Zoe y tú', hint: 'Rueda o flechas para avanzar · Ctrl + rueda para acercar', hintT: 'Desliza para avanzar · pellizca para acercar', cta: 'Quiero algo así', closeS: 'Cerrar', pagesLayers: 'Proyectos',
+      file: 'Portafolio · Alejandro Siatoya', layers: 'Capas', design: 'Diseño', notes: 'Comentarios', present: 'Presentar', share: 'Hablemos', nextP: n => `Siguiente proyecto: ${n}`, exit: 'Salir de la presentación', exitS: 'Salir', prevN: 'Anterior', nextN: 'Siguiente', tools: 'Herramientas del lienzo', prevF: 'Marco anterior', nextF: 'Marco siguiente', fit: 'Ajustar a pantalla', zin: 'Acercar', zout: 'Alejar', frameL: 'Marco', name: 'Nombre', size: 'Medidas', sheet: 'Ficha del caso', vars: 'Variables', fill: 'Relleno', why: 'por qué', you: 'Tú', collab: 'En este archivo: Alejandro, Zoe y tú', hint: 'Rueda o flechas para avanzar · Ctrl + rueda para acercar', hintT: 'Desliza para avanzar · pellizca para acercar', cta: 'Quiero algo así', closeS: 'Cerrar', pagesLayers: 'Proyectos',
       noteN: n => `Comentario ${n}`, noteC: n => n > 1 ? `${n} comentarios` : '1 comentario', at: (i, n, p) => `Marco ${i} de ${n}: ${p}`,
       lab: ['Rol', 'Año', 'Cliente', 'Equipo', 'Plataforma', 'Duración'], parts: ['Contexto', 'Problema', 'Proceso', 'Solución', 'Resultado'],
       cases: {
@@ -909,7 +911,7 @@ const TX = {
       qs: { avail: 'Disponibilidad', remote: 'Remoto o reubicación', contract: 'Contrato', english: 'Inglés', project: 'Tengo un proyecto', cv: 'Ver CV', call: 'Agendar llamada' },
       q: { avail: '¿Estás disponible?', remote: '¿Remoto o reubicación?', contract: '¿Qué tipo de contrato?', english: '¿Cómo va tu inglés?', project: 'Tengo un proyecto. ¿En qué me puedes ayudar?', cv: '¿Puedo ver tu CV?', call: '¿Agendamos una llamada?' },
       a: {
-        hi: '<p>Hola. Este chat responde solo, con lo que más me preguntan cuando hay una vacante.</p><p>Elige una pregunta, o escribe abajo: tu mensaje se abre en WhatsApp y ahí contesto yo.</p>',
+        hi: '<p>Hola. Este chat responde solo las preguntas más frecuentes.</p><p>Elige una pregunta, o escribe abajo: tu mensaje se abre en WhatsApp y ahí contesto yo.</p>',
         avail: '<p>Sí. Hoy trabajo a tiempo completo en Nexura y escucho ofertas de diseño de producto.</p><p>Aparte, tomo un proyecto freelance por trimestre.</p>',
         remote: '<p>Trabajo en remoto desde Sesquilé, cerca de Bogotá (GMT−5).</p><p>Busco remoto o híbrido, y me reubicaría por el rol adecuado.</p>',
         contract: '<p>Tiempo completo, como empleado o como contratista.</p><p>Freelance: por proyecto, con alcance cerrado.</p>',
@@ -978,7 +980,7 @@ const TX = {
       chord: n => `${n} chord. Play it again: there are four.`, chords: 'G, D, E minor and C. Those four cover half the radio.', noAudio: "I'm a musician too. This browser didn't let the guitar play.", all: `${TOTAL} of ${TOTAL}. Now you know my desk. Shall we talk?`, party: `↑↑↓↓←→←→BA · Party mode. Secret ${TOTAL + 1} of ${TOTAL}.`, cv: 'CV downloaded', copied: 'Copied: ' },
     chordN: ['G', 'D', 'E minor', 'C'],
     ed: {
-      file: 'Portfolio · Alejandro Siatoya', pages: 'Pages', layers: 'Layers', design: 'Design', notes: 'Comments', present: 'Present', share: "Let's talk", nextP: n => `Next project: ${n}`, exit: 'Exit presentation', exitS: 'Exit', prevN: 'Previous', nextN: 'Next', tools: 'Canvas tools', prevF: 'Previous frame', nextF: 'Next frame', fit: 'Zoom to fit', zin: 'Zoom in', zout: 'Zoom out', frameL: 'Frame', name: 'Name', size: 'Size', sheet: 'Case file', vars: 'Variables', fill: 'Fill', why: 'why', you: 'You', collab: 'In this file: Alejandro, Zoe and you', hint: 'Scroll or use arrows to move on · Ctrl + wheel to zoom', hintT: 'Swipe to move on · pinch to zoom', cta: 'I want something like this', closeS: 'Close', pagesLayers: 'My work',
+      file: 'Portfolio · Alejandro Siatoya', layers: 'Layers', design: 'Design', notes: 'Comments', present: 'Present', share: "Let's talk", nextP: n => `Next project: ${n}`, exit: 'Exit presentation', exitS: 'Exit', prevN: 'Previous', nextN: 'Next', tools: 'Canvas tools', prevF: 'Previous frame', nextF: 'Next frame', fit: 'Zoom to fit', zin: 'Zoom in', zout: 'Zoom out', frameL: 'Frame', name: 'Name', size: 'Size', sheet: 'Case file', vars: 'Variables', fill: 'Fill', why: 'why', you: 'You', collab: 'In this file: Alejandro, Zoe and you', hint: 'Scroll or use arrows to move on · Ctrl + wheel to zoom', hintT: 'Swipe to move on · pinch to zoom', cta: 'I want something like this', closeS: 'Close', pagesLayers: 'My work',
       noteN: n => `Comment ${n}`, noteC: n => n > 1 ? `${n} comments` : '1 comment', at: (i, n, p) => `Frame ${i} of ${n}: ${p}`,
       lab: ['Role', 'Year', 'Client', 'Team', 'Platform', 'Duration'], parts: ['Context', 'Problem', 'Process', 'Solution', 'Result'],
       cases: {
@@ -1048,7 +1050,7 @@ const TX = {
       qs: { avail: 'Availability', remote: 'Remote or relocation', contract: 'Contract', english: 'English', project: 'I have a project', cv: 'See CV', call: 'Book a call' },
       q: { avail: 'Are you available?', remote: 'Remote or relocation?', contract: 'What kind of contract?', english: "How's your English?", project: 'I have a project. What can you help me with?', cv: 'Can I see your CV?', call: 'Can we book a call?' },
       a: {
-        hi: '<p>Hi. This chat answers on its own, with what I get asked most when there is an opening.</p><p>Pick a question, or type below: your message opens in WhatsApp and I answer there.</p>',
+        hi: '<p>Hi. This chat answers the most common questions on its own.</p><p>Pick a question, or type below: your message opens in WhatsApp and I answer there.</p>',
         avail: '<p>Yes. I work full-time at Nexura today and I am open to product design offers.</p><p>On the side, I take one freelance project per quarter.</p>',
         remote: '<p>I work remotely from Sesquilé, near Bogotá (GMT−5).</p><p>I am looking for remote or hybrid, and I would relocate for the right role.</p>',
         contract: '<p>Full-time, as an employee or as a contractor.</p><p>Freelance: per project, with a fixed scope.</p>',
@@ -1177,7 +1179,7 @@ function edHTML() {
   return `<header class="ebar"><div class="lights" aria-hidden="true"><button class="r" tabindex="-1" data-home></button><button class="y" tabindex="-1" data-home></button><button class="g" tabindex="-1" data-ed="pres"></button></div>
       <p class="fn"><span class="ff">${e.file} / </span><b>${k.t}</b></p><div class="avs" role="img" aria-label="${e.collab}"><span class="me">AS</span><span>${$('zav').innerHTML}</span><span class="u">${e.you}</span></div>
       <button class="eb pb" data-ed="pres" aria-label="${e.present}">${svg(edIc.play)}<span>${e.present}</span></button><button class="eb a" data-go="contact" aria-label="${e.share}: ${t.goTo(...t.apps.contact)}">${e.share}</button><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.desk}</span></button></header>
-    <nav class="epl" aria-label="${e.pagesLayers}">${head(e.pagesLayers, 'l')}<h2 class="eh">${e.pages}<small>${CASES.length}</small></h2>
+    <nav class="epl" aria-label="${e.pagesLayers}">${head(e.pagesLayers, 'l')}<h2 class="eh">${e.pagesLayers}<small>${CASES.length}</small></h2>
       ${CASES.map(c => `<button class="erow" data-ed="case" data-v="${c}" aria-current="${c === ED.c}" style="--pc:${PROJ[c].c}"><i class="dot"></i><span>${e.cases[c].t}<small>${e.cases[c].s}</small></span></button>`).join('')}
       <hr class="esep"><h2 class="eh">${e.layers}<small>${k.t}</small></h2>
       ${e.parts.map((p, i) => { const n = k.notes.filter(x => x[0] === i).length; return `<button class="erow ly" data-ed="frame" data-v="${i}">${svg(edIc.frame)}<span>${p}</span>${n ? `<span class="n" title="${e.noteC(n)}">${svg(edIc.com)}<span class="sr">${e.noteC(n)}</span><span aria-hidden="true">${n}</span></span>` : ''}</button>`; }).join('')}</nav>
