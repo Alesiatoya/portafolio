@@ -47,12 +47,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 .booting .top,.booting .intro{opacity:0}.uiin .top>*,.uiin .intro>*{animation:uiIn .7s cubic-bezier(.22,1,.36,1) both}@keyframes uiIn{from{opacity:0;transform:translateY(6px)}}
 .uiin .top>:nth-child(2),.uiin .intro>:nth-child(1){animation-delay:80ms}.uiin .top>:nth-child(3),.uiin .intro>:nth-child(2){animation-delay:160ms}.uiin .top>:nth-child(4),.uiin .intro>:nth-child(3){animation-delay:240ms}.uiin .top>:nth-child(5){animation-delay:320ms}.uiin .top>:nth-child(6){animation-delay:400ms}.uiin .top>:nth-child(n+7){animation-delay:480ms}
 .intro{position:fixed;left:max(4vw,18px);bottom:max(4vh,18px);max-width:min(580px,calc(100vw - 36px));z-index:4;transition:opacity .4s;pointer-events:none}
-.intro h1{margin:0;font-family:var(--disp);font-size:clamp(28px,3.2vw,46px);font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
-.intro p{margin:14px 0 0;color:var(--mute);max-width:44ch}
-.intro .count{margin-top:16px;color:var(--mute);max-width:none}.nw{white-space:nowrap}
+.intro h1{margin:10px 0 0;font-family:var(--disp);font-size:clamp(25px,2.5vw,38px);font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.intro p{margin:12px 0 0;color:var(--mute);max-width:54ch}.intro .nm{margin:0;color:var(--ink);font-weight:500;max-width:none;display:flex;flex-wrap:wrap;gap:0 .6em}.nm b{font-weight:700}
+.ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.intro button{pointer-events:auto}.ex{display:inline-flex;align-items:center;gap:.45em;background:var(--acc);border-color:var(--acc);color:var(--accink)}.ex:hover{border-color:var(--ink)}.ex:focus-visible{outline-color:var(--ink)}
+.lk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;margin-bottom:-12px;color:var(--mute);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}.lk:hover{color:var(--ink)}.lk:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+body:not(.fnd) :is(.count,.bcnt){display:none}body:not(.fnd) .zones{border-right:0}.intro .count{margin-top:12px;color:var(--mute);max-width:none}.nw{white-space:nowrap}
 h1,h2,h3,h4{text-wrap:balance}p,li,dd{text-wrap:pretty}
 .count b{color:var(--acct)}
-body.in .intro{opacity:0}
+body.in .intro,.pilled .intro{opacity:0;visibility:hidden}.intro{transition:opacity .4s,visibility .4s}
+.mb{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* etiquetas fijas de lo principal y puntos de Pistas: HTML proyectado desde la escena en cada cuadro (marks) */
+.tags{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.tags.on{opacity:1;visibility:visible}
+.tag{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;height:34px;padding:0 13px;display:flex;align-items:center;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.tag::before{content:"";position:absolute;inset:-5px 0}.tag::after{content:"";position:absolute;left:var(--px,50%);top:-4px;width:12px;height:12px;margin-left:-6px;rotate:45deg;background:inherit;border-radius:2px}.tag.sd::after{left:auto;right:-3px;top:11px}
+.tag.st{background:var(--acc);color:var(--accink)}.tag:hover{filter:brightness(1.1)}.tag:focus-visible{outline:3px solid var(--acc);outline-offset:3px}.tag.st:focus-visible{outline-color:var(--ink)}
+.tags.on .tag.st:not(.dn){animation:tagP 1.3s ease-in-out .4s 2}@keyframes tagP{50%{scale:1.06;box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 30%,transparent)}}
+.pts{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.pts.on{opacity:1;visibility:visible}
+.pts i{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #15262c,0 0 0 4px #f1e9da}
+.pts i::after{content:"";position:absolute;left:5px;top:6px;width:2px;height:var(--ln,0);background:#f1e9da}
+.pts span{z-index:1;position:absolute;left:0;top:0;padding:2px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;white-space:nowrap}
 .tip{position:fixed;z-index:6;pointer-events:none;transform:translate(14px,14px);padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:13px;opacity:0;white-space:nowrap}
 .tip.on{opacity:1;transition:opacity .15s}
 /* drawer menu */
@@ -466,7 +479,7 @@ dialog.zoe::backdrop{background:transparent}
 .lng button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 .mbar .lng{background:none;backdrop-filter:none;margin-left:.9em}.mbar .lng button{min-height:0;padding:.2em .7em;font-size:.92em;border-radius:0}
 .menu{overflow-y:auto}.mtop{display:flex;justify-content:space-between;align-items:center}
-.menu h2:not(:first-of-type){margin-top:22px}
+.menu h3{margin:16px 0 0;font-size:13px;font-weight:600;color:var(--mute)}.menu,#menuM,#menuD{grid-template-columns:minmax(0,1fr)}#menuM,#menuD{display:grid;gap:2px}.mset{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.menu .mset .pill{padding:0 14px;font-size:14px}#menuD h2{margin:22px 0 0}.mtop{margin-bottom:14px;gap:8px}
 .menu button.item.s{font-family:inherit;font-size:16px;font-weight:600;letter-spacing:0;padding:11px 0}
 .ld{position:fixed;right:18px;bottom:18px;z-index:5;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--sur) 92%,transparent);font-size:12px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;pointer-events:none}.ld.on{opacity:1;visibility:visible}
 @media(max-width:600px){.mbar .clk,.mbar .ctx{display:none}.mbar .lng{margin-left:auto}}
@@ -492,23 +505,24 @@ dialog.zoom{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;mar
 @media(max-width:760px){.top .hide-s{display:none}}
 /* todo lo que flota sobre la escena usa los mismos márgenes (ESPEC §29.27) */
 :root{--gutter:18px;--gl:max(var(--gutter),env(safe-area-inset-left));--gr:max(var(--gutter),env(safe-area-inset-right));--gb:calc(16px + env(safe-area-inset-bottom))}
-.zones,.pillb,.zhint,.bbar{display:none}
+.zones,.zhint{display:none}
+.bbar{display:flex;align-items:center;position:fixed;z-index:4;left:max(4vw,18px);bottom:max(4vh,18px);transform:translateY(8px);max-width:calc(100vw - var(--gl) - var(--gr));border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s cubic-bezier(.22,1,.36,1),visibility .3s}
+.pilled .bbar{opacity:1;visibility:visible;transform:none}
+.pillb{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-family:var(--disp);font-size:13px;font-weight:700;letter-spacing:-.02em;color:var(--ink);cursor:pointer}.pillb:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.bcnt{flex:none;padding:0 14px 0 11px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}.bcnt b{color:var(--acct)}
+body.in .bbar,.booting .bbar{opacity:0!important;visibility:hidden!important}
 .toast{cursor:pointer;display:flex;gap:10px;align-items:baseline;text-align:left}.toast::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;translate:0 -1px}
 @media(max-width:767px) and (orientation:portrait){
 :root{--gutter:14px}
 .intro,.cap{left:var(--gl);right:var(--gr);bottom:var(--gb);max-width:none;padding:20px 20px 22px;transform-origin:0 100%;transition:opacity .3s,transform .3s cubic-bezier(.22,1,.36,1),visibility .3s}
 .cap{bottom:var(--gb);max-height:calc(52dvh - var(--gb));overflow-y:auto}.intro::before,.cap::before{inset:0}
-.pilled .intro{opacity:0;transform:translateY(10px) scale(.94)}
-.bbar{display:flex;align-items:center;position:fixed;z-index:4;left:50%;bottom:var(--gb);transform:translate(-50%,8px);max-width:calc(100vw - var(--gl) - var(--gr));border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s cubic-bezier(.22,1,.36,1),visibility .3s}
-.pilled .bbar{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.pillb{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-family:var(--disp);font-size:13px;font-weight:700;letter-spacing:-.02em;color:var(--ink);cursor:pointer}.pillb:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.pilled .intro{transform:translateY(10px) scale(.94)}
+.bbar{bottom:var(--gb)}.ld{top:74px;bottom:auto}.intro h1{font-size:24px;margin-top:6px}.intro p{font-size:15px;line-height:1.45;margin-top:8px}.ways{margin-top:14px}.ways .pill{flex:1 1 auto;justify-content:center;text-align:center}.ways .ex{flex-basis:100%}
+.bbar{left:50%;transform:translate(-50%,8px)}.pilled .bbar{transform:translate(-50%,0)}
 .zones{display:flex;border-left:1px solid var(--line);border-right:1px solid var(--line)}
-.bcnt{flex:none;padding:0 14px 0 11px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}.bcnt b{color:var(--acct)}
 .zones button{all:unset;box-sizing:border-box;min-height:44px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;display:grid;place-items:center;white-space:nowrap}.zones button[aria-current=true]{background:var(--ink);color:var(--bg)}.zones button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .zhint{display:flex;align-items:center;gap:10px;position:fixed;z-index:4;left:50%;top:84px;transform:translateX(-50%);margin:0;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .3s,visibility .3s}
-@media(max-width:380px){.nm{white-space:normal}}
 .zhint::before{content:"";width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;animation:zsw 1.8s cubic-bezier(.45,0,.55,1) infinite}@keyframes zsw{0%,15%{transform:translateX(7px);opacity:0}30%{opacity:1}75%{transform:translateX(-7px);opacity:1}100%{transform:translateX(-7px);opacity:0}}
-.swiped .zhint,body.in .zhint,body.in .bbar,.booting .zhint,.booting .bbar{opacity:0;visibility:hidden}
 .toast{left:var(--gl);right:var(--gr);bottom:calc(var(--gb) + 58px);transform:none;max-width:none}body.in .toast{bottom:var(--gb)}
 dialog.zoe{inset:auto var(--gr) var(--gb) var(--gl);width:auto;height:min(60dvh,calc(100dvh - 120px));border-radius:22px;border-width:1px}
 }
@@ -526,16 +540,12 @@ button:active,.pill:active{scale:.97;filter:brightness(1.1);transition:scale .12
 .cap>.mono,.ch+h2,.cap #capB{display:none}
 .cap::after{content:"";display:block;position:sticky;bottom:0;height:44px;margin:-24px -20px 0;background:linear-gradient(transparent,var(--bg));pointer-events:none;transition:opacity .2s}.cap.end::after{opacity:0}
 }
-.ex,.sm{display:none}
 @media(prefers-reduced-motion:reduce){button:active,.pill:active{scale:1}}
 @media(max-width:767px) and (orientation:portrait){
-.intro .sd{display:none}.intro .sm{display:block}.pilled .intro{visibility:hidden}
-.ex{display:inline-flex;align-items:center;gap:.45em;margin-top:16px;pointer-events:auto;cursor:pointer;background:var(--acc);border-color:var(--acc);color:var(--accink);font-family:inherit}.ex:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-body:not(.booting) .ex{animation:exP 1.1s ease-in-out 6s 1}@keyframes exP{50%{scale:1.05;box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 22%,transparent)}}
-.zhint{top:auto;bottom:calc(var(--gb) + 58px);opacity:0;visibility:hidden}.pilled:not(.swiped):not(.in):not(.booting) .zhint{opacity:1;visibility:visible}body:has(.toast.on) .zhint{opacity:0}
+.zhint{top:auto;bottom:calc(var(--gb) + 58px);opacity:0;visibility:hidden}.zh:not(.swiped):not(.in) .zhint{opacity:1;visibility:visible}body:has(.toast.on) .zhint{opacity:0}
 dialog.zoe{bottom:calc(var(--gb) + var(--kb,0px));height:min(60dvh,calc(100dvh - 120px),calc(100dvh - var(--kb,0px) - 28px))}
 }
-@media(prefers-reduced-motion:reduce){body:not(.booting) .ex{animation:none}}
+@media(prefers-reduced-motion:reduce){.tags.on .tag.st{animation:none!important}}
 /* fichas del chat de Zoe: en el flujo, sin partirse; si piden más de dos filas pasan a una sola que se desliza */
 .zoe .qs{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;padding:8px 14px 10px}.zoe .qs button{flex:none;white-space:nowrap}
 /* fila de fichas con desplazamiento (ESPEC §29.34): solo cuando no caben en filas; flechas con su degradado en el lado que esconde contenido */
@@ -567,17 +577,15 @@ dialog.zoe{bottom:calc(var(--gb) + var(--kb,0px));height:min(60dvh,calc(100dvh -
 
 <div class="top">
   <span id="lngTop"></span>
-  <button class="pill hide-s" id="hints"></button>
-  <button class="pill hide-s" id="mode" aria-pressed="false"></button>
-  <button class="pill hide-s" id="pause" aria-pressed="false"></button>
   <button class="pill hide-s" data-snd aria-pressed="false"></button>
-  <button class="pill" id="menuB" aria-expanded="false" aria-controls="menu"></button>
+  <button class="pill mb" id="menuB" aria-expanded="false" aria-controls="menu"></button>
 </div>
 
 <div class="intro" id="intro"></div>
+<div class="tags" id="tags"></div><div class="pts" id="pts" aria-hidden="true"></div>
 <div class="bbar"><button class="pillb" id="pill">AS</button><nav class="zones" id="zones"></nav><span class="bcnt" id="bcnt" role="img"></span></div><p class="zhint" id="zhint" aria-hidden="true"></p>
 
-<nav class="menu" id="menu"></nav>
+<nav class="menu" id="menu"><div id="menuM"></div><div class="mset"><button class="pill" id="hints"></button><button class="pill" id="mode" aria-pressed="false"></button><button class="pill" id="pause" aria-pressed="false"></button></div><div id="menuD"></div></nav>
 
 <div class="cap" id="cap"></div>
 <p class="ld mono" id="ld" role="status"></p>
@@ -666,14 +674,14 @@ function place(id) {
 <script type="text/plain" id="src-idiomas">// #0
 const TX = {
   es: {
-    explore: 'Explorar el escritorio',
+    see: 'Ver proyectos',
     zones: ['Repisa', 'Escritorio', 'Ventana'],
     yourTime: 'tu hora',
     foundL: n => `${n} de ${TOTAL} descubiertos`, // #1
     goTo: (n, w) => `Ir a ${n}, en el ${w}`,
   },
   en: {
-    explore: 'Explore the desk',
+    see: 'See my work',
     zones: ['Shelf', 'Desk', 'Window'],
     yourTime: 'your time',
     foundL: n => `${n} of ${TOTAL} found`,
@@ -687,7 +695,7 @@ function setLang(l) {
   lang = l; t = TX[l];
   try {
     localStorage.setItem('lang', l);
-    history.replaceState(null, '', '#' + l); // #3
+    history.replaceState(history.state, '', '#' + l); // #3
   } catch {}
   chrome();
   document.dispatchEvent(new Event('lang'));
@@ -799,7 +807,7 @@ let mute = false, gameOn = false, bootGo = () => {}; try { mute = localStorage.g
 const sndUI = () => document.querySelectorAll('[data-snd]').forEach(b => { b.textContent = mute ? t.unmute : t.mute; b.setAttribute('aria-pressed', mute); });
 document.addEventListener('click', e => { if (!e.target.closest('[data-snd]')) return; mute = !mute; try { localStorage.setItem('mute', mute ? '1' : '0'); } catch {} sndUI(); document.dispatchEvent(new Event('mute')); });
 const found = new Set(), TOTAL = 21; // 19 de antes + la caricia de Zoe + el minijuego
-const discover = id => { if (found.has(id)) return; found.add(id); $('cnt').textContent = $('cntP').textContent = found.size; $('bcnt').setAttribute('aria-label', t.foundL(found.size)); if (found.size === TOTAL) setTimeout(() => toast(t.toast.all), 3200); };
+const discover = id => { if (found.has(id)) return; found.add(id); document.body.classList.add('fnd'); $('cnt').textContent = $('cntP').textContent = found.size; $('bcnt').setAttribute('aria-label', t.foundL(found.size)); if (found.size === TOTAL) setTimeout(() => toast(t.toast.all), 3200); };
 
 /* ---------- textos: un solo diccionario, español e inglés (ESPEC §14) ---------- */
 const MAIL = 'alesiatoya1999@gmail.com', TEL = '+57 321 373 4355', LI = 'https://www.linkedin.com/in/alesiatoya/';
@@ -808,17 +816,17 @@ const mdoc = c => `<h2>${c.h}</h2><p>${c.p}</p><ol>${c.s.map(x => `<li><b>${x[0]
 const TX = {
   es: {
     loading: (a, b) => `Cargando modelos ${a} de ${b}`, title: 'Escritorio de Alejandro', scene: 'Escena 3D: escritorio con dos monitores, portátil, teclado y objetos personales. Todo su contenido está también en el menú.', nogl: 'Tu navegador no pudo iniciar la escena 3D. Usa el menú para ver el contenido.',
-    hints: 'Pistas', day: 'Modo día', night: 'Modo noche', pause: 'Pausar movimiento', resume: 'Reanudar movimiento', menu: 'Menú', close: 'Cerrar', langL: 'Idioma', shortcuts: 'Accesos directos', onDesk: 'En el escritorio', back: 'Volver al escritorio',
-    h1: 'Diseño productos para industrias reguladas, y los llevo a producción.', sub: 'Estás en mi escritorio. Haz clic en lo que quieras, o usa el menú para ir directo.', found: `de ${TOTAL} descubiertos`,
+    hints: 'Pistas', day: 'Modo día', night: 'Modo noche', pause: 'Pausar movimiento', resume: 'Reanudar movimiento', menu: 'Menú', close: 'Cerrar', langL: 'Idioma', mainL: 'Lo principal', onDesk: 'En el escritorio', back: 'Volver al escritorio',
+    h1: 'Diseño productos para industrias reguladas, y los llevo a producción.', sub: 'Diseño apps y sitios web para servicios financieros y entidades públicas, del diagnóstico al código.', see: 'Ver proyectos', tags: { work: 'Proyectos', about: 'Sobre mí y CV', contact: 'Contacto' }, start: 'Empieza aquí', found: `de ${TOTAL} descubiertos`,
     cork: { t: 'Cómo trabajo, de principio a fin', w: 'Trabajo con: negocio · usuarios · desarrollo · QA', d: 'Entregable', h: 'Trabajas directo con quien diseña y construye.', p: 'Un solo responsable desde la auditoría hasta el código. Seis fases, siempre en este orden:',
       s: [['Entender', 'Escucho al negocio y a los usuarios, y reviso los datos y el producto actual.', 'diagnóstico con hallazgos priorizados'], ['Definir', 'Acordamos qué problema resolver primero y cómo sabremos que funcionó.', 'objetivos, métricas y mapa de flujos'], ['Bocetar', 'Exploro soluciones rápido, en wireframes, antes de invertir en el diseño final.', 'wireframes navegables'],
         ['Diseñar', 'Llevo la solución a pantallas finales sobre un sistema de diseño, accesible desde el inicio.', 'pantallas, componentes y guía de uso'], ['Probar', 'Lo pruebo con personas y reviso la accesibilidad; corrijo lo que no se entiende.', 'hallazgos y versión corregida'], ['Construir y medir', 'Lo llevo a código junto a desarrollo, con apoyo de agentes de IA, acompaño el lanzamiento y miro si cumplió el objetivo.', 'producto en producción y sus métricas']] },
     dip: ['Máster de Formación Permanente en Diseño Web Multidispositivo: UX/UI', 'Universidad Internacional de Valencia (VIU) y ESdesign, Escuela Superior de Diseño de Barcelona', '60 ECTS · finalizado en abril de 2026'],
-    dipV: 'Ver diploma', yourTime: 'tu hora', explore: 'Explorar el escritorio', subM: 'Desliza para recorrer el escritorio y toca lo que quieras, o usa el menú.', zones: ['Repisa', 'Escritorio', 'Ventana'], zonesL: 'Zonas del escritorio', showIntro: 'Ver presentación', foundL: n => `${n} de ${TOTAL} descubiertos`, moreQ: 'Más preguntas', swipe: 'Desliza para recorrer el escritorio', ofW: 'de',
+    dipV: 'Ver diploma', yourTime: 'tu hora', explore: 'O explora el escritorio a tu ritmo', zones: ['Repisa', 'Escritorio', 'Ventana'], zonesL: 'Zonas del escritorio', showIntro: 'Ver presentación', foundL: n => `${n} de ${TOTAL} descubiertos`, moreQ: 'Más preguntas', swipe: 'Desliza para recorrer el escritorio', ofW: 'de',
     capH: 'Hecho en fieltro, a mano.', capP: 'Este cuadro vive al lado de mis monitores. Me recuerda para quién vale la pena hacer las cosas bien.',
-    hintsT: 'Prueba con las pantallas, el teclado, el cuadro, el corcho, el diploma, las figuras, los capibaras, el globo, la repisa, las gafas, la guitarra, los audífonos, la lámpara y quien duerme bajo el escritorio. Y hay un código que todo jugador conoce.',
-    nav: { work: 'Trabajo', about: 'Sobre mí y CV', code: 'Diseño a código · Freelance', contact: 'Contacto', frame: 'El cuadro', cork: 'El corcho: cómo trabajo', dipl: 'El diploma del máster', zoe: 'Zoe' },
-    obj: { work: 'Trabajo: los casos', about: 'Sobre mí y CV', code: 'Diseño a código · Freelance', phone: 'El teléfono: contacto', frame: 'El cuadro', cork: 'El corcho: cómo trabajo', dipl: 'El diploma del máster', zoe: 'Zoe: pregúntale por mí', keys: 'Teclado: cambia el color', lamp: 'Lámpara luna: día o noche', phones: 'Audífonos: música zen', guitar: 'La guitarra: tócala', figs: 'Las figuras: sables', capys: 'Los capibaras', sphere: 'El globo', plane: 'El avión: A380', rocket: 'LEGO Artemis: cuenta regresiva', pad: 'El control: juega', glasses: 'Mis gafas' },
+    pts: { code: 'Portátil', frame: 'Cuadro', cork: 'Corcho', dipl: 'Diploma', zoe: 'Zoe', keys: 'Teclado', lamp: 'Lámpara', phones: 'Audífonos', guitar: 'Guitarra', figs: 'Figuras', capys: 'Capibaras', sphere: 'Globo', plane: 'Avión', rocket: 'Artemis', pad: 'Control', glasses: 'Gafas' }, // nombres cortos de Pistas
+    nav: { work: 'Proyectos', about: 'Sobre mí y CV', code: 'Cómo trabajo', contact: 'Contacto', frame: 'El cuadro', cork: 'El corcho: cómo trabajo', dipl: 'El diploma del máster', zoe: 'Zoe' },
+    obj: { work: 'Proyectos: los casos', about: 'Sobre mí y CV', code: 'Diseño a código · Freelance', phone: 'El teléfono: contacto', frame: 'El cuadro', cork: 'El corcho: cómo trabajo', dipl: 'El diploma del máster', zoe: 'Zoe: pregúntale por mí', keys: 'Teclado: cambia el color', lamp: 'Lámpara luna: día o noche', phones: 'Audífonos: música zen', guitar: 'La guitarra: tócala', figs: 'Las figuras: sables', capys: 'Los capibaras', sphere: 'El globo', plane: 'El avión: A380', rocket: 'LEGO Artemis: cuenta regresiva', pad: 'El control: juega', glasses: 'Mis gafas' },
     mute: 'Silenciar', unmute: 'Activar sonido',
     boot: { slow: 'Casi listo, la conexión va lenta…', enter: 'Entrar igualmente', label: 'Cargando el escritorio', live: p => `Cargando… ${p} %`, ready: 'Listo', desk: 'Montando el escritorio…', guitar: 'Afinando la guitarra…', zoe: 'Despertando a Zoe…', dipl: 'Colgando el diploma…', scr: 'Encendiendo las pantallas…', night: 'Revisando el pronóstico: tormenta', day: 'Revisando el pronóstico: cielo despejado' },
     game: { title: 'Fuera de la cuadrícula', label: 'Minijuego: un cursor de diseño corre sobre la línea base de una cuadrícula y salta obstáculos. Espacio, flecha arriba, clic o toque para saltar; P pausa; Escape cierra.', how: 'Salta con espacio, clic o toque. En el aire, salta otra vez.', start: 'Jugar', again: 'Otra vez', pause: 'Pausa', resume: 'Seguir', paused: 'En pausa', unit: 'px alineados', best: 'Récord', over: r => `Fuera de la cuadrícula. Récord: ${r} px`, end: (a, r) => `Fin de la partida: ${a} px alineados. Récord: ${r} px.`,
@@ -947,17 +955,17 @@ const TX = {
   },
   en: {
     loading: (a, b) => `Loading models ${a} of ${b}`, title: "Alejandro's desk", scene: '3D scene: a desk with two monitors, a laptop, a keyboard and personal objects. All of its content is also in the menu.', nogl: 'Your browser could not start the 3D scene. Use the menu to see the content.',
-    hints: 'Hints', day: 'Day mode', night: 'Night mode', pause: 'Pause motion', resume: 'Resume motion', menu: 'Menu', close: 'Close', langL: 'Language', shortcuts: 'Shortcuts', onDesk: 'On the desk', back: 'Back to the desk',
-    h1: 'I design products for regulated industries, and I take them to production.', sub: "You're at my desk. Click anything, or use the menu to go straight there.", found: `of ${TOTAL} found`,
+    hints: 'Hints', day: 'Day mode', night: 'Night mode', pause: 'Pause motion', resume: 'Resume motion', menu: 'Menu', close: 'Close', langL: 'Language', mainL: 'Main', onDesk: 'On the desk', back: 'Back to the desk',
+    h1: 'I design products for regulated industries, and I take them to production.', sub: 'I design apps and websites for financial services and public institutions, from diagnosis to code.', see: 'See my work', tags: { work: 'My work', about: 'About & CV', contact: 'Contact' }, start: 'Start here', found: `of ${TOTAL} found`,
     cork: { t: 'How I work, start to finish', w: 'I work with: business · users · development · QA', d: 'Deliverable', h: 'You work directly with the person who designs and builds.', p: 'One person accountable from audit to code. Six phases, always in this order:',
       s: [['Understand', 'I listen to the business and to users, and review the data and the current product.', 'a diagnosis with prioritized findings'], ['Define', "We agree on which problem to solve first and how we'll know it worked.", 'goals, metrics and a flow map'], ['Sketch', 'I explore solutions quickly in wireframes before investing in final design.', 'clickable wireframes'],
         ['Design', 'I turn the solution into final screens on a design system, accessible from the start.', 'screens, components and usage guidelines'], ['Test', "I test it with people and check accessibility; I fix what isn't clear.", 'findings and a corrected version'], ['Build and measure', 'I take it to code with the development team, supported by AI agents, see the launch through and check whether it met the goal.', 'a live product and its metrics']] },
     dip: ["Master's Degree (Lifelong Learning) in Multi-device Web Design: UX/UI", 'Valencian International University (VIU) and ESdesign, Barcelona School of Design', '60 ECTS · completed April 2026'],
-    dipV: 'View diploma', yourTime: 'your time', explore: 'Explore the desk', subM: 'Swipe to look around the desk and tap anything, or use the menu.', zones: ['Shelf', 'Desk', 'Window'], zonesL: 'Desk zones', showIntro: 'Show intro', foundL: n => `${n} of ${TOTAL} found`, moreQ: 'More questions', swipe: 'Swipe to explore the desk', ofW: 'of',
+    dipV: 'View diploma', yourTime: 'your time', explore: 'Or explore the desk at your own pace', zones: ['Shelf', 'Desk', 'Window'], zonesL: 'Desk zones', showIntro: 'Show intro', foundL: n => `${n} of ${TOTAL} found`, moreQ: 'More questions', swipe: 'Swipe to explore the desk', ofW: 'of',
     capH: 'Made of felt, by hand.', capP: "This picture sits next to my monitors. It reminds me who it's worth doing things well for.",
-    hintsT: "Try the screens, the keyboard, the felt picture, the cork board, the diploma, the figures, the capybaras, the globe, the shelf, the glasses, the guitar, the headphones, the lamp and whoever sleeps under the desk. And there's a code every gamer knows.",
-    nav: { work: 'Work', about: 'About & CV', code: 'Design to code · Freelance', contact: 'Contact', frame: 'The felt picture', cork: 'The cork board: how I work', dipl: "The master's diploma", zoe: 'Zoe' },
-    obj: { work: 'Work: the case studies', about: 'About & CV', code: 'Design to code · Freelance', phone: 'The phone: contact', frame: 'The felt picture', cork: 'The cork board: how I work', dipl: "The master's diploma", zoe: 'Zoe: ask her about me', keys: 'Keyboard: change the color', lamp: 'Moon lamp: day or night', phones: 'Headphones: zen music', guitar: 'The guitar: play it', figs: 'The figures: lightsabers', capys: 'The capybaras', sphere: 'The globe', plane: 'The plane: A380', rocket: 'LEGO Artemis: countdown', pad: 'The controller: play', glasses: 'My glasses' },
+    pts: { code: 'Laptop', frame: 'Picture', cork: 'Cork board', dipl: 'Diploma', zoe: 'Zoe', keys: 'Keyboard', lamp: 'Lamp', phones: 'Headphones', guitar: 'Guitar', figs: 'Figures', capys: 'Capybaras', sphere: 'Globe', plane: 'Plane', rocket: 'Artemis', pad: 'Controller', glasses: 'Glasses' },
+    nav: { work: 'My work', about: 'About & CV', code: 'How I work', contact: 'Contact', frame: 'The felt picture', cork: 'The cork board: how I work', dipl: "The master's diploma", zoe: 'Zoe' },
+    obj: { work: 'My work: the case studies', about: 'About & CV', code: 'Design to code · Freelance', phone: 'The phone: contact', frame: 'The felt picture', cork: 'The cork board: how I work', dipl: "The master's diploma", zoe: 'Zoe: ask her about me', keys: 'Keyboard: change the color', lamp: 'Moon lamp: day or night', phones: 'Headphones: zen music', guitar: 'The guitar: play it', figs: 'The figures: lightsabers', capys: 'The capybaras', sphere: 'The globe', plane: 'The plane: A380', rocket: 'LEGO Artemis: countdown', pad: 'The controller: play', glasses: 'My glasses' },
     mute: 'Mute', unmute: 'Unmute',
     boot: { slow: 'Almost there, slow connection…', enter: 'Enter anyway', label: 'Loading the desk', live: p => `Loading… ${p}%`, ready: 'Ready', desk: 'Setting up the desk…', guitar: 'Tuning the guitar…', zoe: 'Waking Zoe up…', dipl: 'Hanging the diploma…', scr: 'Turning the screens on…', night: 'Checking the forecast: storm', day: 'Checking the forecast: clear sky' },
     game: { title: 'Off the grid', label: 'Mini game: a design cursor runs along the baseline of a grid and jumps over obstacles. Space, up arrow, click or tap to jump; P pauses; Escape closes.', how: 'Jump with space, click or tap. In the air, jump again.', start: 'Play', again: 'Again', pause: 'Pause', resume: 'Resume', paused: 'Paused', unit: 'aligned px', best: 'Best', over: r => `Off the grid. Best: ${r} px`, end: (a, r) => `Game over: ${a} aligned px. Best: ${r} px.`,
@@ -1100,7 +1108,7 @@ function ideHTML() {
   const fb = k => `<button data-file="${k}" aria-current="${k === f}">${svg('<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>')}${e.files[k][0]}</button>`;
   const grp = (h, ks) => `<p class="h">${svg('<path d="M3 7h6l2 2h10v10H3z"/>')}${h}</p>${ks.map(fb).join('')}`;
   const seg = (vs, cur, a) => vs.map(k => `<button data-ide="${a}" data-v="${k}" aria-pressed="${k === cur}">${e.vs[k]}</button>`).join('');
-  const stage = { boton: () => `<button class="p-pill${v === 'acc' ? ' acc' : ''}">${t.explore}<span aria-hidden="true">→</span></button>`,
+  const stage = { boton: () => `<button class="p-pill${v === 'acc' ? ' acc' : ''}">${t.see}<span aria-hidden="true">→</span></button>`,
     ficha: () => `<div class="p-qs">${t.z.quick.slice(0, 3).map(q => `<button>${q[1]}</button>`).join('')}</div>`,
     aviso: () => IDE.shut ? `<button class="p-pill" data-ide="shut">${e.again}</button>` : `<button class="p-toast" data-ide="shut">${t.toast.musOn}</button>` };
   const code = `<div class="icd${isCode ? ' wide' : ''}"><p class="itab mono"><b>${e.files[f][0]}</b><span>${e.files[f][1]}</span></p><ol class="cd mono">${(C || isCode) ? src(f, e.cmt[f]).map(l => `<li>${hl(l)}</li>`).join('') : ''}</ol></div>`;
@@ -1394,10 +1402,9 @@ function leave() { if (!active) return; const el = S[active].el; if (active === 
 const menu = $('menu');
 const setMenu = on => { menu.classList.toggle('on', on); $('menuB').setAttribute('aria-expanded', on); $(on ? 'menuX' : 'menuB').focus({ preventScroll: true }); };
 $('menuB').onclick = () => setMenu(true);
-menu.addEventListener('click', e => { const d = e.target.dataset; if (e.target.id === 'menuX') setMenu(false); else if (d.go || d.act) { setMenu(false); if (api && d.act) api.zone(+d.z); if (d.go) go(d.go); else if (api) api.act(d.act); } });
+menu.addEventListener('click', e => { const d = e.target.dataset; if (e.target.id === 'menuX') setMenu(false); else if (d.go || d.act) { setMenu(false); if (api && d.act) api.zone(+d.z); if (d.go === 'code' && IDE.f !== 'metodo') { IDE.f = 'metodo'; render('code'); } if (d.go) go(d.go); else if (api) api.act(d.act); } });
 mobQ.addEventListener('change', () => { chrome(); document.dispatchEvent(new Event('lang')); }); // el evento devuelve la zona marcada
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (menu.classList.contains('on')) setMenu(false); else home(); } });
-$('hints').onclick = () => toast(t.hintsT);
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (SUB.some(x => x[0]())) { e.preventDefault(); closeTop(); } else home(); } });
 
 /* ---------- Zoe: la perra responde por su humano (sin IA: guiones y palabras clave) ---------- */
 const zmatch = (q, z = t.z) => { q = q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return (z.keys.find(k => k[1].test(q)) || ['none'])[0]; };
@@ -1418,18 +1425,24 @@ $('zx').onclick = () => home(); zd.addEventListener('cancel', () => home()); zd.
 /* ---------- idioma y textos fijos de la página ---------- */
 let capId = 'frame'; // qué se lee al acercarse: el cuadro, el corcho o el diploma
 const capHTML = () => `<header class="ch"><b>${capId === 'cork' ? t.ide.files.metodo[1] : capId === 'dipl' ? t.dip[0] : t.capH}</b><button id="capX" aria-label="${t.close}">✕</button></header>` + (capId === 'cork' ? `<p class="mono">${t.ide.files.metodo[1]}</p>${t.docs.metodo}` : capId === 'dipl' ? `<h2>${t.dip[0]}</h2><p>${t.dip[1]} · ${t.dip[2]}</p><button class="pill" id="capV">${t.dipV}</button> ` : `<h2>${t.capH}</h2><p>${t.capP}</p>`) + `<button class="pill" id="capB">${t.back}</button>`;
-const NAV = ['work', 'about', 'code', 'contact', 'frame', 'cork', 'dipl', 'zoe'], TOYS = ['keys', 'lamp', 'phones', 'guitar', 'figs', 'capys', 'sphere', 'plane', 'rocket', 'pad', 'glasses'];
+const NAV = ['work', 'about', 'code', 'contact'], TOYS = ['cork', 'dipl', 'frame', 'zoe', 'keys', 'lamp', 'phones', 'guitar', 'figs', 'capys', 'sphere', 'plane', 'rocket', 'pad', 'glasses'];
 const ZN = { guitar: 0, plane: 0, rocket: 0, pad: 0, dipl: 0, figs: 2, capys: 2, sphere: 2, glasses: 2, lamp: 2, zoe: 2 }; // zona de cada objeto en móvil: 0 repisa, 1 escritorio (por defecto), 2 ventana
+// las tres etiquetas de la escena; hasta abrir la primera pantalla, la de proyectos dice «Empieza aquí»
+let started = false; try { started = !!localStorage.getItem('started'); } catch {}
+function tagsUI() { $('tags').innerHTML = Object.keys(t.tags).map(k => `<button class="tag${k === 'work' && !started ? ' st' : ''}" data-go="${k}">${k === 'work' && !started ? t.start + ' · ' : ''}${t.tags[k]}</button>`).join(''); }
+$('tags').addEventListener('animationend', e => e.target.classList.add('dn'));
+for (const id of ['intro', 'tags']) $(id).addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 function chrome() {
   const h = document.documentElement; h.lang = lang; document.title = t.title; $('gl').setAttribute('aria-label', t.scene); $('nogl').textContent = t.nogl;
   $('hints').textContent = t.hints; $('mode').textContent = h.dataset.mode === 'day' ? t.night : t.day; $('pause').textContent = $('pause').getAttribute('aria-pressed') === 'true' ? t.resume : t.pause; $('menuB').textContent = t.menu; $('lngTop').innerHTML = langSel();
-  $('intro').innerHTML = `<h1>${t.h1}</h1><p class="sd">${t.sub}</p><p class="sm">${t.subM}</p><button class="pill ex" id="explore">${t.explore}<span aria-hidden="true">→</span></button><p class="count"><span class="mono nw"><b id="cnt">${found.size}</b> ${t.found}</span> · <span class="nw nm">Alejandro Siatoya, <span class="nw">Senior Product Designer</span></span></p>`;
+  $('intro').innerHTML = `<p class="nm"><b>Alejandro Siatoya</b> <span class="nw">Senior Product Designer</span></p><h1>${t.h1}</h1><p>${t.sub}</p><div class="ways"><button class="pill ex" data-go="work">${t.see}<span aria-hidden="true">→</span></button><button class="pill" data-go="about">${t.tags.about}</button><button class="pill" data-go="contact">${t.tags.contact}</button></div><button class="lk" id="explore">${t.explore}</button><p class="count mono"><b id="cnt">${found.size}</b> ${t.found}</p>`; tagsUI();
   $('pill').setAttribute('aria-label', t.showIntro); $('bcnt').innerHTML = `<b id="cntP">${found.size}</b>/${TOTAL}`; $('bcnt').setAttribute('aria-label', t.foundL(found.size)); $('zones').setAttribute('aria-label', t.zonesL); $('zones').innerHTML = t.zones.map((z, i) => `<button data-z="${i}" aria-current="${i === 1}">${z}</button>`).join(''); $('zhint').textContent = t.swipe;
-  const item = k => NAV.includes(k) ? `<button class="item" data-go="${k}" data-z="${ZN[k] ?? 1}">${t.nav[k]}</button>` : `<button class="item s" data-act="${k}" data-z="${ZN[k] ?? 1}">${t.obj[k]}</button>`; // en móvil el menú va agrupado por zona
-  menu.setAttribute('aria-label', t.menu); menu.innerHTML = `<div class="mtop">${langSel()}<button class="pill" data-snd></button><button class="pill" id="menuX">${t.close}</button></div>` + (mobQ.matches ? t.zones.map((z, i) => `<h2>${z}</h2>` + [...NAV, ...TOYS].filter(k => (ZN[k] ?? 1) === i).map(item).join('')).join('') : `<h2>${t.shortcuts}</h2>${NAV.map(item).join('')}<h2>${t.onDesk}</h2>${TOYS.map(item).join('')}`);
+  const item = k => t.nav[k] ? `<button class="item${NAV.includes(k) ? '' : ' s'}" data-go="${k}">${t.nav[k]}</button>` : `<button class="item s" data-act="${k}" data-z="${ZN[k] ?? 1}">${t.obj[k]}</button>`; // en móvil el menú va agrupado por zona
+  menu.setAttribute('aria-label', t.menu); $('menuM').innerHTML = `<div class="mtop">${langSel()}<button class="pill" data-snd></button><button class="pill" id="menuX">${t.close}</button></div><h2>${t.mainL}</h2>${NAV.map(item).join('')}`;
+  $('menuD').innerHTML = `<h2>${t.onDesk}</h2>` + (mobQ.matches ? t.zones.map((z, i) => `<h3>${z}</h3>` + TOYS.filter(k => (ZN[k] ?? 1) === i).map(item).join('')).join('') : TOYS.map(item).join(''));
   $('cap').innerHTML = capHTML(); $('zx').textContent = t.close; sndUI();
 }
-function setLang(l) { lang = l; t = TX[l]; try { localStorage.setItem('lang', l); history.replaceState(null, '', '#' + l); } catch {} chrome(); document.dispatchEvent(new Event('lang')); for (const s in S) render(s); zlog.innerHTML = ''; zmet = false; }
+function setLang(l) { lang = l; t = TX[l]; try { localStorage.setItem('lang', l); history.replaceState(history.state, '', '#' + l); } catch {} chrome(); document.dispatchEvent(new Event('lang')); for (const s in S) render(s); zlog.innerHTML = ''; zmet = false; }
 document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === lang) return; const box = b.closest('.top,.menu,.scr'), l = b.dataset.lang; setLang(l); box.querySelector(`[data-lang="${l}"]`).focus({ preventScroll: true }); });
 { let l = { '#en': 'en', '#es': 'es' }[location.hash]; try { l = l || localStorage.getItem('lang'); } catch {} setLang(TX[l] ? l : navigator.language.startsWith('es') ? 'es' : 'en'); }
 
@@ -1467,19 +1480,31 @@ const GM = (() => {
   dl.addEventListener('cancel', e => { e.preventDefault(); close(); }); $('gmX').onclick = close; $('gmP').onclick = pause; $('gmA').onclick = jump; c.addEventListener('pointerdown', e => { e.preventDefault(); jump(); });
   dl.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || (e.key === ' ' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); jump(); } else if (e.key.toLowerCase() === 'p') pause(); });
   addEventListener('resize', () => { if (dl.open) size(); }); document.addEventListener('lang', () => { if (dl.open) ui(); });
-  return { open };
+  return { open, close };
 })();
 
 /* ---------- 3D ---------- */
 let api = null;
+// historial: una entrada por cada cosa abierta. La profundidad sale del estado real (secciones visitadas + capas encima) y hist() iguala el historial a ella, se cierre como se cierre
+const trail = [], SUB = [[() => menu.classList.contains('on'), () => setMenu(false)], [() => dz.open, () => dz.close()], [() => $('game').open, () => GM.close()], [() => ED.sheet, () => edSheet(ED.sheet)], [() => ED.pres, () => edPres(false)], [() => abOpen, () => abSet('')]]; // de arriba abajo
+const depth = () => trail.length + SUB.filter(x => x[0]()).length; let histB = false;
+function closeTop() { const s = SUB.find(x => x[0]()); if (s) { s[1](); return; } trail.pop(); if (trail.length) go(trail.pop()); else home(); }
+function hist() { if (histB) return; try { let h = (history.state || {}).d || 0; const n = depth(); if (h > n) { histB = true; history.go(n - h); } else while (h < n) history.pushState({ d: ++h }, ''); } catch {} }
+addEventListener('popstate', () => { const st = history.state, l = { '#en': 'en', '#es': 'es' }[location.hash];
+  if (!st) { if (l && l !== lang) setLang(l); try { history.replaceState({ d: depth() }, '', '#' + lang); } catch {} return; } // el visitante escribió otro #idioma a mano
+  try { history.replaceState(st, '', '#' + lang); } catch {} // las entradas viejas guardan el idioma de entonces
+  if (histB) histB = false; else while (depth() > st.d) closeTop(); hist(); });
+['click', 'keydown', 'resize'].forEach(n => addEventListener(n, () => setTimeout(hist), true)); ['zoe', 'game', 'zoom'].forEach(i => $(i).addEventListener('close', () => setTimeout(hist)));
+setTimeout(() => { try { history.replaceState({ d: (history.state || {}).d || 0 }, ''); } catch {} hist(); });
 // cada sección vive en un solo dispositivo: ir a ella es volar hasta su pantalla
 function go(app) {
+  if (trail.at(-1) !== app) trail.push(app); setTimeout(hist);
   $('cap').classList.remove('on'); if (zd.open) zd.close();
   if (app === 'zoe') { leave(); discover('zoe'); document.body.classList.add('in'); if (api) api.fly('zoe', zopen); else zopen(); return; }
   if (app === 'frame' || app === 'cork' || app === 'dipl') { leave(); discover(app); capId = app; $('cap').innerHTML = capHTML(); $('cap').scrollTop = 0; $('cap').onscroll(); const on = () => $('cap').classList.add('on'); document.body.classList.add('in'); if (api) api.fly(app, on); else on(); return; }
-  const s = APPS[app][2]; discover(s); if (active === s) return; leave(); document.body.classList.add('in'); if (api) api.fly(s, () => activate(s)); else activate(s);
+  const s = APPS[app][2]; discover(s); if (!started) { started = true; try { localStorage.setItem('started', '1'); } catch {} tagsUI(); } if (active === s) return; leave(); document.body.classList.add('in'); if (api) api.fly(s, () => activate(s)); else activate(s);
 }
-function home() { const f = document.activeElement.closest('.scr,dialog'); leave(); if (zd.open) zd.close(); if (f) $('menuB').focus({ preventScroll: true }); $('cap').classList.remove('on'); document.body.classList.remove('in'); if (api) api.fly('home'); }
+function home() { trail.length = 0; setTimeout(hist); const f = document.activeElement.closest('.scr,dialog,.cap'); leave(); if (zd.open) zd.close(); if (f) $('menuB').focus({ preventScroll: true }); $('cap').classList.remove('on'); document.body.classList.remove('in'); if (api) api.fly('home'); }
 $('cap').onscroll = () => $('cap').classList.toggle('end', $('cap').scrollTop + $('cap').clientHeight > $('cap').scrollHeight - 12);
 $('cap').onclick = e => { if (e.target.id === 'capB' || e.target.id === 'capX') home(); else if (e.target.id === 'capV') dzOpen(); };
 /* ---------- diploma en grande: arrastrar, pellizcar, doble toque o rueda (ESPEC §29.27) ---------- */
@@ -1958,7 +1983,7 @@ if (THREE) try {
   const setZone = z => { zone = Math.max(0, Math.min(2, z)); HOME.p.copy(ZV[zone].p); HOME.t.copy(ZV[zone].t); zonesUI(); if (target !== 'home') return; fly('home'); flyD = .7; if (paused) cv.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' }); }; // con movimiento reducido o en pausa: fundido corto en vez de giro
   const swiped = () => { document.body.classList.add('swiped'); try { localStorage.setItem('swiped', '1'); } catch {} };
   $('zones').onclick = e => { const z = e.target.dataset.z; if (z) { swiped(); setZone(+z); } }; document.addEventListener('lang', zonesUI);
-  $('pill').onclick = () => document.body.classList.remove('pilled'); $('intro').onclick = e => { if (e.target.closest('#explore')) { document.body.classList.add('pilled'); $('pill').focus({ preventScroll: true }); } };
+  $('pill').onclick = () => { document.body.classList.remove('pilled'); setTimeout(() => $('intro').querySelector('.ex').focus({ preventScroll: true }), 60); }; /* el foco espera a que la transición lo haga visible */ $('intro').onclick = e => { if (e.target.closest('#explore')) { document.body.classList.add('pilled'); setTimeout(() => $('pill').focus({ preventScroll: true }), 60); } };
   let lastPT = ''; cv.addEventListener('pointerdown', e => lastPT = e.pointerType);
   cv.addEventListener('pointerdown', e => { if (!mob() || target !== 'home' || e.button) return; document.body.classList.add('pilled'); sw = { x: e.clientX, t: e.timeStamp, dx: 0, on: false }; });
   cv.addEventListener('pointermove', e => { if (!sw || pet.on) return; sw.dx = e.clientX - sw.x; if (!sw.on && Math.abs(sw.dx) > 10) { sw.on = true; swiped(); } if (!sw.on || paused) return;
@@ -2028,6 +2053,32 @@ if (THREE) try {
       : `matrix3d(${(x1 - x0 + g * x1) / W},${(y1 - y0 + g * y1) / W},0,${g / W},${(x3 - x0 + h * x3) / H},${(y3 - y0 + h * y3) / H},0,${h / H},0,0,1,0,${x0},${y0},0,1)`;
   }
   if (location.search.includes('dbg')) window.dbg = { get ZV() { return ZV; }, get Q() { return Q; }, setQ, setZone, look(a) { target = "x"; cur.p.set(a[0], a[1], a[2]); cur.t.set(a[3], a[4], a[5]); ft = 1; }, fly, cam, scene, T, get api() { return api; }, get pet() { return pet; }, bolt: () => bolt(performance.now()), hold: v => flHold = v, get PF() { return PF; }, set PF(v) { PF = v; }, get au() { return { actx, BUS, MIX, live, ambS, master, playA, music }; } }; // solo para pruebas en local
+  // etiquetas, puntos de Pistas y hueco para la tarjeta en móvil: se recolocan en cada cuadro
+  let mkT = 0, mkR = null, mkS = null, ptT = -1, ptL = [], zhT = 0, off = 0; const B = document.body.classList;
+  const px = (x, y, z, m) => { v.set(x, y, z); if (m) m.localToWorld(v); v.project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; };
+  // con la tarjeta abierta en móvil la sala sube lo justo para que los monitores y la mesa queden por encima
+  function lift(dt) { let w = 0; if (mob() && !B.contains('pilled') && target === 'home' && zone === 1) w = Math.max(0, innerHeight * .6 - (innerHeight - $('intro').offsetHeight - 22));
+    off = paused || Math.abs(w - off) < .5 ? w : off + (w - off) * Math.min(1, dt * 7); if (off) cam.setViewOffset(innerWidth, innerHeight, 0, off, innerWidth, innerHeight); else if (cam.view && cam.view.enabled) cam.clearViewOffset(); }
+  function marks(now) {
+    const home0 = target === 'home' && !boot.el && !B.contains('in'), m = mob(), on = home0 && ft > .85 && !(sw && sw.on) && (!m || (zone === 1 && B.contains('pilled'))); $('tags').classList.toggle('on', on);
+    if (on) { const el = [...$('tags').children]; if (!mkS || mkS[0] !== el[0] || now - mkT > 400) { mkT = now; mkS = [el[0], ...el.map(e => e.offsetWidth)]; mkR = B.contains('pilled') ? null : $('intro').getBoundingClientRect(); }
+      const P = ['work', 'about', 'phone'].map((id, i) => { const sc = screens[id], w = mkS[i + 1], sd = i === 2 && !m, [x, y] = sd ? px(-sc.w / 2, sc.h * .38, 0, sc.mesh) : px(0, -sc.h / 2, 0, sc.mesh); return { x, w, sd, l: sd ? x - w - 12 : Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)), y: sd ? y - 17 : i === 2 ? y + 10 : y - 18 }; });
+      P[0].l = Math.max(8, Math.min(P[0].l, P[1].l - P[0].w - 8)); // en pantallas angostas la de proyectos cede hacia la izquierda
+      P.forEach((p, i) => { const e = el[i], c = mkR && p.l < mkR.right + 28 && p.y + 34 > mkR.top - 24; e.classList.toggle('sd', p.sd); e.style.setProperty('--px', Math.max(17, Math.min(p.w - 17, p.x - p.l)) + 'px'); e.style.translate = `${p.l.toFixed(1)}px ${p.y.toFixed(1)}px`; e.style.visibility = c ? 'hidden' : ''; }); }
+    // pista de deslizar: tres segundos y medio después de las etiquetas y una sola vez
+    if (on && m && !B.contains('swiped') && !B.contains('zh')) { zhT ||= now; if (now - zhT > 3500) { B.add('zh'); try { localStorage.setItem('swiped', '1'); } catch {} setTimeout(swiped, 5500); } } else if (!on) zhT = 0;
+    if (ptT < 0) return; if (home0 && ft === 1 && !ptT) { ptT = now; ptL = ptMake(); $('pts').classList.add('on'); } if (ptT && (!home0 || now - ptT > 6000)) { ptOff(); return; }
+    for (const p of ptL) { const [x, y] = px(...p.c); p.d.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`; p.n.style.translate = `${(x + p.dx).toFixed(1)}px ${(y + p.dy).toFixed(1)}px`; }
+  }
+  const ptOff = () => { ptT = -1; $('pts').classList.remove('on'); };
+  // un punto por objeto; el nombre va debajo, encima o a un lado, donde no pise otro nombre ni una etiqueta
+  function ptMake() { const box = $('pts'), used = [...$('tags').children].map(e => e.getBoundingClientRect()).filter(q => q.width && $('tags').classList.contains('on')), L = []; box.innerHTML = '';
+    for (const o of inter) { const name = t.pts[o.userData.id]; if (!name) continue; const c = new T.Box3().setFromObject(o).getCenter(new T.Vector3()).toArray(), [x, y] = px(...c); if (x < 8 || x > innerWidth - 8 || y < 8 || y > innerHeight - 8) continue;
+      const d = document.createElement('i'), n = document.createElement('span'); n.textContent = name; box.append(d, n); const w = n.offsetWidth, h = n.offsetHeight; used.push(new DOMRect(x - 8, y - 8, 16, 16)); L.push({ c, d, n, x, y, w, h }); }
+    for (const p of L) { const { x, y, w, h } = p, opt = [[-w / 2, 12], [-w / 2, -12 - h], [14, -h / 2], [-14 - w, -h / 2], [-w / 2, 34], [-w / 2, -34 - h], [14, 12], [-14 - w, 12], [14, -12 - h], [-14 - w, -12 - h], ...[56, 78, 100, 122].flatMap(k => [[-w / 2, k], [-8, k], [8 - w, k]])].map(([a, b]) => [Math.max(6 - x, Math.min(innerWidth - 6 - w - x, a)), b]);
+      const hit = ([a, b]) => used.some(q => x + a < q.right + 2 && x + a + w > q.left - 2 && y + b < q.bottom + 2 && y + b + h > q.top - 2); const k = opt.find(q => !hit(q)) || opt[0]; p.dx = k[0]; p.dy = k[1]; if (k[1] > 30) p.d.style.setProperty('--ln', k[1] + 'px'); used.push(new DOMRect(x + k[0], y + k[1], w, h)); }
+    return L; }
+  $('hints').onclick = () => { setMenu(false); if (document.body.classList.contains('in')) home(); if (mob()) B.add('pilled'); setTimeout(() => ptT = 0); }; addEventListener('click', () => { if (ptT >= 0) ptOff(); });
   api = { fly, act, zone(z) { if (mob()) { setZone(z); document.body.classList.add('pilled'); } }, get paused() { return paused; }, bark() { playA('ladrido', { pan: .1 }); zoe.userData.bk = 1; }, pet() { pet.auto = performance.now() + 2600; } };
   if (!paused) { cur.p.set(1.5, 2.5, 3.6); cur.t.set(0, 1.0, -.2); } bootGo = () => { if (!paused) { fly('home'); flyD = 2.8 / bootSp; } }; // la primera entrada es más lenta que los vuelos normales // la entrada de cámara espera a que el cargador se retire
   // sonido (ESPEC §29.33): un solo contexto y una sola mezcla. Nada suena al cargar: el ambiente arranca con la primera interacción.
@@ -2097,7 +2148,7 @@ if (THREE) try {
     const dt = Math.min(.05, (now - last) / 1000), cover = (active && S[active].el.classList.contains('full')) || $('zoom').open; last = now; // con una pantalla a pantalla completa o el diploma encima no se dibuja la escena
     fpsN++; if (now - fpsT >= 1000) { const f = fpsN * 1000 / (now - fpsT); fpsN = 0; fpsT = now; window.fpsNow = Math.round(f); fpsLow = f < 30 && !boot.el && !gameOn && !cover ? fpsLow + 1 : 0; if (fpsLow >= 4 && Q > 0) { fpsLow = 0; setQ(Q - 1); } }
     if (ft < 1) { ft = Math.min(1, ft + dt / flyD); if (ft === 1) flyD = 2; const k = ease(ft); cur.p.lerpVectors(from.p, to.p, k); cur.t.lerpVectors(from.t, to.t, k); if (flyD >= 1) cur.p.y += Math.sin(k * Math.PI) * .09 * from.p.distanceTo(to.p); if (ft === 1 && onArrive) { onArrive(); onArrive = null; } }
-    const par = target === 'home' && !paused ? 1 : 0; cam.position.copy(cur.p); cam.position.x += mx * .12 * par; cam.position.y -= my * .06 * par; cam.lookAt(cur.t); bootTick(now);
+    const par = target === 'home' && !paused ? 1 : 0; cam.position.copy(cur.p); cam.position.x += mx * .12 * par; cam.position.y -= my * .06 * par; cam.lookAt(cur.t); lift(dt); bootTick(now);
     for (const o of inter) if (o.userData.b > 0) { o.userData.b = Math.max(0, o.userData.b - dt * 1.6); o.position.y = o.userData.y + Math.sin(o.userData.b * Math.PI) * (o.userData.id === 'rocket' ? .12 : .02); }
     if (L >= 0) { L += dt; if (L < 3) { const n = 3 - Math.floor(L); if (n !== Ln) { Ln = n; toast('LEGO Artemis · T−' + n); } }
       else { if (Ln) { Ln = 0; toast(t.toast.lift); sfx('rocket'); } const u = L - 3, c1 = x => Math.max(0, Math.min(1, x)), back = 1 - ease(c1((u - 3.2) / 1.4)), a = ease(c1(u / 1.6)) * back, b = ease(c1((u - 1.6) / 1.6)) * back, on = u < 3.2;
@@ -2127,7 +2178,7 @@ if (THREE) try {
     if (capys.userData.j > 0) { capys.userData.j -= dt; capys.children.forEach((c, i) => { const u = Math.min(1, Math.max(0, (1.6 - capys.userData.j - i * .25) / 1.1)); c.position.y = Math.abs(Math.sin(u * Math.PI * 2)) * .05; c.rotation.y = Math.sin(u * Math.PI * 2) * .5; }); }
     if (partyT > 0) { partyT -= dt; kT.offset.x -= dt * 1.2; col.setHSL(now / 600 % 1, 1, .55); if (partyT <= 0) col.set(accents[ai]); led.material.color.copy(col); ledL.color.copy(col); }
     if (!paused) for (const b of bulbs) b.material.color.setHex(b.userData.c).multiplyScalar(.55 + .45 * Math.sin(now / 700 + b.userData.ph));
-    scene.updateMatrixWorld(); cam.updateMatrixWorld(); for (const id in S) place(id);
+    scene.updateMatrixWorld(); cam.updateMatrixWorld(); for (const id in S) place(id); if (!cover) marks(now);
     if (!gameOn && !cover) { bootDim(1); R.render(scene, cam); bootDim(0); } requestAnimationFrame(loop);
   })(last);
 } catch (err) { api = null; if (active) S[active].el.classList.add('full'); $('gl').style.display = 'none'; $('nogl').style.display = 'grid'; console.error(err); bootOut(); imgGo(); }
