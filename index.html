@@ -348,23 +348,36 @@ body.app .top{display:none}
 .itm p{margin:0;white-space:pre-wrap}.itm .c{font-weight:700;margin-top:.5em}.itm .c:first-child{margin-top:0}.itm .c::before{content:"$ ";color:var(--mute)}.itm .m{color:var(--mute)}
 .notm .itm{display:none}
 .cd,.itab,.tk,.itm{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
-/* vista previa: tres componentes de nxgov; los tokens llegan en variables desde ideHTML */
-.pv{background:var(--nxgov-fondo);color:#1c2328;border:1px solid var(--line);border-radius:.6em;padding:1.3em 1em;min-height:9em;display:grid;place-items:center;font-size:.86em;line-height:1.45}
-.n-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 1.6em;border-radius:999px;border:2px solid var(--nxgov-primario);background:var(--nxgov-primario);color:var(--nxgov-fondo);font-weight:600}
-.n-btn.sec{background:var(--nxgov-fondo);color:var(--nxgov-primario)}
-.n-fld{display:grid;gap:.4em;width:100%}.n-fld input{box-sizing:border-box;width:100%;min-height:44px;padding:0 .8em;border:1px solid var(--nxgov-primario);border-radius:.4em;background:var(--nxgov-fondo);color:inherit;font:inherit}.n-fld small{font-size:.9em;color:#46555c}
-.n-fld.bad input{border:2px solid var(--nxgov-error)}.n-fld.bad small{color:var(--nxgov-error);font-weight:600}
-.n-al{display:flex;gap:.7em;margin:0;padding:.8em 1em;border-left:4px solid var(--nxgov-primario);background:var(--nxgov-suave)}.n-al svg{flex:none;width:1.4em;height:1.4em;fill:none;stroke:var(--nxgov-primario);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.n-al.err{border-color:var(--nxgov-error)}.n-al.err svg{stroke:var(--nxgov-error)}
-.scr .pv :is(button,input):focus-visible{outline:3px solid var(--nxgov-foco);outline-offset:2px}
+/* demo del portátil: una tarjeta genérica; sus tokens llegan en variables (--d-*) desde dStyle() */
+.pv{background:var(--d-sur);border:1px solid var(--line);border-radius:.6em;padding:1.2em 1em;display:grid;place-items:center}
+.dc{position:relative;box-sizing:border-box;width:100%;max-width:17em;padding:calc(16*var(--u));border-radius:calc(var(--d-r)*var(--u));background:var(--d-card);color:var(--d-tx);border:1px solid color-mix(in srgb,var(--d-tx) 16%,transparent);font-size:calc(var(--d-fs)*var(--u));line-height:1.4;display:grid;gap:.55em}
+.dct{font-family:var(--disp);font-size:1.25em;line-height:1.15}
+.dcb{all:unset;box-sizing:border-box;cursor:pointer;justify-self:start;display:inline-flex;align-items:center;min-height:calc(44*var(--u));padding:0 1.2em;margin-top:.3em;border-radius:calc(var(--d-r)*var(--u));background:var(--d-b);color:#fff;font-weight:600}
+.scr .dcb:focus-visible{outline:3px solid var(--d-tx);outline-offset:2px}
+.ctr{margin:0;display:grid;gap:.35em;justify-items:start;font-size:.78em}.ctr>span{color:var(--mute)}.ctr b{font-size:1.25em}.ctr b::before{content:"✓ "}.ctr b.no::before{content:"✕ "}
+.ctr i,.sw button{background:var(--c)}.ctr i{display:inline-block;width:1em;height:1em;border-radius:.25em;border:1px solid var(--line);vertical-align:-.15em;margin-right:.3em}.ctr code{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--ink)}
+.ctr .btn{font-size:1em;padding:.5em 1em}
+.dmc{display:grid;gap:.75em}.lb{display:grid;gap:.35em;font-size:.76em;font-weight:600}.lb>span{display:flex;justify-content:space-between}.lb output{font-weight:500;color:var(--mute)}.lb .pvc button{font-size:1em}
+.sw{display:flex;flex-wrap:wrap;align-items:center;gap:.5em}.sw button{all:unset;box-sizing:border-box;cursor:pointer;width:2.2em;height:2.2em;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--sur),0 0 0 4px var(--ink)}.sw input{box-sizing:border-box;width:3em;height:2.2em;padding:0;border:1px solid var(--line);border-radius:.45em;background:none;cursor:pointer}
+.lb input[type=range]{width:100%;margin:0;accent-color:var(--acc)}
+.scr .ipv :is(.sw button,.pvc button,input):focus-visible,.scr .isrc:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.idg.dmo .icd{grid-area:2/2}.idg.dmo .ipv{grid-area:2/3/4}.idg.dmo .itm{grid-column:2}
+.cd li.chg{background:color-mix(in srgb,var(--acc) 24%,transparent)}
+.isrc{all:unset;box-sizing:border-box;cursor:pointer;display:none;align-items:center;margin-left:auto;padding:0 .9em;border:1px solid var(--line);border-radius:999px;font-weight:600}
+.rv{display:grid;grid-template-columns:1fr 1fr;gap:1em;max-width:42em}.rv figure{margin:0;display:grid;gap:.5em;align-content:start}.rv figcaption{font-size:.8em;font-weight:700;color:var(--mute)}.rv .pv{align-items:start;height:100%;box-sizing:border-box}
+.dc.bad{padding:calc(12*var(--u))}.dc.bad .dct{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dc.bad .dcb{background:color-mix(in srgb,var(--d-b) 55%,#00c2ff)}
+.dot{position:absolute;width:1.6em;height:1.6em;border-radius:50%;background:var(--acc);color:var(--accink);font:700 .72em/1 var(--sans,inherit);font-style:normal;display:grid;place-items:center}.dot.n1{left:-.8em;top:-.8em}.dot.n2{right:-.8em;bottom:.9em}.dot.n3{right:-.8em;top:.7em}
+.rvl{margin:0;padding-left:1.4em;display:grid;gap:.5em;max-width:64ch}.idoc dd .btn{margin-top:.6em}
 .itr button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .idoc .ej code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}.idoc dl{display:grid;gap:.8em;margin:1em 0}.idoc dt{font-size:.8em;color:var(--mute)}.idoc dd{margin:.1em 0 0}
 .icd.wide{grid-column:2/4}
 .itr .h{display:flex;align-items:center;gap:.4em}
 @container (max-width:52em){.idg{grid-template:var(--bar) auto auto auto auto/minmax(0,1fr);height:auto;min-height:100%;align-content:start}.win.ide{overflow:auto}
   .itr{grid-row:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:.3em;overflow:auto;padding:8px 40px 8px var(--gutter);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.itr .h{display:none}.itr button{white-space:nowrap;flex:none}
-  .ipv{order:1}.icd{order:2;border-right:0;border-top:1px solid var(--line)}.itm{order:3;grid-column:auto;height:auto;padding-bottom:.6em;-webkit-mask-image:none;mask-image:none}.idoc,.icd.wide{grid-column:auto}
+  .ipv{order:1}.icd{order:2;border-right:0;border-top:1px solid var(--line)}.itm{order:3;grid-column:auto;height:auto;padding-bottom:.6em;-webkit-mask-image:none;mask-image:none}.idoc,.icd.wide{grid-column:auto}.idg.dmo :is(.icd,.ipv,.itm){grid-area:auto}.isrc{display:inline-flex;min-height:44px}.icd.dm .itab{align-items:center}.icd.dm:not(.open) .cd{display:none}.rv{grid-template-columns:minmax(0,1fr)}
   .idg .ebar{position:sticky;top:0;z-index:2;background:var(--sur)}.idg .ff,.idg .fl,.idg .ebar .clk,.idg .lights,.idg .bk .lg{display:none}.idg .an{display:inline}.idg .bk{order:-1}}
-.scr.full .itr button,.scr.full .pvc button,.scr.full .tk button,.scr.full .pv button{min-height:44px}
+.scr.full .sw button,.scr.full .sw input{width:44px;height:44px}.scr.full .itr button,.scr.full .pvc button,.scr.full .tk button,.scr.full .pv button{min-height:44px}
 .tk i:not([style]){border-color:transparent}
 .scr.full .eb,.scr.full .erow,.scr.full .cl button{min-height:44px}.scr.full .eb{min-width:44px}
 .scr.full .ebar .eb{position:relative;min-height:0;min-width:32px;height:32px}.scr.full .ebar .eb::after{content:"";position:absolute;inset:-6px 0}.scr.full .ebar .pb{padding:0 8px}
@@ -622,52 +635,6 @@ dialog.zoe{bottom:calc(var(--gb) + var(--kb,0px));height:min(60dvh,calc(100dvh -
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- portátil (ESPEC §29.36): fragmentos del código de este mismo portafolio. Cada «#n» de un comentario se sustituye por t.ide.cmt[archivo][n] -->
-<script type="text/plain" id="src-tokens">// #0
-abstract final class Palette {
-  static const primary300 = Color(0xFF3B58B9);
-  static const primary500 = Color(0xFF19254D);
-  static const secondary300 = Color(0xFFB8A37F);
-  static const secondary100 = Color(0xFFEBE5DB);
-}
-
-abstract final class TextSize {
-  // #1
-  static const min = 12.0;
-}
-
-// #2
-Text(
-  title,
-  style: TextStyle(
-    color: Palette.primary500,
-    fontSize: TextSize.min,
-  ),
-);</script>
-<script type="text/plain" id="src-carga">// #0
-function checkRow(row, today) {
-  const errors = [], warnings = [];
-
-  // #1
-  if (!isEnabled(row.entity)) {
-    errors.push(say('entity', 'notEnabled'));
-  }
-  if (!isPeriod(row.period)) {
-    errors.push(say('period', 'badFormat'));
-  }
-
-  // #2
-  if (isLate(row.period, today)) {
-    warnings.push(say('period', 'late'));
-  }
-
-  const status = errors.length ? 'error'
-    : warnings.length ? 'warning'
-    : 'ready';
-  return { status, errors, warnings };
-}
-
-// #3
-const say = (field, code) => ({ field, ...MESSAGES[code] });</script>
 <script type="text/plain" id="src-pantallas">// #0
 const CS = [[-1, 1], [1, 1], [1, -1], [-1, -1]];
 
@@ -733,57 +700,6 @@ function setLang(l) {
 let l = { '#en': 'en', '#es': 'es' }[location.hash];
 try { l = l || localStorage.getItem('lang'); } catch {}
 setLang(TX[l] ? l : navigator.language.startsWith('es') ? 'es' : 'en');</script>
-<script type="text/plain" id="src-boton">/* #0 */
-.nxgov-boton {
-  min-height: 44px;
-  padding: 0 24px;
-  border: 2px solid var(--nxgov-primario);
-  border-radius: 999px;
-  background: var(--nxgov-primario);
-  color: var(--nxgov-fondo);
-}
-.nxgov-boton--secundario {
-  background: var(--nxgov-fondo);
-  color: var(--nxgov-primario);
-}
-/* #1 */
-.nxgov-boton:focus-visible {
-  outline: 3px solid var(--nxgov-foco);
-  outline-offset: 2px;
-}</script>
-<script type="text/plain" id="src-campo">/* #0 */
-.nxgov-campo {
-  display: grid;
-  gap: 6px;
-}
-.nxgov-campo__control {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--nxgov-primario);
-  border-radius: 6px;
-}
-/* #1 */
-.nxgov-campo--error .nxgov-campo__control {
-  border: 2px solid var(--nxgov-error);
-}
-.nxgov-campo--error .nxgov-campo__ayuda {
-  color: var(--nxgov-error);
-}</script>
-<script type="text/plain" id="src-aviso">/* #0 */
-.nxgov-aviso {
-  display: flex;
-  gap: 12px;
-  padding: 12px 16px;
-  border-left: 4px solid var(--nxgov-primario);
-  background: var(--nxgov-suave);
-}
-/* #1 */
-.nxgov-aviso--error {
-  border-color: var(--nxgov-error);
-}
-.nxgov-aviso--error .nxgov-aviso__icono {
-  color: var(--nxgov-error);
-}</script>
 <script type="module">
 let THREE = null, GLTFLoader = null, Meshopt = null; try { THREE = await import('three'); ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')); ({ MeshoptDecoder: Meshopt } = await import('three/addons/libs/meshopt_decoder.module.js')); } catch (e) { console.error(e); }
 {
@@ -918,26 +834,19 @@ const TX = {
             { t: 'Semillas de Apego', k: 'Programa social', h: 'Un tema delicado, contado con calidez.', p: 'Programa de la Universidad de los Andes para familias en entornos afectados por la violencia. Diseñé su primer sitio.', l: ['<b>Ilustraciones, no fotos.</b> Para no exponer a las familias.', '<b>El impacto, en cifras.</b> Y una línea de tiempo por etapas.'], a: [['semillasdeapego.org', 'https://semillasdeapego.org/']], alt: 'Semillas de Apego: portada y página con ilustraciones de familias' }],
           notes: [[1, '.dl li:nth-child(1)', 'Fue mi primer proyecto en Contra. «Enviar a otra dirección» y «¿Es regalo?» van plegados para no alargar el formulario.'], [3, '.dl li:nth-child(1)', 'El sitio es bilingüe y la navegación, corta: Home, Quiénes somos, Etapas e Investigación.']] } } },
     codeT: 'Código', codeDir: 'diseno-a-codigo', aboutFile: 'perfil.md', geo: 'Laguna de Guatavita · 4°58′ N, 73°46′ O',
-    ide: { proj: 'diseno-a-codigo', tree: 'Archivos', prevL: 'Vista previa', tokL: 'Tokens que usa', termL: 'Terminal: comprobaciones de JCC Digital', termT: 'Mostrar u ocultar la terminal', copyTok: 'Copiar', variant: 'Variante',
-      files: { como: ['como-trabajo.md', 'Del diseño al código'], reglas: ['reglas-de-diseno.md', 'La regla que sigue todo el código'], tokens: ['tokens.dart', 'De variables de Figma a Dart'], agentes: ['quien-hace-que.md', 'Quién hace qué'], roles: ['roles.md', 'Cuatro roles por componente'], boton: ['boton.css', 'Botón'], campo: ['campo.css', 'Campo de formulario'], aviso: ['aviso.css', 'Aviso'], nombres: ['nombres.md', 'Un prefijo para convivir'], carga: ['carga-masiva.js', 'Revisar una fila del archivo'], qa: ['qa.md', 'Revisión contra Figma'], pantallas: ['pantallas.js', 'El HTML pegado a cada pantalla 3D'], idiomas: ['idiomas.js', 'Diccionario de idiomas'] },
-      vs: { pri: 'Primario', sec: 'Secundario', ok: 'Normal', bad: 'Con error', info: 'Información', err: 'Error' },
-      demo: { btn: 'Continuar', lab: 'Valor declarado', okV: '4.231.000', okH: 'Escribe el valor sin puntos ni comas.', badV: '4.231.00a', badH: 'Usa solo números. Por ejemplo: 4231000.', info: 'Revisa los datos antes de firmar.', err: 'Hay 2 filas con errores. Corrígelas o continúa con las demás.' },
-      hint: { boton: 'Recórrelo con Tab: el foco siempre se ve.', campo: 'El error se dice con texto, no solo con color, y explica cómo corregirlo.', aviso: 'Cada aviso lleva ícono y texto: el color no es la única señal.' },
-      cmt: { tokens: ['Cada variable de Figma tiene su igual en Dart, con el mismo nombre.', 'Ningún texto baja de aquí; lo comprueban las pruebas.', 'En una pantalla se usa el nombre, nunca el valor.'],
-        carga: ['Una fila con error no detiene la carga: se marca y las demás siguen.', 'Un error impide generar esa declaración.', 'Una advertencia informa, pero deja continuar.', 'Cada mensaje dice qué pasa y cómo se corrige.'],
+    ide: { proj: 'diseno-a-codigo', tree: 'Archivos', prevL: 'Vista previa', termL: 'Terminal: comprobaciones de la demo', termT: 'Mostrar u ocultar la terminal', dec: ',', dirs: { rev: 'revision', port: 'portafolio' },
+      files: { como: ['como-trabajo.md', 'Del diseño al código'], res: ['resultados.md', 'Proyectos en cifras'], tokens: ['tokens.json', 'Los valores del diseño, en un solo lugar'], css: ['tarjeta.css', 'Los estilos leen los tokens'], html: ['tarjeta.html', 'El marcado de la tarjeta'], rev: ['diseno-vs-codigo.md', 'Revisión contra el diseño'], pantallas: ['pantallas.js', 'El HTML pegado a cada pantalla 3D'], idiomas: ['idiomas.js', 'Diccionario de idiomas'] },
+      demo: { title: 'Reserva tu sala', text: 'Elige día y hora. Te confirmamos por correo.', btn: 'Reservar', cls: ['tarjeta', 'accion', 'titulo'] },
+      ctl: { h: 'Cambia el diseño', color: 'Color de marca', custom: 'Otro color', radius: 'Radio de las esquinas', mode: 'Modo', light: 'Claro', dark: 'Oscuro', size: 'Tamaño del texto', src: 'Ver el código', hide: 'Ocultar el código', sw: ['Azul', 'Verde', 'Violeta', 'Naranja', 'Amarillo'] },
+      ctr: { what: 'Texto blanco sobre el color de marca (WCAG 2.2)', ok: 'cumple AA', bad: 'no cumple AA', near: 'El tono más cercano que cumple:', use: 'Usar este' },
+      term: (n, f, mk, c, r, ok) => [['c', 'node comprobar.js'], ['o', `${n} comprobaciones de contraste, ${f} fallos${mk}`], ['c', `contraste ${c} sobre #FFFFFF`], ['o', `${r}:1 · ${ok}`], ['m', '# Cambia con la demo: mueve un control y mira.']],
+      rev: { h: 'Lo construido se revisa contra el diseño.', p: 'La misma tarjeta de la demo, lado a lado. Tres diferencias que se corrigen antes de entregar.', a: 'Diseño', b: 'Implementación', t: 'Reserva tu sala para el equipo', fix: 'Corrección:', li: [['Espaciado de 12 px en vez de 16.', 'el relleno sale del token, no de un número suelto.'], ['El color del botón no es el del token.', 'el botón toma el color de marca del token.'], ['El título se corta.', 'el título pasa a dos líneas.']] },
+      res: { h: 'Proyectos en cifras', p: 'Lo que ya está contado en cada caso.', see: n => `Ver ${n}`, it: [['jcc', 'Más de 100 pantallas diseñadas y 1.447 pruebas automáticas. Salida a las tiendas prevista para enero de 2027.'], ['coomeva', 'Un sistema de diseño web para más de 15 sitios y marcas.'], ['gov', 'Un kit de 29 componentes, con el estándar WCAG 2.1 AA.']] },
+      cmt: { css: ['Los valores salen de tokens.json: ninguna regla declara un valor suelto.', 'El foco se ve siempre.'],
         pantallas: ['Pega el HTML de cada pantalla a su malla 3D. Las cuatro esquinas, en este orden.', 'Proyecta cada esquina a píxeles; si alguna queda detrás de la cámara, la pantalla se oculta.', 'Homografía: con cuatro puntos sale la perspectiva exacta, sin librerías.', 'Al llegar, píxeles enteros para que el texto se lea nítido; durante el vuelo, matrix3d.', 'Se llama en cada fotograma: el HTML sigue siendo HTML, accesible y con texto seleccionable.'],
-        idiomas: ['Todos los textos viven en un diccionario por idioma; nada va escrito en el HTML.', 'Las frases con números son funciones: cada idioma ordena las palabras a su manera.', 'Cambiar de idioma vuelve a pintar todo sin recargar la página.', 'El idioma va en la URL, así un enlace abre en el idioma en que se compartió.', 'Cada pantalla se vuelve a pintar con sus textos nuevos.', 'Primero la URL, luego lo último elegido y, si no hay nada, el idioma del navegador.'],
-        boton: ['Prefijo propio: no choca con los estilos que ya carga el CMS.', 'El foco se ve siempre, también sobre fondos claros.'],
-        campo: ['La etiqueta y la ayuda van siempre a la vista, no dentro del campo.', 'El error cambia el borde, y además se escribe debajo.'],
-        aviso: ['Informa sin interrumpir: no tapa el formulario.', 'La variante de error cambia el color y el ícono.'] },
-      term: [['c', 'flutter analyze'], ['o', 'Sin problemas ✓'], ['c', 'flutter test'], ['o', '1.447 pruebas correctas ✓'], ['c', 'git rev-list --count HEAD'], ['o', '317   del 22 de septiembre al 28 de diciembre de 2026'], ['m', '# Resumen de JCC Digital. Nada se da por hecho hasta que esto sale limpio.']] },
+        idiomas: ['Todos los textos viven en un diccionario por idioma; nada va escrito en el HTML.', 'Las frases con números son funciones: cada idioma ordena las palabras a su manera.', 'Cambiar de idioma vuelve a pintar todo sin recargar la página.', 'El idioma va en la URL, así un enlace abre en el idioma en que se compartió.', 'Cada pantalla se vuelve a pintar con sus textos nuevos.', 'Primero la URL, luego lo último elegido y, si no hay nada, el idioma del navegador.'] } },
     docs: {
-      como: `<h2>Cómo trabajo</h2><ol><li>Diseño en Figma con variables y componentes.</li><li>Escribo la memoria del proyecto: reglas, decisiones del cliente y estado.</li><li>La implementación va con desarrollo asistido por IA (Claude Code); yo reviso contra Figma.</li><li>Un rol auditor revisa accesibilidad y consistencia.</li><li>Pruebas automáticas antes de dar algo por hecho.</li><li>Entrego un repositorio o una app, no solo pantallas.</li></ol><p><b>Diseño y decido; la IA acelera la implementación; nada pasa sin pruebas y sin revisión contra el diseño.</b></p><div class="cta"><button class="btn a" data-go="work">Ver los proyectos</button><button class="btn" data-go="contact">Hablemos</button></div>`,
-      reglas: `<h2>Ninguna pantalla declara un valor literal.</h2><p>Colores, tamaños y espacios salen de tokens iguales a las variables de Figma. Es una regla escrita en la memoria del proyecto y todo el código la cumple.</p><dl class="ej"><div><dt>Mal</dt><dd><code>color: Color(0xFF3B58B9)</code></dd></div><div><dt>Bien</dt><dd><code>color: palette.primary300</code></dd></div></dl><p>Si la marca cambia, cambia un archivo y no cien pantallas.</p>`,
-      agentes: `<h2>Dos equipos, una persona que decide.</h2><dl><div><dt>Yo</dt><dd>Diseño, decido y reviso cada entrega contra Figma.</dd></div><div><dt>En Windows</dt><dd>Se escribe y se verifica el código, con desarrollo asistido por IA.</dd></div><div><dt>En la Mac</dt><dd>Se compila iOS, se prueba en el iPhone y se publica en TestFlight.</dd></div></dl><p>Cada paso queda por escrito; así el siguiente empieza desde donde quedó el anterior.</p>`,
-      roles: `<h2>Cada componente pasa por cuatro roles.</h2><ol><li><b>Investigación.</b> Lee Figma y lo que el CMS ya carga.</li><li><b>Arquitectura.</b> Propone la estructura y los eventos. La apruebo yo.</li><li><b>Código.</b> HTML, CSS y JavaScript, sin dependencias.</li><li><b>Auditoría.</b> Revisa WCAG 2.1 AA y el Kit UI de GOV.CO.</li></ol><p>El resultado: 29 componentes en la librería <b>nxgov</b>.</p>`,
-      nombres: `<h2>El mismo nombre en Figma y en código.</h2><dl class="ej"><div><dt>Bloque</dt><dd><code>nxgov-campo</code></dd></div><div><dt>Elemento</dt><dd><code>nxgov-campo__ayuda</code></dd></div><div><dt>Variante</dt><dd><code>nxgov-campo--error</code></dd></div><div><dt>Evento</dt><dd><code>nxgov:cambio</code></dd></div></dl><p>El prefijo evita choques con el kit oficial y con Bootstrap, que ya viven en la misma página.</p>`,
-      qa: `<h2>223 observaciones contra Figma.</h2><p>Antes de entregar la carga masiva para mayoristas, comparé el prototipo en código con el diseño, pantalla por pantalla.</p><ul><li>Corregidas las de prioridad alta.</li><li>Probado de punta a punta en escritorio y en 375 px.</li><li>Pruebas automáticas para la lógica de revisión del archivo.</li></ul><p>La auditoría del producto inicial ya había dejado 25 hallazgos.</p>` },
+      como: `<h2>Cómo trabajo</h2><ol><li>Diseño en Figma con variables y componentes.</li><li>Escribo la memoria del proyecto: reglas, decisiones del cliente y estado.</li><li>La implementación va con desarrollo asistido por IA (Claude Code); yo reviso contra Figma.</li><li>Un rol auditor revisa accesibilidad y consistencia.</li><li>Pruebas automáticas antes de dar algo por hecho.</li><li>Entrego un repositorio o una app, no solo pantallas.</li></ol><p><b>Diseño y decido; la IA acelera la implementación; nada pasa sin pruebas y sin revisión contra el diseño.</b></p><div class="cta"><button class="btn a" data-go="work">Ver los proyectos</button><button class="btn" data-go="contact">Hablemos</button></div>` },
     apps: { work: ['Proyectos', 'monitor izquierdo'], about: ['Sobre mí', 'monitor derecho'], code: ['Código', 'portátil'], contact: ['Contacto', 'celular'] }, goTo: (n, w) => `Ir a ${n}, en el ${w}`,
     devices: 'Dispositivos', desk: 'Escritorio', closeW: 'Cerrar y volver al escritorio', minW: 'Minimizar y volver al escritorio', maxW: 'Ampliar o reducir la ventana',
     call: 'Llamar', mail: 'Correo', copyMail: 'Copiar correo', copyTel: 'Copiar número',
@@ -1092,26 +1001,19 @@ const TX = {
             { t: 'Semillas de Apego', k: 'Social program', h: 'A sensitive subject, told with warmth.', p: 'A program by Universidad de los Andes for families in areas affected by violence. I designed its first website.', l: ['<b>Illustrations, not photos.</b> To protect the families.', '<b>Impact in numbers.</b> And a timeline by stage.'], a: [['semillasdeapego.org', 'https://semillasdeapego.org/']], alt: 'Semillas de Apego: home page and a page with family illustrations' }],
           notes: [[1, '.dl li:nth-child(1)', 'It was my first project at Contra. “Send to another address” and “Is it a gift?” stay folded to keep the form short.'], [3, '.dl li:nth-child(1)', 'The site is bilingual and the menu is short: Home, About, Stages and Research.']] } } },
     codeT: 'Code', codeDir: 'design-to-code', aboutFile: 'profile.md', geo: 'Lake Guatavita · 4°58′ N, 73°46′ W',
-    ide: { proj: 'design-to-code', tree: 'Files', prevL: 'Preview', tokL: 'Tokens it uses', termL: 'Terminal: JCC Digital checks', termT: 'Show or hide the terminal', copyTok: 'Copy', variant: 'Variant',
-      files: { como: ['how-i-work.md', 'From design to code'], reglas: ['design-rules.md', 'The rule all the code follows'], tokens: ['tokens.dart', 'From Figma variables to Dart'], agentes: ['who-does-what.md', 'Who does what'], roles: ['roles.md', 'Four roles per component'], boton: ['button.css', 'Button'], campo: ['field.css', 'Form field'], aviso: ['alert.css', 'Alert'], nombres: ['naming.md', 'A prefix to live side by side'], carga: ['bulk-upload.js', 'Check one row of the file'], qa: ['qa.md', 'Review against Figma'], pantallas: ['screens.js', 'HTML pinned to each 3D screen'], idiomas: ['languages.js', 'Language dictionary'] },
-      vs: { pri: 'Primary', sec: 'Secondary', ok: 'Default', bad: 'With error', info: 'Info', err: 'Error' },
-      demo: { btn: 'Continue', lab: 'Declared amount', okV: '4,231,000', okH: 'Type the amount without commas.', badV: '4,231,00a', badH: 'Use numbers only. For example: 4231000.', info: 'Check your details before you sign.', err: '2 rows have errors. Fix them or continue with the rest.' },
-      hint: { boton: 'Reach it with Tab: focus is always visible.', campo: 'The error uses words, not just color, and says how to fix it.', aviso: 'Every alert has an icon and text: color is never the only signal.' },
-      cmt: { tokens: ['Every Figma variable has a match in Dart, with the same name.', 'No text goes below this; tests check it.', 'Screens use the name, never the value.'],
-        carga: ["A row with an error doesn't stop the upload: it gets flagged and the rest go on.", 'An error blocks that return.', 'A warning informs you but lets you continue.', 'Every message says what is wrong and how to fix it.'],
+    ide: { proj: 'design-to-code', tree: 'Files', prevL: 'Preview', termL: 'Terminal: checks for the demo', termT: 'Show or hide the terminal', dec: '.', dirs: { rev: 'review', port: 'portfolio' },
+      files: { como: ['how-i-work.md', 'From design to code'], res: ['results.md', 'Projects in numbers'], tokens: ['tokens.json', 'The design values, in one place'], css: ['card.css', 'The styles read the tokens'], html: ['card.html', 'The markup of the card'], rev: ['design-vs-code.md', 'Review against the design'], pantallas: ['screens.js', 'HTML pinned to each 3D screen'], idiomas: ['languages.js', 'Language dictionary'] },
+      demo: { title: 'Book your room', text: "Pick a day and time. We'll confirm by email.", btn: 'Book', cls: ['card', 'action', 'title'] },
+      ctl: { h: 'Change the design', color: 'Brand color', custom: 'Another color', radius: 'Corner radius', mode: 'Mode', light: 'Light', dark: 'Dark', size: 'Text size', src: 'Show the code', hide: 'Hide the code', sw: ['Blue', 'Green', 'Purple', 'Orange', 'Yellow'] },
+      ctr: { what: 'White text on the brand color (WCAG 2.2)', ok: 'passes AA', bad: 'fails AA', near: 'The closest shade that passes:', use: 'Use this one' },
+      term: (n, f, mk, c, r, ok) => [['c', 'node check.js'], ['o', `${n} contrast checks, ${f} failed${mk}`], ['c', `contrast ${c} on #FFFFFF`], ['o', `${r}:1 · ${ok}`], ['m', '# It changes with the demo: move a control and watch.']],
+      rev: { h: 'What gets built is checked against the design.', p: 'The same card from the demo, side by side. Three differences that get fixed before delivery.', a: 'Design', b: 'Implementation', t: 'Book your room for the team', fix: 'Fix:', li: [['12 px of spacing instead of 16.', 'the padding comes from the token, not from a loose number.'], ["The button color isn't the token's.", 'the button takes the brand color from the token.'], ['The title gets cut off.', 'the title wraps to two lines.']] },
+      res: { h: 'Projects in numbers', p: 'What each case study already tells.', see: n => `See ${n}`, it: [['jcc', 'More than 100 screens designed and 1,447 automated tests. Store release planned for January 2027.'], ['coomeva', 'A web design system for more than 15 sites and brands.'], ['gov', 'A kit of 29 components, to the WCAG 2.1 AA standard.']] },
+      cmt: { css: ['The values come from tokens.json: no rule sets a loose value.', 'Focus is always visible.'],
         pantallas: ['Pins the HTML of each screen to its 3D mesh. The four corners, in this order.', 'Projects each corner to pixels; if one is behind the camera, the screen hides.', 'Homography: four points give the exact perspective, no libraries.', 'On arrival, whole pixels so the text stays sharp; while flying, matrix3d.', 'Runs every frame: the HTML is still HTML, accessible and with selectable text.'],
-        idiomas: ['Every text lives in a dictionary per language; nothing is written in the HTML.', 'Sentences with numbers are functions: each language orders its words its own way.', 'Switching language repaints everything without reloading the page.', 'The language goes in the URL, so a link opens in the language it was shared in.', 'Each screen repaints with its new texts.', 'First the URL, then the last choice and, if there is none, the browser language.'],
-        boton: ["Its own prefix: it doesn't clash with the styles the CMS already loads.", 'Focus is always visible, on light backgrounds too.'],
-        campo: ['The label and the help text are always in view, not inside the field.', 'An error changes the border and is also written below.'],
-        aviso: ["It informs without interrupting: it doesn't cover the form.", 'The error variant changes the color and the icon.'] },
-      term: [['c', 'flutter analyze'], ['o', 'No issues ✓'], ['c', 'flutter test'], ['o', '1,447 tests passed ✓'], ['c', 'git rev-list --count HEAD'], ['o', '317   from September 22 to December 28, 2026'], ['m', '# Summary of JCC Digital. Nothing is done until this comes out clean.']] },
+        idiomas: ['Every text lives in a dictionary per language; nothing is written in the HTML.', 'Sentences with numbers are functions: each language orders its words its own way.', 'Switching language repaints everything without reloading the page.', 'The language goes in the URL, so a link opens in the language it was shared in.', 'Each screen repaints with its new texts.', 'First the URL, then the last choice and, if there is none, the browser language.'] } },
     docs: {
-      como: `<h2>How I work</h2><ol><li>I design in Figma with variables and components.</li><li>I write the project memory: rules, client decisions and status.</li><li>Implementation uses AI-assisted development (Claude Code); I check it against Figma.</li><li>An auditor role reviews accessibility and consistency.</li><li>Automated tests run before anything counts as done.</li><li>I deliver a repository or an app, not just screens.</li></ol><p><b>I design and decide; AI speeds up the implementation; nothing ships without tests and a review against the design.</b></p><div class="cta"><button class="btn a" data-go="work">See my work</button><button class="btn" data-go="contact">Let's talk</button></div>`,
-      reglas: `<h2>No screen sets a literal value.</h2><p>Colors, sizes and spacing come from tokens that match the Figma variables. The rule is written in the project memory and all the code follows it.</p><dl class="ej"><div><dt>Wrong</dt><dd><code>color: Color(0xFF3B58B9)</code></dd></div><div><dt>Right</dt><dd><code>color: palette.primary300</code></dd></div></dl><p>If the brand changes, one file changes, not a hundred screens.</p>`,
-      agentes: `<h2>Two machines, one person who decides.</h2><dl><div><dt>Me</dt><dd>I design, decide and review every delivery against Figma.</dd></div><div><dt>On Windows</dt><dd>The code is written and checked, with AI-assisted development.</dd></div><div><dt>On the Mac</dt><dd>iOS builds, tests on the iPhone and TestFlight releases.</dd></div></dl><p>Every step is written down, so the next one starts where the last one stopped.</p>`,
-      roles: `<h2>Every component goes through four roles.</h2><ol><li><b>Research.</b> Reads Figma and what the CMS already loads.</li><li><b>Architecture.</b> Proposes the structure and the events. I approve it.</li><li><b>Code.</b> HTML, CSS and JavaScript, with no dependencies.</li><li><b>Audit.</b> Checks WCAG 2.1 AA and the GOV.CO UI Kit.</li></ol><p>The result: 29 components in the <b>nxgov</b> library.</p>`,
-      nombres: `<h2>The same name in Figma and in code.</h2><dl class="ej"><div><dt>Block</dt><dd><code>nxgov-campo</code></dd></div><div><dt>Element</dt><dd><code>nxgov-campo__ayuda</code></dd></div><div><dt>Variant</dt><dd><code>nxgov-campo--error</code></dd></div><div><dt>Event</dt><dd><code>nxgov:cambio</code></dd></div></dl><p>The prefix avoids clashes with the official kit and with Bootstrap, which already live on the same page.</p>`,
-      qa: `<h2>223 notes against Figma.</h2><p>Before delivering the bulk upload for wholesalers, I compared the coded prototype with the design, screen by screen.</p><ul><li>The high-priority ones are fixed.</li><li>Tested end to end on desktop and at 375 px.</li><li>Automated tests for the logic that checks the file.</li></ul><p>The audit of the first product had already found 25 issues.</p>` },
+      como: `<h2>How I work</h2><ol><li>I design in Figma with variables and components.</li><li>I write the project memory: rules, client decisions and status.</li><li>Implementation uses AI-assisted development (Claude Code); I check it against Figma.</li><li>An auditor role reviews accessibility and consistency.</li><li>Automated tests run before anything counts as done.</li><li>I deliver a repository or an app, not just screens.</li></ol><p><b>I design and decide; AI speeds up the implementation; nothing ships without tests and a review against the design.</b></p><div class="cta"><button class="btn a" data-go="work">See my work</button><button class="btn" data-go="contact">Let's talk</button></div>` },
     apps: { work: ['My work', 'left monitor'], about: ['About', 'right monitor'], code: ['Code', 'laptop'], contact: ['Contact', 'phone'] }, goTo: (n, w) => `Go to ${n}, on the ${w}`,
     devices: 'Devices', desk: 'Desk', closeW: 'Close and go back to the desk', minW: 'Minimize and go back to the desk', maxW: 'Enlarge or shrink the window',
     call: 'Call', mail: 'Email', copyMail: 'Copy email', copyTel: 'Copy number',
@@ -1158,33 +1060,67 @@ const GV = '2026-12-29b'; // versión de los modelos y las imágenes: cámbiala 
 /* ---------- content ---------- */
 /* ---------- editor de diseño del monitor izquierdo (ESPEC §29.2): cada caso es una página con sus marcos ---------- */
 /* ---------- portátil: de diseño a código (casos/portatil-diseno-a-codigo.md). Extractos reescritos, nunca código de clientes; viven en <script type="text/plain"> ---------- */
-const IDE = { f: 'como', v: { boton: 'pri', campo: 'ok', aviso: 'info' }, tm: true };
-const TREE = [['', ['como']], ['jcc-digital', ['reglas', 'tokens', 'agentes', 'term']], ['nxgov', ['roles', 'boton', 'campo', 'aviso', 'nombres']], ['sobretasa-mayoristas', ['carga', 'qa']], ['portafolio', ['pantallas', 'idiomas']]];
-const CODE = ['tokens', 'carga', 'pantallas', 'idiomas'];
-const PAL = { '--nxgov-primario': '#0943B5', '--nxgov-foco': '#4672C8', '--nxgov-suave': '#E5ECF8', '--nxgov-error': '#A80521', '--nxgov-fondo': '#FFFFFF' };
-const PF = { boton: { vs: ['pri', 'sec'], tok: ['--nxgov-primario', '--nxgov-foco', '--nxgov-fondo'] }, campo: { vs: ['ok', 'bad'], tok: ['--nxgov-primario', '--nxgov-error'] }, aviso: { vs: ['info', 'err'], tok: ['--nxgov-primario', '--nxgov-suave', '--nxgov-error'] } };
+const IDE = { f: 'como', tm: true, src: false, ch: '', d: { c: '#1F5FD1', r: 12, m: 'light', s: 16 } };
+const TREE = [['', ['como', 'res']], ['demo', ['tokens', 'css', 'html', 'term']], ['rev', ['rev']], ['port', ['pantallas', 'idiomas']]];
+const CODE = ['pantallas', 'idiomas'], DEMO = ['tokens', 'css', 'html'];
+// muestras de la demo (las tres primeras cumplen AA con texto blanco, las dos últimas no) y los dos modos: tarjeta, texto y fondo
+const SW = ['#1F5FD1', '#0F7B5F', '#7A3FD0', '#FF4D1C', '#F2B705'], MODE = { light: ['#FFFFFF', '#1C2328', '#EEF1F3'], dark: ['#1A2227', '#F2F4F5', '#0E1316'] };
+// contraste WCAG 2.2: luminancia relativa de cada color y razón entre la más clara y la más oscura
+const lum = h => { const [r, g, b] = [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const ctr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+// el tono más cercano que cumple: el mismo color, oscurecido de 1 % en 1 % hasta llegar a 4,5:1 con blanco
+const fixC = h => { for (let k = 100; k >= 0; k--) { const c = '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * k / 100).toString(16).padStart(2, '0')).join('').toUpperCase(); if (ctr(c, '#FFFFFF') >= 4.5) return c; } };
+// comprobaciones reales de la demo: son las que cuenta la terminal del portátil
+const CHK = [Math.abs(ctr('#000000', '#FFFFFF') - 21) < .01, Math.abs(ctr('#767676', '#FFFFFF') - 4.54) < .01, ...SW.map((c, i) => (ctr(c, '#FFFFFF') >= 4.5) === (i < 3)), ...SW.map(c => ctr(fixC(c), '#FFFFFF') >= 4.5)];
+CHK.forEach((x, i) => console.assert(x, 'contraste: falla la comprobación ' + i));
 const src = (f, c) => document.getElementById('src-' + f).textContent.replace(/(\/\/|\/\*) #(\d+)/g, (m, k, n) => `${k} ${c[n]}`).split('\n');
 const hl = l => l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/(\/\*.*?\*\/|\/\/.*$)|('[^']*'|`[^`]*`)|\b(const|let|function|return|if|for|of|new|try|catch|abstract|final|class|static)\b|^(\s+[\w-]+)(?=:)|(--[\w-]+)/g, (m, c, q, k, p) => c ? `<i>${m}</i>` : q ? `<b>${m}</b>` : k || p ? `<em>${m}</em>` : `<b>${m}</b>`);
+const dNum = r => (Math.floor(r * 10) / 10).toFixed(1).replace('.', t.ide.dec);
+const dStyle = () => { const d = IDE.d, [card, tx, sur] = MODE[d.m]; return `--d-b:${d.c};--d-r:${d.r};--d-fs:${d.s};--d-card:${card};--d-tx:${tx};--d-sur:${sur}`; };
+const dCard = (cls, title, extra = '') => `<article class="dc${cls}"><b class="dct">${title}</b><span>${t.ide.demo.text}</span><button class="dcb" type="button">${t.ide.demo.btn}</button>${extra}</article>`;
+function dCode(f) {
+  const d = IDE.d, [card, tx] = MODE[d.m], D = t.ide.demo, [c, a, h] = D.cls, m = t.ide.cmt.css;
+  const ls = f === 'tokens' ? [['', '{'], ['c', `  "brand": "${d.c}",`], ['', '  "on-brand": "#FFFFFF",'], ['r', `  "radius": "${d.r}px",`], ['s', `  "font-size": "${d.s}px",`], ['m', `  "mode": "${d.m}",`], ['m', `  "surface": "${card}",`], ['m', `  "text": "${tx}"`], ['', '}']]
+    : f === 'css' ? [['', `/* ${m[0]} */`], ['', ':root {'], ['c', `  --brand: ${d.c};`], ['', '  --on-brand: #FFFFFF;'], ['r', `  --radius: ${d.r}px;`], ['s', `  --font-size: ${d.s}px;`], ['m', `  --surface: ${card};`], ['m', `  --text: ${tx};`], ['', '}'], ['', `.${c} {`], ['', '  padding: 16px;'], ['', '  border-radius: var(--radius);'], ['', '  background: var(--surface);'], ['', '  color: var(--text);'], ['', '  font-size: var(--font-size);'], ['', '}'], ['', `.${c}__${a} {`], ['', '  min-height: 44px;'], ['', '  border-radius: var(--radius);'], ['', '  background: var(--brand);'], ['', '  color: var(--on-brand);'], ['', '}'], ['', `/* ${m[1]} */`], ['', `.${c}__${a}:focus-visible {`], ['', '  outline: 3px solid var(--text);'], ['', '  outline-offset: 2px;'], ['', '}']]
+    : [['', `<article class="${c}">`], ['', `  <h3 class="${c}__${h}">${D.title}</h3>`], ['', `  <p>${D.text}</p>`], ['', `  <button class="${c}__${a}" type="button">`], ['', `    ${D.btn}`], ['', '  </button>'], ['', '</article>']];
+  return ls.map(([k, l]) => `<li${k && k === IDE.ch ? ' class="chg"' : ''}>${hl(l)}</li>`).join('');
+}
+function dCtr() {
+  const e = t.ide.ctr, c = IDE.d.c, ok = ctr(c, '#FFFFFF') >= 4.5, fx = ok ? '' : fixC(c);
+  return `<span>${e.what}</span><b class="${ok ? 'ok' : 'no'}">${dNum(ctr(c, '#FFFFFF'))}:1 · ${ok ? e.ok : e.bad}</b>` + (ok ? '' : `<span>${e.near} <i style="--c:${fx}"></i><code>${fx}</code></span><button class="btn" data-dm="c" data-v="${fx}">${e.use}</button>`);
+}
+const dTerm = () => { const c = IDE.d.c, f = CHK.filter(x => !x).length; return t.ide.term(CHK.length, f, f ? '' : ' ✓', c, dNum(ctr(c, '#FFFFFF')), t.ide.ctr[ctr(c, '#FFFFFF') >= 4.5 ? 'ok' : 'bad']).map(([k, x]) => `<p class="${k}">${x}</p>`).join(''); };
 function ideHTML() {
-  const e = t.ide, f = IDE.f, C = PF[f], v = IDE.v[f], P = PAL, D = e.demo, isCode = CODE.includes(f);
+  const e = t.ide, f = IDE.f, d = IDE.d, L = e.ctl, isDemo = DEMO.includes(f), isCode = CODE.includes(f);
   const fb = k => k === 'term' ? `<button data-ide="term" data-v="tree" aria-pressed="${IDE.tm}" aria-label="${e.termT}">${svg('<path d="M4 6l6 6-6 6M12 18h8"/>')}terminal</button>` : `<button data-file="${k}" aria-current="${k === f}">${svg('<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>')}${e.files[k][0]}</button>`;
-  const grp = ([h, ks]) => (h ? `<p class="h">${svg('<path d="M3 7h6l2 2h10v10H3z"/>')}${h}</p>` : '') + ks.map(fb).join('');
-  const seg = (vs, cur, a) => vs.map(k => `<button data-ide="${a}" data-v="${k}" aria-pressed="${k === cur}">${e.vs[k]}</button>`).join('');
-  const stage = { boton: () => `<button class="n-btn${v === 'sec' ? ' sec' : ''}">${D.btn}</button>`,
-    campo: () => `<label class="n-fld${v === 'bad' ? ' bad' : ''}"><b>${D.lab}</b><input value="${D[v + 'V']}" readonly aria-invalid="${v === 'bad'}" aria-describedby="nfh"><small id="nfh">${D[v + 'H']}</small></label>`,
-    aviso: () => `<p class="n-al${v === 'err' ? ' err' : ''}">${svg(v === 'err' ? '<path d="M12 3l9 17H3zM12 10v4M12 17h.01"/>' : '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')}<span>${D[v]}</span></p>` };
-  const code = `<div class="icd${isCode ? ' wide' : ''}"><p class="itab mono"><b>${e.files[f][0]}</b><span>${e.files[f][1]}</span></p><ol class="cd mono">${(C || isCode) ? src(f, e.cmt[f]).map(l => `<li>${hl(l)}</li>`).join('') : ''}</ol></div>`;
-  return `<div class="idg${IDE.tm ? '' : ' notm'}"><header class="ebar"><div class="lights"><button class="r" tabindex="-1" aria-hidden="true" data-home></button><button class="y" tabindex="-1" aria-hidden="true" data-home></button><button class="g" data-ide="term" aria-label="${e.termT}" aria-pressed="${IDE.tm}"></button></div>
+  const grp = ([h, ks]) => (h ? `<p class="h">${svg('<path d="M3 7h6l2 2h10v10H3z"/>')}${e.dirs[h] || h}</p>` : '') + ks.map(fb).join('');
+  const seg = (k, vs, lab) => vs.map(v => `<button data-dm="${k}" data-v="${v}" aria-pressed="${v === d[k]}">${lab(v)}</button>`).join('');
+  const code = `<div class="icd${isCode ? ' wide' : ' dm'}${IDE.src ? ' open' : ''}"><p class="itab mono"><b>${e.files[f][0]}</b><span>${e.files[f][1]}</span>${isDemo ? `<button class="isrc" data-ide="src" aria-expanded="${IDE.src}">${IDE.src ? L.hide : L.src}</button>` : ''}</p><ol class="cd mono">${isDemo ? dCode(f) : isCode ? src(f, e.cmt[f]).map(l => `<li>${hl(l)}</li>`).join('') : ''}</ol></div>`;
+  const demo = () => `${code}
+    <aside class="ipv" aria-label="${e.prevL}"><h2 class="ih">${e.prevL}</h2><div class="pv" style="${dStyle()}">${dCard('', e.demo.title)}</div>
+      <p class="ctr" role="status" aria-live="polite">${dCtr()}</p>
+      <div class="dmc"><h2 class="ih">${L.h}</h2>
+        <div class="lb" role="group" aria-label="${L.color}"><span>${L.color}</span><div class="sw">${SW.map((c, i) => `<button data-dm="c" data-v="${c}" aria-pressed="${c === d.c}" aria-label="${L.sw[i]}, ${c}" style="--c:${c}"></button>`).join('')}<input type="color" data-dm="c" value="${d.c.toLowerCase()}" aria-label="${L.custom}"></div></div>
+        <label class="lb"><span>${L.radius}<output class="ro">${d.r} px</output></span><input type="range" data-dm="r" min="0" max="24" step="4" value="${d.r}"></label>
+        <div class="lb" role="group" aria-label="${L.mode}"><span>${L.mode}</span><div class="pvc">${seg('m', ['light', 'dark'], v => L[v])}</div></div>
+        <div class="lb" role="group" aria-label="${L.size}"><span>${L.size}</span><div class="pvc">${seg('s', [14, 16, 18, 20], v => v + ' px')}</div></div></div></aside>`;
+  const rev = () => { const R = e.rev; return `<div class="main idoc"><h2>${R.h}</h2><p>${R.p}</p><div class="rv" style="${dStyle()}"><figure><figcaption>${R.a}</figcaption><div class="pv">${dCard('', R.t)}</div></figure><figure><figcaption>${R.b}</figcaption><div class="pv">${dCard(' bad', R.t, [1, 2, 3].map(n => `<i class="dot n${n}" aria-hidden="true">${n}</i>`).join(''))}</div></figure></div><ol class="rvl">${R.li.map(([a, b]) => `<li><b>${a}</b> ${R.fix} ${b}</li>`).join('')}</ol></div>`; };
+  const res = () => { const R = e.res, n = k => t.ed.cases[k].t; return `<div class="main idoc"><h2>${R.h}</h2><p>${R.p}</p><dl>${R.it.map(([k, x]) => `<div><dt>${n(k)}</dt><dd>${x}<br><button class="btn" data-case="${k}">${R.see(n(k))}</button></dd></div>`).join('')}</dl></div>`; };
+  return `<div class="idg${IDE.tm ? '' : ' notm'}${isDemo ? ' dmo' : ''}"><header class="ebar"><div class="lights"><button class="r" tabindex="-1" aria-hidden="true" data-home></button><button class="y" tabindex="-1" aria-hidden="true" data-home></button><button class="g" data-ide="term" aria-label="${e.termT}" aria-pressed="${IDE.tm}"></button></div>
       <p class="fn"><span class="ff">${e.proj} / </span><b class="fl">${e.files[f][0]}</b><b class="an">${t.apps.code[0]}</b></p><span class="clk mono">${clockB()}</span>${langSel()}<button class="eb bk" data-home aria-label="${t.back}">${svg(edIc.prev)}<span class="lg">${t.back}</span><span class="sh">${t.desk}</span></button></header>
     <nav class="itr" aria-label="${e.tree}">${TREE.map(grp).join('')}</nav>
-    ${C ? `${code}
-    <aside class="ipv" aria-label="${e.prevL}"><h2 class="ih">${e.prevL}</h2><div class="pvc" role="group" aria-label="${e.variant}">${seg(C.vs, v, 'v')}</div>
-      <div class="pv" style="${Object.entries(P).map(([k, x]) => `${k}:${x}`).join(';')}">${stage[f]()}</div><p class="pvn">${e.hint[f]}</p>
-      <h2 class="ih">${e.tokL}</h2><ul class="tk mono">${C.tok.map(n => `<li><button data-copy="var(${n})" aria-label="${e.copyTok} ${n}, ${P[n]}"><i style="--c:${P[n]}"></i><span>${n}</span><b>${P[n]}</b></button></li>`).join('')}</ul></aside>` : isCode ? code : `<div class="main idoc">${t.docs[f]}</div>`}
-    <section class="itm mono" tabindex="0" aria-label="${e.termL}">${e.term.map(([k, x]) => `<p class="${k}">${x}</p>`).join('')}</section></div>`;
+    ${isDemo ? demo() : isCode ? code : f === 'rev' ? rev() : f === 'res' ? res() : `<div class="main idoc">${t.docs[f]}</div>`}
+    <section class="itm mono" tabindex="0" aria-label="${e.termL}">${dTerm()}</section></div>`;
+}
+// un control de la demo cambia el token y repinta solo lo que depende de él, sin rehacer la pantalla: así no se corta el arrastre del selector
+function ideSet(k, v) {
+  const d = IDE.d, el = S.code.el, q = x => el.querySelector(x); d[k] = k === 'c' ? v.toUpperCase() : k === 'm' ? v : +v; IDE.ch = k;
+  q('.cd').innerHTML = dCode(IDE.f); q('.ipv .pv').style.cssText = dStyle(); q('.ctr').innerHTML = dCtr(); q('.itm').innerHTML = dTerm(); q('.ro').textContent = d.r + ' px';
+  el.querySelectorAll('.ipv [aria-pressed]').forEach(b => b.setAttribute('aria-pressed', String(d[b.dataset.dm]) === b.dataset.v));
+  if (k !== 'c' || v !== q('input[type=color]').value) q('input[type=color]').value = d.c.toLowerCase();
 }
 function ideAct(a, v) {
-  if (a === 'v') IDE.v[IDE.f] = v; else if (a === 'term') IDE.tm = !IDE.tm;
+  if (a === 'term') IDE.tm = !IDE.tm; else if (a === 'src') IDE.src = !IDE.src;
   render('code'); S.code.el.querySelector(`[data-ide="${a}"]` + (v ? `[data-v="${v}"]` : ''))?.focus({ preventScroll: true });
 }
 // color y paleta de cada proyecto (tokens de sus repos); img: imagen de cada marco, en img/casos/
@@ -1467,6 +1403,7 @@ function render(s) {
 for (const s in S) {
   const el = S[s].el = document.createElement('div'); el.className = 'scr' + (s === 'phone' ? ' ph' : s === 'code' ? ' mac' : ''); el.inert = true; if (S[s].tint) el.style.setProperty('--tint', S[s].tint); document.body.insertBefore(el, $('tip')); render(s); for (const ev of ['pointerdown', 'pointermove', 'wheel']) el.addEventListener(ev, e => e.stopPropagation());
   if (s === 'about') el.addEventListener('keydown', e => { if (e.key === 'Escape' && abOpen) { e.stopPropagation(); abSet(''); } }); // Escape cierra primero la hoja
+  el.addEventListener('input', e => { if (e.target.dataset.dm) ideSet(e.target.dataset.dm, e.target.value); });
   el.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset, foc = q => { const f = q && el.querySelector(q); (f && !f.disabled ? f : el.querySelector('.win,.phx')).focus({ preventScroll: true }); };
     if ('home' in d) home();
@@ -1477,6 +1414,8 @@ for (const s in S) {
     else if ('ab' in d) abSet(d.ab);
     else if (d.file) { IDE.f = d.file; render(s); foc(`[data-file="${d.file}"]`); }
     else if (d.ide) ideAct(d.ide, d.v);
+    else if (d.dm) { ideSet(d.dm, d.v); if (!b.isConnected) foc('input[type=color]'); }
+    else if (d.case) { ED.c = d.case; ED.f = 0; ED.pin = -1; ED.all = false; render('work'); go('work'); }
     else if (d.copy) { try { await navigator.clipboard.writeText(d.copy); toast(t.toast.copied + d.copy); } catch { toast(d.copy); } }
   });
 }
